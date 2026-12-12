@@ -839,6 +839,7 @@ form input {
 }
 
 #dock {
+  user-select: none;
   position: relative;
 }
 #dock:has(#options:not([hidden])) .trigger {
@@ -1059,5 +1060,78 @@ img.product {
   .editing #stage #view,
   .editing #stage .demo {
     bottom: 8px;
+  }
+}
+/* On phones the dock has three rows. Keep the heading and catalog link in reach
+   while the shortlist scrolls inside the remaining two rows. */
+@media (max-width: 760px) {
+  #dock #options:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    align-items: center;
+    grid-auto-rows: max-content;
+    padding: 0 10px 8px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    gap: 0;
+    scroll-padding-top: 50px;
+  }
+  #dock #options .panel-title,
+  #dock #options .browse {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    height: 48px;
+    margin: 0;
+    padding: 4px;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 0;
+    border: 0;
+    box-shadow: 0 1px var(--line);
+  }
+  #dock #options .panel-title {
+    justify-content: flex-start;
+    gap: 4px;
+    padding-left: 0;
+  }
+  #dock #options .panel-title h2 {
+    display: block;
+    font-size: 0.9rem;
+    order: 1;
+  }
+  #dock #options .browse {
+    font-size: 0.8rem;
+    color: var(--rust);
+    gap: 5px;
+  }
+  #dock #options .subhead,
+  #dock #options .shortlist,
+  #dock #options .lock-note {
+    grid-column: 1/-1;
+    max-width: none;
+    width: 100%;
+  }
+  #dock #options .subhead {
+    margin: 7px 5px 1px;
+    font-size: 0.73rem;
+    color: var(--muted);
+  }
+  #dock #options .shortlist .option {
+    min-height: 42px;
+    padding: 4px 8px;
+  }
+  #dock #options .shortlist .thumb {
+    display: block;
+    width: 53px;
+    height: 33px;
+    object-fit: contain;
+  }
+  #dock #options .shortlist .option span {
+    max-width: none;
+  }
+  #dock #options .lock-note {
+    margin-top: 9px;
   }
 }

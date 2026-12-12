@@ -23,34 +23,42 @@ Open **Parts** or choose **Browse all** in a quick menu. The six pages share a l
 
 | Page | Controls |
 | --- | --- |
-| [Switch](http://127.0.0.1:5173/#/switch) | Search 30 switches by name, brand, type, sound and source. Selecting one auditions a key. Six have their own recording banks and 24 are modeled from those banks. |
+| [Switch](http://127.0.0.1:5173/#/switch) | Drag the switch to see its pins. Reset view returns to the board. Search 30 switches by name, brand, type, sound and source. Selecting one auditions a key. Six have their own recording banks and 24 are modeled from those banks. |
 | [Keycaps](http://127.0.0.1:5173/#/keycaps) | Explore ten reference colorways and six original themes. Filter by brand or fixed profile edition. Choose **Custom keycaps** to edit Cherry, OEM, SA, DSA, ASA, ASA Low or XDA shape, legends, ABS or PBT, alphas, modifiers and accents. |
 | [Case](http://127.0.0.1:5173/#/case) | Browse ten kit interpretations by brand and size. A kit applies its native layout. Choose **Custom case** to edit material, rim, shell, rear weight and inlays. |
-| [Layout](http://127.0.0.1:5173/#/layout) | Compare 40%, 60%, 65%, 75%, TKL and full size. A different size adapts the current kit. M1W and Zoom75 replace Insert with a visual dial at 75%. |
-| [Internals](http://127.0.0.1:5173/#/internals) | Inspect the exploded assembly. Try six stacks or choose a plate, mount, PCB thickness and color, foam, pads, lining, tape, spring, stabilizers, wire and underglow. Sensors follow the switch. |
+| [Layout](http://127.0.0.1:5173/#/layout) | Compare 40%, 60%, 65%, 75%, TKL and full size. Choose Custom case to change size. M1W uses 82 keys and a dial. Zoom75 uses 80 keys and a dial. |
+| [Internals](http://127.0.0.1:5173/#/internals) | Inspect the exploded assembly. With Custom case, try six stacks or choose a plate, mount, PCB thickness and color, foam, pads, lining, tape, spring, stabilizers, wire and underglow. Sensors follow the switch. |
 | [Sound](http://127.0.0.1:5173/#/sound) | Compare six presets and adjust volume, lube, pitch, brightness, depth and gain. Mute and unmute from the header. |
 
-**Studio** returns home. Mark the heart on any entry to keep it in the quick menu. Hot picks use the top three nonfavorite items with at least two selections on this browser. Selecting the active item again does not increment its count. Curated starter picks fill empty positions. Counts, favorites and the last custom edits stay local to this browser and origin. A custom favorite recalls the latest edits. Use a named build to freeze a snapshot.
+**Case comes first.** Choose a fixed kit to load its geometry, physical key positions, plate, mount and damping. Incompatible sensor choices revert to Cherry MX Black. Fixed cases keep compatible MX switches, keycaps and sound tuning available. Choose **Use Custom case** to unlock alternatives. [See the reference variants and precision limits](REFERENCES.md).
+
+**Studio** returns home. The quick menu replaces the controls inside the dock. Scroll sideways on desktop or vertically on a phone to see additional options. Mark the heart on any entry to keep it in the quick menu. Hot picks use the top three nonfavorite items with at least two selections on this browser. Selecting the active item again does not increment its count. Curated starter picks fill empty positions. Counts, favorites and the last custom edits stay local to this browser and origin. A custom favorite recalls the latest edits. Use a named build to freeze a snapshot.
 
 **Product photo** shows a source image for a selected retail set. **Show original photos online** loads those images in the grid for the current visit. External images require a connection. Local thumbnails remain available offline. Adapted editions share their original set's reference photo. Profiles, case details and sound curves are visual or acoustic approximations.
 
 ![Keycaps catalog with live preview](keycaps.png)
 
-- **Background** offers a dotted studio surface, custom solid color, oak desk and alpine print. Both illustrations are generated for this project and served locally. The scene choice and colors travel with the build.
+![Kailh BOX Jade inspection](switch.png)
+
+![Rainy75 underside](underside.png)
+
+- **Workspace** uses a 3D oak desk with a notebook, pen, coffee and succulent. Drag to orbit the whole setup. Underside flips the board and blurs a second pass of the live workspace. Older scene choices migrate to the desk.
 - **Play demo** auditions a repeatable phrase. Drag to rotate. Hold Shift while dragging to pan. The camera controls go from zoom out and zoom in to top, low, underside, exploded and reset views. Reset assembles the keyboard without changing parts. A flat keyboard loads if WebGL 2 is unavailable.
 - **Save build** stores a named snapshot. **My builds** restores or deletes it, exports the current build or imports a Keyfac v1 JSON file. Imported settings become the active build. Save them to add a named copy.
 
 The studio models hardware for comparison. These are illustrative shapes and sound adjustments. Always check physical compatibility with the kit vendor. See the [parts guide](PARTS.md) for sound sources and design references.
 
-![Inspecting a 65% build with a brass plate, gasket mount and Hall effect sensors](assembly.png)
+![Inspecting an exploded assembly on the oak desk](assembly.png)
 
 The studio handles events in the active page. Browser storage holds settings and up to 32 snapshots per origin. Use the same hostname and port to reopen them. Export JSON before clearing browser data. Keystrokes are never persisted.
 
 ## Verify or extend
 
+`npm run render` regenerates 68 local WebP thumbnails in Chrome from the Three.js models. `npm run render -- case` refreshes only the enclosure renders. Adapted keycap cards use the base edition image. The interactive board shows the selected profile. `npm run test:fidelity` checks the WebGL buffer and placement across 18 dock openings on port 4181.
+
 `npm run check` checks types, all layouts, recording coverage and invalid build settings. After building, run `npm test` with Google Chrome installed. The Playwright suite starts a temporary preview server on port 4174 and saves screenshots in the ignored .audit directory. Set KEYFAC_BROWSER to msedge for a locally installed Edge browser.
 
-Run `npm run test:catalog` on port 4179 for quick picks, locked products, favorites, custom drafts, history, phone widths and network isolation. Run `npm run test:workbench` for the assembly, backgrounds, custom colors, export and phone controls. Run `npx playwright install firefox webkit` once, then `npm run test:compat` for desktop Chrome, Firefox, WebKit and two emulated mobile profiles. Test servers use ports 4176 and 4177. In Windows PowerShell, `.\scripts\endpoint.ps1` queries the default shared render stream without playing or recording audio.
+Run `npm run test:catalog` on port 4179 for quick picks, locked products, favorites, custom drafts, history, phone widths and network isolation. Run `npm run test:workbench` for the assembly, workspace, custom colors, export and phone controls. Run `npx playwright install firefox webkit` once, then `npm run test:compat` for desktop Chrome, Firefox, WebKit and two emulated mobile profiles. Test servers use ports 4176 and 4177. In Windows PowerShell, `.\scripts\endpoint.ps1` queries the default shared render stream without playing or recording audio.
 
 A browser without Web Audio uses timed local MP3 playback. It retains gain and rate changes with less precise timing and no filter or compressor graph. The full path uses Web Audio. See [verification results and physical checks](VERIFICATION.md).
 

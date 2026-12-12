@@ -66,6 +66,11 @@ try {
       await p.mouse.move(1, 1)
       const after = await capture()
       assert.ok(before === after, group + ' changed the WebGL buffer at ' + width)
+      if (width === 375 && group === 'Case') {
+        const row = await p.locator('.shortlist').first().boundingBox()
+        assert.ok(row.y >= panel.y && row.y + row.height <= panel.y + panel.height)
+        assert.ok(row.x >= panel.x && row.x + row.width <= panel.x + panel.width)
+      }
       if (group === 'Case') await shot('options-' + width)
       await p.getByRole('button', { name: 'Close options' }).click()
     }

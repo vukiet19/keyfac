@@ -2,10 +2,20 @@
 
 ## Local reproduction
 
-1. Use Node.js 24, run `npm ci` and `npm run build`. Verify 61, 67, 83, 87 and 104 key layouts, no overlaps, nine sample banks, invalid fields, legacy defaults and background presence. The build produced lazy Three core and scene chunks of 214.90 and 366.41 kB, about 149.91 kB combined after gzip. The previous 3D payload was about 136 kB gzip. No warning threshold was changed.
+1. Use Node.js 24, run `npm ci` and `npm run build`. Check all six custom layouts, all ten fixed matrices, non-overlap, the 68 WebP files, nine banks, invalid settings and legacy migration.
 2. Run `npm test` with Chrome installed. This covers playback, pointer and touch input, camera, original recording choices, tuning, delayed responses, blocked storage, JSON validation, demo, dialogs, disabled WebGL and local-only requests. Review 320, 390, 768, 1024 and 1440 px captures in the ignored .audit directory.
-3. Run `npm run test:workbench`. Select a Hall effect build, brass plate, gasket mount, full damping, lubricated stabilizers, light, SA profile, center legends and edited accent. Inspect the PCB and rear weight. Test solid, landscape and desk scenes. Check that all fields survive both a reload and an export, change and import cycle. Review 1280 × 605 end-on and low views and 360 × 720 panel widths.
+3. Run `npm run test:workbench`. Select a Hall effect build, brass plate, gasket mount, full damping, lubricated stabilizers, light, SA profile, center legends and edited accent. Inspect the PCB and rear weight. Test the workspace and blurred underside. Check that all fields survive both a reload and an export, change and import cycle. Review 1280 × 605 end-on and low views and 360 × 720 panel widths.
 4. Run `npx playwright install firefox webkit` once and `npm run test:compat`. Each engine opens the production build, plays one key, changes a profile and reloads. Device descriptors emulate viewport, user agent and touch input. These are Windows browser processes.
+5. Run `npm run test:fidelity` for 18 identical-buffer checks, bounds, first visible mobile choice, stock lock, switch inspection and the custom escape path. This test retains the WebGL color buffer in Playwright only. Comparing that buffer avoids treating the surrounding UI shadow as a camera change. Inspect the saved screenshots for clipping or overlapping controls.
+6. Run `npm run test:catalog` with Chrome and WebGL disabled. The flat keyboard shares the layout and print lookup while catalog items still use pre-rendered geometry.
+
+## Workspace iteration · M13 through M16
+
+- The final scene and Three core chunks weigh 380.63 and 224.12 kB, about 158.36 kB combined gzip. The main app is 63.96 kB or 25.04 kB gzip. The WebP renders are lazy-loaded independently.
+- At 1440 × 900, 1280 × 605 and 375 × 780 the complete WebGL frame was byte-identical after opening Case, Switch, Keycaps, Layout, Internals and Sound. The stage retained its bounds and the open menu stayed below it. The mobile dock scrolls vertically with a sticky catalog link. A touch smoke test exercised all six categories at 320, 375 and 390 px.
+- Checked native matrices for 42-key Tofu40, 61-key Tofu60 Redux, 66-key NUT65, 67-key Neo65, 80-key Wave75 and Zoom75, 81-key Rainy75, 82-key M1W, provisional 83-key Lucky75 and 87-key Neo80. A conflicting import is normalized in the model tests. Fixed hardware presets cannot override the kit. The UI disables incompatible switch actions.
+- Verified reference ink and color relationships for Yeeti, Red Samurai, Olivia, Botanical and 1976. These fixtures prevent specific regressions. Physical dimensions without drawings, actual cap molds, font outlines, wordmarks, exact pigments and all port offsets still require physical validation. See [the variant register](REFERENCES.md).
+- Review [the board](studio.png), [switch](switch.png), [keycaps](keycaps.png), [underside](underside.png) and [assembly](assembly.png). Camera output and the WebGL-free fallback were inspected separately. The fallback has flat keys on a plain surface.
 
 ## Observed browser results
 
@@ -13,9 +23,9 @@
 | --- | --- | --- |
 | Chrome 158 desktop | WebGL | Nonzero post-compressor signal at 48 kHz. Reported base 10 ms and output 40 ms. |
 | Chrome 158 emulating Pixel 5 | WebGL | Touch produced a nonzero signal. Base 10 ms and output 40 ms. |
-| Firefox 162 | WebGL | Nonzero signal at 48 kHz. Base reported 0 ms, output approximately 34 ms. |
+| Firefox 162 | WebGL | Nonzero signal at 48 kHz. Base reported 0 ms, output approximately 35 ms. |
 | Playwright WebKit 27.2 | WebGL | HTML audio started and paused both cuts. Requested offsets 22.85 and 22.93 s. |
-| Playwright WebKit emulating iPhone 13 | WebGL | Touch started and paused both cuts. Requested offsets 30.248 and 30.3175 s. |
+| Playwright WebKit emulating iPhone 13 | WebGL | Touch started and paused both cuts. Requested offsets 25.181 and 25.263 s. |
 
 The Web Audio probe taps the compressor with an AnalyserNode in the test page. It verifies signal for the tested stroke. It cannot establish speaker quality, peak safety for every combination, or physical latency. Browser numbers can vary by run and output device. Windows WebKit here lacks AudioContext and can report time zero during the playing event after a seek. The fallback stops using each manifest duration. The test records requested offsets and checks playback and pause events. It cannot measure the actual decoded waveform in that engine.
 
@@ -32,7 +42,7 @@ No physical phone, Apple Safari runtime or calibrated electromechanical loopback
 
 ## Catalog iteration · M9 through M12
 
-The build now checks six layouts from 44 to 104 keys, plus 82-key M1W and Zoom75 renderings on the 75% layout. The 3D chunks measure 214.90 and 368.83 kB, about 151.13 kB gzip in total. The catalog and interface are in the main module at 59.93 kB or 23.75 kB gzip.
+The M12 build checked six layouts from 44 to 104 keys, plus 82-key M1W and Zoom75 renderings on the 75% layout. The M12 3D chunks measured 214.90 and 368.83 kB, about 151.13 kB gzip in total. The catalog and interface were in the main module at 59.93 kB or 23.75 kB gzip.
 
 - Run `npm run test:catalog` after building. The suite uses Chrome without WebGL. It checks all six routes, search, switch filters, initial suggestions, repeated selection, pinning and unpinning, custom drafts, fixed editions, sensor and kit layout changes, preset restoration, browser history, reload and overflow at five widths.
 - The Chrome and workbench suites use the same routes and the live WebGL preview. The compatibility suite edits the profile after selecting Custom keycaps. Local-only assertions cover the default offline previews.

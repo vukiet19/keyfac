@@ -96,6 +96,12 @@ export function workspace() {
   top.rotation.x = -Math.PI / 2
   top.castShadow = false
   box(root, 62, 1.4, 34, 0, -0.714, 0, '#925a37', 0.13)
+  // Close the room under the far edge of the desk on narrow end-on views.
+  const floor = mesh(root, new T.PlaneGeometry(160, 160), mat('#897467'), 0, -38, 0)
+  floor.rotation.x = -Math.PI / 2
+  floor.castShadow = false
+  for (const x of [-27, 27])
+    for (const z of [-14, 14]) box(root, 2.5, 37, 2.5, x, -19.5, z, '#754e38', 0.13)
   const walls: T.Mesh[] = []
   for (const [x, z] of [
     [-31, 0],
@@ -103,7 +109,7 @@ export function workspace() {
     [0, 40],
     [43, 0],
   ]) {
-    const wall = box(root, x ? 1 : 100, 55, z ? 1 : 100, x, 4, z, '#d8d2c7')
+    const wall = box(root, x ? 1 : 100, 96, z ? 1 : 100, x, 0, z, '#d8d2c7')
     wall.castShadow = false
     walls.push(wall)
   }
