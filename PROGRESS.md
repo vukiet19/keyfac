@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-12 · M13 complete · M14 underway
+Updated 2026-12-12 · M14 complete · M15 underway
 
 ## Context
 
@@ -25,7 +25,7 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M12 · Regression, visual review and delivery.
 
 - [x] M13 · Reference study and visual acceptance.
-- [ ] M14 · Fixed kit dimensions, compatibility and key printing.
+- [x] M14 · Fixed kit dimensions, compatibility and key printing.
 - [ ] M15 · Shared product renders, 3D desk and stable quick menus.
 - [ ] M16 · Regression, screenshots and publication.
 
@@ -79,6 +79,8 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M13 · Added product variants, source links and limitations in REFERENCES.md. Compared ten key sets, kit drawings and firmware matrices.
 
+- M14 · Kit first, fixed assemblies and sensor guards, brand names, calibrated layouts, per-key ink and colors, split spacebar, tapered cases, directional weight details, hardware and ports. Model checks passed for every variant. Quick options now occupy the dock.
+
 ## Remaining work
 
-Implement native kit constraints and geometry, per-key graphics, workspace and previews. Verify all routes.
+Integrate the new desk and orbit camera. Render catalog previews and review desktop and mobile.

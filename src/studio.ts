@@ -6,6 +6,7 @@ import {
   catalog,
   preferences,
   partName,
+  itemName,
   routes,
   labels,
   type Item,
@@ -43,6 +44,7 @@ import {
 import {
   cases,
   enforce,
+  compatible,
   parseBuild,
   defaults,
   layouts,
@@ -82,13 +84,12 @@ function button(name: string, glyph: Glyph | null, action: () => void, cls = '',
   return btn
 }
 const groups = {
+  case: 'Case',
   switch: 'Switch',
   theme: 'Keycaps',
-  case: 'Case',
   layout: 'Layout',
   hardware: 'Internals',
   sound: 'Sound',
-  background: 'Background',
 }
 type Group = keyof typeof groups
 const ranges = {
@@ -123,18 +124,25 @@ export function studio(
   const panel = element('section', 'panel')
   panel.hidden = true
   panel.id = 'options'
+  panel.onwheel = (e) => {
+    if (!e.deltaX && panel.scrollWidth > panel.clientWidth) {
+      e.preventDefault()
+      panel.scrollLeft += e.deltaY
+    }
+  }
   panel.setAttribute('aria-label', 'Part options')
   document.body.append(dialog)
   dock.append(panel)
   let current: Group | undefined
   const triggers = new Map<Group, HTMLButtonElement>()
   function closePanel(focus = false) {
+    panel.hidden = true
     if (current) {
       const trigger = triggers.get(current)!
       trigger.setAttribute('aria-expanded', 'false')
       if (focus) trigger.focus()
     }
-    stage.removeAttribute('data-inspect')
+
     current = undefined
     panel.hidden = true
   }
@@ -233,7 +241,7 @@ export function studio(
           ...(id === 'backdrop' ? { background: 'solid' } : {}),
           ...(id === 'light' ? { lighting: 'glow' } : {}),
         })
-        if (id === 'backdrop') openPanel('background')
+
         if (id === 'light') renderEditor()
       }
       const control = element('label')
@@ -271,6 +279,9 @@ export function studio(
     }
   }
   function applyItem(group: Section, item: Item) {
+    if (blocked(group, item)) return
+    if (group === 'case' && item.id !== 'custom' && !compatible(b.switch))
+      tell('This kit requires MX switches. Switched to Cherry MX Black.')
     let diff = item.patch
     if (item.id === 'custom' && group !== 'switch' && group !== 'layout') {
       const draft = drafts.get(group)
@@ -326,7 +337,7 @@ export function studio(
       for (const item of items) {
         const row = element('div', 'shortlist')
         const option = button(
-          item.title,
+          itemName(item),
           null,
           () => {
             applyItem(group, item)
@@ -334,6 +345,8 @@ export function studio(
           },
           'option',
         )
+        option.disabled = blocked(group, item)
+        if (option.disabled) option.title = 'Requires Custom case'
         option.setAttribute('aria-pressed', String(activeId(group, b) === item.id))
         option.prepend(thumbnail(group, item, b))
         if (group === 'theme' && item.patch.edition && item.patch.edition !== 'original')
@@ -465,6 +478,10 @@ export function studio(
           .includes(query),
     )
     results.replaceChildren()
+    if (locked(g)) {
+      heading.querySelector('small')!.textContent = 'Stock'
+      return
+    }
     const count = heading.querySelector('small')!
     count.textContent = String(ordered.length)
     for (const item of ordered) {
@@ -472,7 +489,7 @@ export function studio(
       const entry = element('div', 'entry')
       entry.dataset.item = item.id
       const action = button(
-        item.title,
+        itemName(item),
         null,
         () => {
           applyItem(g, item)
@@ -494,6 +511,8 @@ export function studio(
         },
         'choose',
       )
+      action.disabled = blocked(g, item)
+      if (action.disabled) action.title = 'Requires Custom case'
       action.setAttribute('aria-pressed', String(active))
       action.setAttribute('aria-label', 'Apply ' + item.title)
       const reference = item.patch.theme && photos[item.patch.theme]
@@ -507,7 +526,15 @@ export function studio(
         img.src = reference.photo
         action.prepend(img)
       } else action.prepend(thumbnail(g, item, previewBuild))
-      action.append(element('small', '', item.description))
+      action.append(
+        element(
+          'small',
+          '',
+          action.disabled
+            ? 'Requires Custom case'
+            : item.description.replace(item.fields.Brand + ' · ', ''),
+        ),
+      )
       if (g === 'switch') action.append(element('small', 'source', item.fields.Source))
       entry.append(
         action,
@@ -600,6 +627,10 @@ export function studio(
   }
   function renderEditor() {
     editor.replaceChildren()
+    if (page && b.kit !== 'custom' && (locked(page) || page === 'switch')) {
+      editor.append(lockNote())
+      if (locked(page)) return
+    }
     if (page === 'theme' && b.capMode === 'custom') {
       selectPart('profile', 'Profile')
       selectPart('legends', 'Legends')
@@ -665,8 +696,7 @@ export function studio(
     document.body.classList.toggle('editing', !!page)
     strip.hidden = aside.hidden = selection.hidden = !page
     dock.hidden = !!page
-    const bg = triggers.get('background')!
-    bg.hidden = !!page
+
     document.title = page ? labels[page] + ' · Keyfac' : 'Keyfac | Keyboard Studio'
     pageLinks
       .querySelectorAll('a')
@@ -687,22 +717,24 @@ export function studio(
     const caption = element(
       'p',
       'catalog-note',
-      page === 'hardware'
-        ? 'PCB sensors follow the switch. Preview parts in Exploded view.'
-        : page === 'sound'
-          ? 'Play a phrase or type to compare settings.'
-          : page === 'case'
-            ? 'A kit loads its native size. Choose Custom case for free editing.'
-            : page === 'theme'
-              ? 'Choose a fixed edition or Custom keycaps to edit the finish.'
-              : page === 'switch'
-                ? 'Select a switch to hear it. Modeled sounds use adjusted recordings.'
-                : 'Changing size adapts the current case and keycaps.',
+      locked(page)
+        ? 'The case defines the layout and internal assembly.'
+        : page === 'hardware'
+          ? 'PCB sensors follow the switch. Preview parts in Exploded view.'
+          : page === 'sound'
+            ? 'Play a phrase or type to compare settings.'
+            : page === 'case'
+              ? 'A kit loads its native size. Choose Custom case for free editing.'
+              : page === 'theme'
+                ? 'Choose a fixed edition or Custom keycaps to edit the finish.'
+                : page === 'switch'
+                  ? 'Select a switch to hear it. Modeled sounds use adjusted recordings.'
+                  : 'Choose a layout for your custom case.',
     )
     content.replaceChildren(heading, caption)
-    if (!editable) content.append(bar, tabs)
+    if (!editable && !locked(page)) content.append(bar, tabs)
     content.append(editor)
-    if (editable) content.append(element('h3', 'subhead', 'Presets'), bar)
+    if (editable && !locked(page)) content.append(element('h3', 'subhead', 'Presets'), bar)
     content.append(results)
     aside.replaceChildren(content)
     makeFilters()
@@ -734,53 +766,45 @@ export function studio(
     )
     panel.replaceChildren(title)
     panel.scrollTop = 0
-    if (group === 'background') {
-      const gallery = element('div', 'gallery')
-      for (const [value, text] of Object.entries(parts.background)) {
-        const btn = button(
-          text,
-          null,
-          () => {
-            update({ background: value as Build['background'] })
-            closePanel(true)
-          },
-          'scene-choice',
-        )
-        const sample = element('i', value)
-        if (value === 'solid') sample.style.background = b.backdrop
-        btn.prepend(sample)
-        btn.setAttribute('aria-pressed', String(value === b.background))
-        gallery.append(btn)
-      }
-      panel.append(gallery)
-      swatches({ backdrop: 'Choose a solid color' })
-    } else quick(group)
-    placePanel()
+    panel.scrollLeft = 0
+    if (locked(group)) panel.append(lockNote())
+    else quick(group)
     if (focus) panel.querySelector<HTMLElement>('[aria-pressed=true], input')?.focus()
   }
-  function placePanel() {
-    if (!current) return
-    const rect = triggers.get(current)!.getBoundingClientRect()
-    const wide = innerWidth >= 1000
-    const leftSide = rect.left + rect.width / 2 < innerWidth / 2
-    if (wide) stage.dataset.inspect = leftSide ? 'left' : 'right'
-    else stage.removeAttribute('data-inspect')
-    const left = wide
-      ? leftSide
-        ? innerWidth * 0.03
-        : innerWidth * 0.97 - panel.offsetWidth
-      : Math.min(
-          innerWidth - panel.offsetWidth - 12,
-          Math.max(12, rect.left + rect.width / 2 - panel.offsetWidth / 2),
-        )
-    panel.style.left = left + 'px'
-    const margin =
-      innerWidth < 761 ? 12 : Math.max(12, innerHeight - dock.getBoundingClientRect().top + 14)
-    panel.style.bottom = margin + 'px'
-    panel.style.maxHeight =
-      Math.max(150, innerHeight - margin - (innerWidth < 761 ? innerHeight * 0.21 : 18)) + 'px'
+  function locked(g: Section) {
+    return b.kit !== 'custom' && (g === 'layout' || g === 'hardware')
   }
-  window.addEventListener('resize', placePanel)
+  function blocked(g: Section, i: Item) {
+    return locked(g) || (b.kit !== 'custom' && !!i.patch.switch && !compatible(i.patch.switch))
+  }
+  function lockNote() {
+    const note = element('div', 'lock-note')
+    note.append(
+      element(
+        'span',
+        '',
+        partName('case', b) +
+          ' · ' +
+          dimensions(b).board.keys.length +
+          ' keys · ' +
+          parts.plate[b.plate] +
+          ' · ' +
+          parts.mount[b.mount] +
+          ' · MX only',
+      ),
+      button(
+        'Use Custom case',
+        null,
+        () => {
+          closePanel()
+          applyItem('case', catalog('case', b)[0])
+          if (page) showPage()
+        },
+        'unlock',
+      ),
+    )
+    return note
+  }
   document.addEventListener('pointerdown', (e) => {
     if (
       !current ||
@@ -928,7 +952,7 @@ export function studio(
             ' / ' +
             layouts[item.build.layout] +
             ' / ' +
-            themes[item.build.theme][0],
+            partName('theme', item.build),
         ),
       )
       const remove = button(
@@ -1065,22 +1089,6 @@ export function studio(
     element('span', '', 'Drag to rotate'),
   )
   for (const key of Object.keys(groups) as Group[]) {
-    if (key === 'background') {
-      const picker = button(
-        'Background',
-        Images,
-        () => {
-          if (current === key) closePanel()
-          else openPanel(key)
-        },
-        'background-picker',
-      )
-      picker.setAttribute('aria-controls', 'options')
-      picker.setAttribute('aria-expanded', 'false')
-      triggers.set(key, picker)
-      stage.append(picker)
-      continue
-    }
     const trigger = element('button', 'trigger')
     const illustration = element('i', 'part ' + key)
     illustration.setAttribute('aria-hidden', 'true')
@@ -1100,13 +1108,11 @@ export function studio(
   }
   function sync() {
     for (const [key, trigger] of triggers) {
-      if (key === 'background') continue
       const value = partName(key, b)
       trigger.querySelector('strong')!.textContent = value
       trigger.title = groups[key] + ' · ' + value
     }
-    stage.dataset.background = b.background
-    stage.style.setProperty('--backdrop', b.backdrop)
+
     const { alpha, mod, accent, shell } = palette(b)
     for (const [key, value] of Object.entries({
       alpha,

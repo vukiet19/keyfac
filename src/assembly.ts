@@ -58,7 +58,7 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     layers[name] = new T.Group()
     body.add(layers[name])
   }
-  const { w, d, gap, radius } = dimensions(b)
+  const { w, d, angle, port, radius } = dimensions(b)
   const black = '#22252b'
   function finish(color: string, metalness = 0, roughness = 0.52) {
     return new T.MeshStandardMaterial({ color, metalness, roughness })
@@ -102,7 +102,20 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     )
   }
   // Stepped lower shell, narrow light pipe, machined upper lip and recessed seat.
-  place(body, panel(w - 0.33, d - 0.32, 0.18, radius, [], 0.07), casing, 0.095)
+  // Taper the lower casting. The back face and feet remain parallel to the desktop.
+  const slope = Math.tan(angle)
+  const base = panel(w - 0.33, d - 0.32, 0.18, radius, [], 0.07)
+  const pts = base.attributes.position
+  for (let i = 0; i < pts.count; i++) {
+    const y = pts.getY(i)
+    pts.setY(i, y + T.MathUtils.clamp(1 - y / 0.18, 0, 1) * slope * (pts.getZ(i) - d / 2))
+  }
+  base.computeVertexNormals()
+  place(body, base, b.kit === 'tofu40' ? finish(b.weight, 0.6) : casing, 0.095)
+  const back = new T.Group()
+  back.matrixAutoUpdate = false
+  back.matrix.set(1, 0, 0, 0, 0, 1, slope, (-d / 2) * slope, 0, 0, 1, 0, 0, 0, 0, 1)
+  body.add(back)
   const pipe = finish(b.lighting === 'glow' ? b.light : black)
   if (b.lighting === 'glow') {
     pipe.emissive.set(b.light)
@@ -136,90 +149,185 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
       )
     box(body, 0.026, 0.014, 0.13, x, 1.342, z - r * 0.62, black)
   }
-  if (b.kit === 'm1w' || b.kit === 'neo80' || b.kit === 'neo65') {
+  if (b.kit === 'm1w') {
     for (const side of [-1, 1])
       box(body, 0.038, 0.119, d * 0.59, (side * w) / 2, 0.52, 0, b.inlay, 0.015, 0.6)
   }
-  if (b.kit === 'rainy' || b.kit === 'nut' || b.kit === 'lucky') {
-    const x = w / 2 - 0.19,
-      z = -d / 2 + 0.56
-    for (let i = 0; i < 3; i++)
-      place(
-        body,
-        new T.CylinderGeometry(0.054, 0.054, 0.027, b.kit === 'nut' ? 6 : 24),
-        finish(i === 0 ? b.weight : b.inlay, 0.38),
-        0.751,
-        x,
-        z + 0.19 * i,
-      )
+  // Mill the upper frame around the actual matrix, including arrow and F-row blockers.
+  if (b.kit !== 'custom') {
+    const rects = board.keys.map(({ x, y, w, h }) => ({ x, y, w, h }))
+    if (b.kit === 'm1w' || b.kit === 'zoom') rects.push({ x: 15, y: 0, w: 1, h: 1 })
+    const ys = [...new Set(rects.flatMap((k) => [k.y, k.y + k.h]))].sort((a, c) => a - c)
+    for (let i = 1; i < ys.length; i++) {
+      const a = ys[i - 1],
+        end = ys[i]
+      let cursor = 0
+      const spans = rects.filter((k) => k.y < end && k.y + k.h > a).sort((a, c) => a.x - c.x)
+      for (const k of [...spans, { x: board.width, w: 0 }]) {
+        if (k.x - cursor > 0.09)
+          box(
+            layers.plate,
+            k.x - cursor - 0.016,
+            0.14,
+            end - a - 0.009,
+            (cursor + k.x - board.width) / 2,
+            0.661,
+            (end + a - board.height) / 2,
+            shell,
+            0.018,
+            0.47,
+          )
+        cursor = k.x + k.w
+      }
+    }
   }
-  // Inset weight and two enamel pieces face the bottom.
-  place(
-    body,
-    panel(
-      w * (b.kit === 'neo65' ? 0.89 : b.kit === 'tofu' ? 0.51 : 0.68),
-      d * (b.kit === 'neo80' ? 0.32 : 0.52),
-      0.06,
-      0.22,
-    ),
-    finish(b.weight, 0.62, 0.28),
-    -0.022,
-  )
-  if (b.kit === 'wave') {
-    for (let i = -33; i <= 33; i++)
-      box(body, 0.082, 0.035, 0.115, i * 0.14, -0.055, 0.28 * Math.sin(i * 0.29), b.inlay)
-  } else if (b.kit === 'lucky' || b.kit === 'nut' || b.kit === 'rainy') {
-    for (let i = 0; i < 4; i++)
-      place(
-        body,
-        new T.CylinderGeometry(0.33, 0.33, 0.057, b.kit === 'nut' ? 6 : 32),
-        finish(b.inlay, 0.44),
-        -0.06,
-        Math.cos((i * Math.PI) / 2) * 0.47,
-        Math.sin((i * Math.PI) / 2) * 0.47,
+  const weight = (width: number, depth: number, z = 0, tint = b.weight, y = -0.014) =>
+    place(back, panel(width, depth, 0.032, 0.12, [], 0.011), finish(tint, 0.72, 0.25), y, 0, z)
+  const disc = (r: number, x: number, z: number, col: string, y = -0.04) =>
+    place(back, new T.CylinderGeometry(r, r, 0.037, 64), finish(col, 0.58, 0.27), y, x, z)
+  const line = (pts: number[][], col: string, r = 0.023, y = -0.047) =>
+    place(
+      back,
+      new T.TubeGeometry(
+        new T.CatmullRomCurve3(pts.map(([x, z]) => new T.Vector3(x, 0, z))),
+        48,
+        r,
+        6,
+        false,
+      ),
+      finish(col, 0.44),
+      y,
+    )
+  const kit = b.kit
+  if (kit === 'rainy') {
+    const plate = weight(w - 1.1, d * 0.45, -d * 0.14)
+    plate.material = new T.MeshPhysicalMaterial({
+      color: b.weight,
+      metalness: 0.63,
+      roughness: 0.2,
+      iridescence: 1,
+      iridescenceIOR: 1.65,
+      iridescenceThicknessRange: [260, 600],
+    })
+    const x = -w * 0.32
+    for (const [dx, dz, r] of [
+      [-0.35, 0, 0.24],
+      [0, -0.13, 0.37],
+      [0.35, 0, 0.25],
+    ])
+      disc(r, x + dx, dz, b.inlay)
+    box(back, 0.82, 0.045, 0.22, x, -0.042, 0.14, b.inlay)
+  } else if (kit === 'neo65' || kit === 'neo80') {
+    const z = kit === 'neo65' ? -d * 0.11 : 0
+    weight(w - 1.5, d * (kit === 'neo65' ? 0.48 : 0.36), z)
+    disc(0.59, 0, z, shell)
+    disc(0.48, 0, z, b.weight, -0.06)
+    box(back, 0.104, 0.03, 1.28, 0, -0.084, z, shell).rotation.y = -0.68
+  } else if (kit === 'nut') {
+    const z = -d * 0.16
+    weight(w - 1.4, d * 0.37, z)
+    disc(0.4, 0, z, b.inlay)
+    box(back, 0.97, 0.052, 0.21, 0, -0.061, z - 0.29, b.inlay, 0.09, 0.52)
+    box(back, 0.08, 0.05, 0.2, 0, -0.063, z - 0.46, b.inlay).rotation.y = 0.36
+    box(back, 1.09, 0.044, 0.72, -w * 0.34, -0.04, z, black)
+    box(back, 0.91, 0.05, 0.56, -w * 0.34, -0.055, z, '#adaeb4')
+    box(back, w * 0.8, 0.045, 0.071, 0, 0.01, d * 0.26, b.inlay)
+  } else if (kit === 'tofu40') {
+    weight(w - 1.2, d - 0.98, 0, '#c98562')
+    for (const side of [-1, 1])
+      for (let i = -5; i <= 5; i++) {
+        const x = i * 0.95
+        line(
+          [
+            [0, 0],
+            [x * 0.3 - side * 0.34, side * 0.74],
+            [x, side * 1.83],
+          ],
+          b.inlay,
+          0.019,
+        )
+      }
+    disc(0.49, 0, 0, b.weight, -0.064)
+    disc(0.29, 0, 0, b.inlay, -0.08)
+  } else if (kit === 'zoom') {
+    weight(w - 1.27, d - 1.24)
+    weight(w - 1.94, d - 1.86, 0, shell, -0.04)
+    disc(1, 0, 0, b.weight, -0.063)
+    disc(0.86, 0, 0, b.inlay, -0.084)
+    line(
+      [
+        [-0.42, -0.34],
+        [0.41, -0.34],
+        [-0.41, 0.34],
+        [0.42, 0.34],
+      ],
+      b.weight,
+      0.036,
+      -0.115,
+    )
+  } else if (kit === 'wave') {
+    weight(0.85 * w, d * 0.47)
+    for (let j = -1; j <= 1; j++)
+      line(
+        Array.from({ length: 41 }, (_, i) => [(i - 20) * 0.29, Math.sin(i * 0.41) * 0.43 + j * 0.18]),
+        b.inlay,
       )
-  } else {
-    const mark = box(body, w * 0.5, 0.042, 0.062, 0, -0.052, 0, black)
-    mark.scale.x = 0.9
-    for (let i = -1; i <= 1; i++) {
-      const inset = box(
-        body,
+  } else if (kit === 'custom') {
+    weight(w * 0.68, d * 0.52)
+    for (let i = -1; i <= 1; i++)
+      box(
+        back,
         0.38,
         0.056,
         1.28,
         i * 0.54,
-        -0.063,
+        -0.047,
         0,
         i === -1 ? b.inlay : b.stripe,
         0.022,
         0.2,
-      )
-      inset.rotation.y = -0.39
-    }
+      ).rotation.y = -0.39
   }
   for (const sx of [-1, 1])
     for (const sz of [-1, 1]) {
-      const rise = sz < 0 ? 0.06 * (d - 1.3) : 0
+      const x = sx * (w / 2 - 0.86),
+        z = sz * (d / 2 - 0.42)
       box(
-        body,
-        1.46,
-        0.146 + rise,
-        0.31,
-        sx * (w / 2 - 1.4),
-        -0.013 - rise / 2,
-        sz * (d / 2 - 0.65),
+        back,
+        kit === 'tofu40' ? w * 0.36 : 0.93,
+        0.168,
+        0.274,
+        kit === 'tofu40' ? sx * w * 0.25 : x,
+        -0.034,
+        z,
         black,
-        0.072,
+        0.085,
       )
-      const x = sx * (w / 2 - 0.64),
-        z = sz * (d / 2 - 1.32)
-      place(body, new T.CylinderGeometry(0.11, 0.11, 0.06, 20), finish('#87868a', 0.65), 0.007, x, z)
-      place(body, new T.CylinderGeometry(0.054, 0.054, 0.07, 6), finish(black), 0.003, x, z)
+      if (!['neo65', 'neo80', 'rainy', 'nut', 'tofu40'].includes(kit)) {
+        place(
+          back,
+          new T.CylinderGeometry(0.092, 0.092, 0.04, 20),
+          finish('#87868a', 0.65),
+          0.008,
+          sx * (w / 2 - 0.48),
+          z * 0.76,
+        )
+        place(
+          back,
+          new T.CylinderGeometry(0.047, 0.047, 0.052, 6),
+          finish(black),
+          0.001,
+          sx * (w / 2 - 0.48),
+          z * 0.76,
+        )
+      }
     }
-  const port = -w / 2 + 1.57
-  box(body, 0.74, 0.29, 0.09, port, 0.493, -d / 2, '#98989e', 0.044, 0.74)
-  box(body, 0.6, 0.205, 0.08, port, 0.493, -d / 2 - 0.019, black)
-  box(body, 0.41, 0.044, 0.04, port, 0.493, -d / 2 - 0.051, '#c1bec1')
+  // Port bezel, metal socket, recessed insulator, contact tongue.
+  const edge = -d / 2
+  box(body, 0.72, 0.322, 0.054, port, 0.498, edge, black, 0.025)
+  box(body, 0.53, 0.21, 0.063, port, 0.498, edge, '#c1c1be', 0.031, 0.78)
+  box(body, 0.461, 0.159, 0.068, port, 0.498, edge, '#121216', 0.033)
+  box(body, 0.332, 0.037, 0.074, port, 0.498, edge, '#727176', 0.014)
   const holes: T.Path[] = []
   type Point = [number, number, number]
   const wireColor = { steel: '#b4bac0', gold: '#e5b360', black: '#2e3036' }[b.wire]
@@ -264,8 +372,8 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     batch.castShadow = batch.receiveShadow = true
     group.add(batch)
   }
-  const cutW = w - gap + 0.08,
-    cutD = d - gap + 0.08
+  const cutW = board.width + 0.08,
+    cutD = board.height + 0.08
   const finishColor = {
     black: '#2d3033',
     white: '#eee9db',
@@ -383,7 +491,7 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
   instances(group, new T.BoxGeometry(0.18, 0.14, 0.18), posts, '#eee6d0', 0.209)
   instances(group, new T.BoxGeometry(1.25, 0.044, 0.044), wires, wireColor, 0, 0.5)
   instances(group, new T.BoxGeometry(0.044, 0.044, 1.25), vertical, wireColor, 0, 0.5)
-  if (b.layout === 'arrow' || b.layout === 'function') {
+  if (b.kit === 'custom' && (b.layout === 'arrow' || b.layout === 'function')) {
     const z = board.height / 2 - 0.5
     box(layers.plate, 0.864, 0.1, 0.856, 4.5, 0.67, z, shell, 0.045, 0.42)
     for (let i = -1; i <= 1; i++)

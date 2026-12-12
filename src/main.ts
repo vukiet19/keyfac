@@ -1,3 +1,4 @@
+import { printing } from './print.ts'
 import '@fontsource-variable/manrope'
 import '@fontsource-variable/space-grotesk'
 import './style.css'
@@ -38,7 +39,8 @@ function redraw() {
     const button = document.createElement('button')
     button.type = 'button'
     button.dataset.code = key.code
-    button.textContent = build.legends === 'blank' ? '' : key.label
+    const face = printing(build, key, paint)
+    button.textContent = face.leaf ? '❧' : face.label
     button.tabIndex = -1
     button.setAttribute('aria-label', key.code)
     Object.assign(button.style, {
@@ -46,8 +48,8 @@ function redraw() {
       top: (key.y / board.height) * 100 + '%',
       width: (key.w / board.width) * 100 + '%',
       height: (key.h / board.height) * 100 + '%',
-      background: paint[key.kind],
-      color: paint[`${key.kind}Ink`],
+      background: face.color,
+      color: face.ink,
     })
     flatKeys.set(key.code, button)
     flat.append(button)

@@ -1,3 +1,4 @@
+import { printing } from './print.ts'
 import { profileHeights } from './products.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -100,14 +101,8 @@ const shiftMarks: Record<string, string> = {
   '/': '?',
   '`': '~',
 }
-function legend(
-  key: Key,
-  base: string,
-  ink: string,
-  accent: string,
-  mode: Build['legends'],
-  theme: string,
-) {
+function legend(key: Key, face: ReturnType<typeof printing>, mode: Build['legends']) {
+  const { color: base, label, ink, leaf } = face
   const w = 192 * key.w,
     h = 192 * key.h
   return texture(w, h, (g) => {
@@ -116,46 +111,47 @@ function legend(
     if (mode === 'blank') return
     g.fillStyle = ink
     g.textBaseline = 'middle'
-    const label = key.label
+
     const print = (text: string, x: number, y: number, size: number) => {
       g.font = 'bold ' + size + 'px Arial, sans-serif'
       g.fillText(text, x, y, w - 66)
     }
-    if (theme.endsWith('samurai') && key.code.startsWith('Key')) {
-      const i = 'QWERTYUIOPASDFGHJKLZXCVBNM'.indexOf(key.label)
-      if (i >= 0) print('たていすかんなにらせちとしはきくまのりつさそひこみも'[i], 107, 113, 35)
-    }
-    if (key.code === 'Space' && ['botanical', 'yeeti', 'laser', 'olivia'].includes(theme)) {
-      g.textAlign = 'center'
-      print(
-        ({ botanical: '❧', yeeti: '❄', laser: '≋', olivia: '♥' } as Record<string, string>)[theme],
-        w * 0.87,
-        h / 2,
-        67,
-      )
-    } else if (key.code === 'Space') {
-      g.fillStyle = accent
-      for (let i = 0; i < 3; i++) {
-        g.beginPath()
-        const x = w - 160 + 22 * i
-        g.moveTo(x, 114)
-        g.lineTo(x + 19, 76)
-        g.lineTo(x + 33, 76)
-        g.lineTo(x + 14, 114)
-        g.fill()
-      }
-    } else if (mode === 'center') {
-      g.textAlign = 'center'
-      print(label, w / 2, h / 2, label.length === 1 ? 61 : 36)
-    } else if (key.code.startsWith('Arrow')) {
+    if (leaf) {
+      g.translate(w / 2, h / 2)
+      g.strokeStyle = ink
+      g.lineWidth = 4
+      g.lineCap = 'round'
+      g.beginPath()
+      g.moveTo(-108, 8)
+      g.bezierCurveTo(-40, 11, 47, -10, 109, -6)
+      g.stroke()
+      for (let i = -3; i <= 3; i++)
+        for (const side of [-1, 1]) {
+          g.save()
+          g.translate(i * 25, -i * 2)
+          g.scale(1, side)
+          g.beginPath()
+          g.moveTo(0, 0)
+          g.quadraticCurveTo(3, 21, 29, 31)
+          g.quadraticCurveTo(26, 10, 0, 0)
+          g.stroke()
+          g.restore()
+        }
+    } else if (key.code.startsWith('Space')) return
+    else if (key.code.startsWith('Arrow')) {
       g.textAlign = 'center'
       print(label, w / 2, h / 2, 76)
     } else if (shiftMarks[label] && !key.code.startsWith('Numpad')) {
-      print(shiftMarks[label], 48, 65, 38)
-      print(label, 48, 121, 39)
+      if (mode === 'center') g.textAlign = 'center'
+      const left = mode === 'center' ? w / 2 : 48
+      print(shiftMarks[label], left, 65, 38)
+      print(label, left, 121, 39)
+    } else if (mode === 'center' || ['⇧', '↹', '⇪', '↵', '⊞', '←'].includes(label)) {
+      g.textAlign = 'center'
+      print(label, w / 2, h / 2, label.length === 1 ? 66 : 35)
     } else {
       const size = label.length === 1 ? 56 : label.length < 4 ? 39 : 32
-      print(label, 46, 77, size)
+      print(label, 43, 72, size)
       if (key.code === 'Enter' || key.code === 'Backspace' || key.code === 'Tab') {
         g.textAlign = 'right'
         print(key.code === 'Enter' ? '↵' : key.code === 'Tab' ? '⇥' : '←', w - 46, 114, 45)
@@ -377,29 +373,26 @@ export function createScene(
     body.add(shadow)
     layers = assembly(body, b, board, wood)
     for (const key of board.keys) {
-      const row = Math.max(0, Math.round(key.y - board.height + 5))
-      const id = [key.w, key.h, row].join('x')
+      const row =
+        b.theme === 'retro' && b.capMode === 'fixed' && b.profile === 'sa'
+          ? 2
+          : Math.max(0, Math.round(key.y - board.height + 5))
+      const id = [key.w, key.h, row, Number(key.code.startsWith('Space'))].join('x')
       if (!geometries.has(id))
         geometries.set(
           id,
-          capGeometry(key.w - 0.057, key.h - 0.057, key.code === 'Space', b.profile, row),
+          capGeometry(key.w - 0.057, key.h - 0.057, key.code.startsWith('Space'), b.profile, row),
         )
-      let color = paint[key.kind]
-      if (b.capMode === 'fixed') {
-        if (b.theme === 'nine' && key.code === 'Enter') color = '#98ac94'
-        if (b.theme === 'retro' && key.kind === 'mod')
-          color = ['#954035', '#b75236', '#da7330', '#da953e', '#5d929b'][Math.min(4, row)]
-        if (b.theme === 'laser' && key.code.startsWith('Digit')) color = '#30234e'
-      }
-      const text = paint[`${key.kind}Ink`]
+      const face = printing(b, key, paint)
+      const { color } = face
       const side = new T.MeshStandardMaterial({
         color: new T.Color(color).multiplyScalar(0.83),
         roughness: 0.65,
         vertexColors: true,
       })
       const top = new T.MeshStandardMaterial({
-        map: legend(key, color, text, accent, b.legends, b.capMode === 'fixed' ? b.theme : ''),
-        roughness: b.material === 'pbt' ? 0.84 : 0.27,
+        map: legend(key, face, b.legends),
+        roughness: b.material === 'pbt' ? 0.78 : 0.52,
         emissive: accent,
         emissiveIntensity: 0,
         vertexColors: true,

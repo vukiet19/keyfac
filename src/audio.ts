@@ -140,6 +140,7 @@ export class Player {
     }
   }
   async down(token: string, code: string, build: Build) {
+    if (code === 'SpaceRight') code = 'Space'
     if (this.media) return this.media.down(token, code, build, tone(build, code))
     const strike: Strike = { released: false }
     this.strikes.set(token, strike)

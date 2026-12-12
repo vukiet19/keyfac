@@ -1,3 +1,4 @@
+import { printing } from '../src/print.ts'
 import { kits, profiles, retail, switchInfo } from '../src/products.ts'
 import { strict as assert } from 'node:assert'
 import { readFileSync, statSync } from 'node:fs'
@@ -22,7 +23,10 @@ const legacy = Object.fromEntries(
 assert.deepEqual(parseBuild(legacy), defaults)
 for (const [id, options] of Object.entries(parts))
   for (const opt of Object.keys(options)) {
-    assert.equal(parseBuild({ ...legacy, capMode: 'custom', [id]: opt })[id], opt)
+    assert.equal(
+      parseBuild({ ...legacy, capMode: 'custom', [id]: opt })[id],
+      id === 'background' ? 'desk' : opt,
+    )
   }
 for (const id of Object.keys(switches)) assert.ok(switchInfo(id).brand)
 for (const kit of Object.keys(kits)) {
@@ -30,8 +34,47 @@ for (const kit of Object.keys(kits)) {
   assert.equal(item.shell, kits[kit].shell)
   assert.equal(item.rim, kits[kit].rim)
   assert.equal(item.case, 'aluminum')
-  if (kit === 'm1w' || kit === 'zoom')
-    assert.equal(dimensions({ ...item, layout: 'function' }).board.keys.length, 82)
+  const { board, w, d } = dimensions(item)
+  assert.equal(item.layout, kits[kit].layout)
+  assert.deepEqual(
+    parseBuild({
+      ...item,
+      switch: 'lekker',
+      plate: 'steel',
+      layout: 'full',
+      lighting: 'glow',
+      mount: 'sandwich',
+      wire: 'gold',
+    }),
+    item,
+  )
+  assert.equal(
+    board.keys.length,
+    {
+      rainy: 81,
+      wave: 80,
+      m1w: 82,
+      zoom: 80,
+      tofu40: 42,
+      tofu: 61,
+      neo65: 67,
+      neo80: 87,
+      lucky: 83,
+      nut: 66,
+    }[kit],
+    kit,
+  )
+  assert.ok(board.width < w && board.height < d)
+  for (const a of board.keys) {
+    assert.ok(a.x >= 0 && a.y >= 0 && a.x + a.w <= board.width && a.y + a.h <= board.height)
+    for (const c of board.keys)
+      if (a !== c)
+        assert.ok(
+          a.code !== c.code &&
+            (a.x + a.w <= c.x || c.x + c.w <= a.x || a.y + a.h <= c.y || c.y + c.h <= a.y),
+          kit + ' ' + a.code + ' ' + c.code,
+        )
+  }
 }
 for (const theme of Object.keys(retail))
   for (const edition of Object.keys(profiles)) {
@@ -68,7 +111,16 @@ for (const sw of Object.keys(switches)) {
     packs.add(recording({ ...defaults, switch: sw, material }))
 }
 assert.equal(packs.size, 9)
-for (const bg of ['alpine', 'desk']) assert.ok(statSync('public/' + bg + '.webp').size > 10000)
+const key = (theme, code) =>
+  printing(
+    { ...defaults, theme },
+    makeBoard('full').keys.find((k) => k.code === code),
+  )
+assert.equal(key('yeeti', 'KeyE').color, key('yeeti', 'KeyS').color)
+assert.equal(key('redsamurai', 'Enter').color, key('redsamurai', 'ArrowUp').color)
+assert.equal(key('olivia', 'Space').color, key('olivia', 'Escape').color)
+assert.equal(key('botanical', 'Enter').leaf, true)
+assert.equal(new Set(['KeyQ', 'KeyE', 'KeyR', 'KeyT', 'KeyY'].map((c) => key('retro', c).color)).size, 5)
 for (const id of Object.keys(layouts)) {
   const board = makeBoard(id)
   const codes = new Set()

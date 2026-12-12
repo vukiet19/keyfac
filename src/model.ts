@@ -151,7 +151,7 @@ export const defaults: Build = {
   plate: 'alu',
   mount: 'ring',
   stabilizer: 'stock',
-  background: 'studio',
+  background: 'desk',
   lighting: 'off',
   switch: 'black',
   case: 'aluminum',
@@ -210,8 +210,26 @@ export function parseBuild(value: unknown): Build {
     build.capMode = 'custom'
   return enforce(build)
 }
+// Reference assemblies. All dimensions except published drawings use key pitch estimates.
+export const chassis: Record<
+  Exclude<Build['kit'], 'custom'>,
+  [number, number, number, Build['plate'], Build['mount'], number]
+> = {
+  // width, depth, rear port center from case center (U), plate, mounting, typing angle
+  rainy: [317.5 / 19.05, 139.7 / 19.05, 0, 'pp', 'gasket', 7],
+  wave: [16.95, 7.32, 0, 'fr4', 'gasket', 7],
+  m1w: [17.45, 7.65, -5.9, 'pc', 'gasket', 5],
+  zoom: [17.05, 7.46, 0, 'pc', 'gasket', 5],
+  nut: [16.78, 5.87, 0, 'fr4', 'gasket', 6],
+  tofu: [15.48, 5.43, -7, 'alu', 'tray', 7],
+  tofu40: [237.17 / 19.05, 99.1 / 19.05, 0, 'alu', 'gasket', 9],
+  neo65: [16.48, 5.68, 0, 'alu', 'ring', 8],
+  neo80: [18.98, 7.17, 0, 'pc', 'gasket', 8],
+  lucky: [16.88, 7.2, 0, 'fr4', 'gasket', 6],
+}
+export const compatible = (sw: Build['switch']) => sw !== 'topre' && sw !== 'lekker'
 export function enforce(input: Build): Build {
-  const b = { ...input }
+  const b: Build = { ...input, background: 'desk' }
   if (b.capMode === 'fixed') {
     const info = setInfo(b.theme)
     b.material = info.material
@@ -221,6 +239,24 @@ export function enforce(input: Build): Build {
   }
   if (b.kit !== 'custom') {
     const k = kits[b.kit]
+    const [, , , plate, mount] = chassis[b.kit]
+    Object.assign(b, {
+      layout: k.layout,
+      plate,
+      mount,
+      stabilizer: 'stock',
+      foam: b.kit === 'tofu' ? 'none' : 'plate',
+      lighting: 'off',
+      light: defaults.light,
+      pcbGauge: 'standard',
+      pcbFinish: 'auto',
+      film: 'none',
+      lining: 'none',
+      tape: 'none',
+      spring: 'medium',
+      wire: 'steel',
+    })
+    if (!compatible(b.switch)) b.switch = 'black'
     b.case = 'aluminum'
     b.rim = k.rim
     b.shell = k.shell
@@ -231,14 +267,15 @@ export function enforce(input: Build): Build {
   return b
 }
 export function dimensions(b: Build) {
-  const board = makeBoard(b.layout)
-  if (b.layout === 'function' && (b.kit === 'm1w' || b.kit === 'zoom'))
-    board.keys = board.keys.filter((k) => k.code !== 'Insert')
+  const board = makeBoard(b.layout, b.kit)
+  const size = b.kit === 'custom' ? null : chassis[b.kit]
   const gap = { slim: 0.44, classic: 0.68, block: 0.81, wide: 1.1, round: 0.74 }[b.rim]
   return {
     board,
-    w: board.width + gap,
-    d: board.height + gap,
+    w: size?.[0] ?? board.width + gap,
+    d: size?.[1] ?? board.height + gap,
+    port: size?.[2] ?? -board.width / 2 + 1,
+    angle: ((size?.[5] ?? 4) * Math.PI) / 180,
     gap,
     radius: { slim: 0.16, classic: 0.24, block: 0.095, wide: 0.34, round: 0.43 }[b.rim],
   }
@@ -310,6 +347,7 @@ const names: Record<string, string> = {
   ArrowRight: '→',
   Enter: 'enter',
   Space: '',
+  SpaceRight: '',
   PageUp: 'pg up',
   PageDown: 'pg dn',
   Backquote: '`',
@@ -334,11 +372,14 @@ const names: Record<string, string> = {
   NumpadDecimal: '.',
   NumpadEnter: 'enter',
 }
-export function makeBoard(id: Build['layout']) {
+export function makeBoard(id: Build['layout'], kit: Build['kit'] = 'custom') {
   const keys: Key[] = []
   const wide = id === 'tenkeyless' || id === 'full'
   const arrows = id === 'arrow' || id === 'function'
-  const start = wide || id === 'function' ? 1.3 : 0
+  const wave = kit === 'wave',
+    zoom = kit === 'zoom',
+    rainy = kit === 'rainy'
+  const start = wave || rainy ? 1.25 : zoom || wide ? 1.5 : id === 'function' ? 1.3 : 0
   function row(x: number, y: number, text: string) {
     for (const part of text.split(' ')) {
       const [code, width, height] = part.split(':')
@@ -361,6 +402,17 @@ export function makeBoard(id: Build['layout']) {
       })
       x += w
     }
+  }
+  if (kit === 'tofu40') {
+    row(0, 0, 'Escape KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP Backspace')
+    row(0, 1, 'Tab:1.25 KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Enter:1.75')
+    row(0, 2, 'ShiftLeft:1.75 KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period ShiftRight:1.25')
+    row(
+      0,
+      3,
+      'ControlLeft:1.25 MetaLeft:1.25 AltLeft:1.25 Space:2.25 SpaceRight:2.75 AltRight:1.25 ControlRight ContextMenu',
+    )
+    return { keys, width: 12, height: 4 }
   }
   if (id === 'mini') {
     row(0, 0, 'Escape KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP Backspace:1.5')
@@ -395,15 +447,45 @@ export function makeBoard(id: Build['layout']) {
     start + 4,
     'ControlLeft:1.25 MetaLeft:1.25 AltLeft:1.25 Space:6.25 ' +
       (arrows
-        ? 'AltRight ControlRight'
+        ? wave
+          ? 'AltRight:1.5 ControlRight:1.5'
+          : zoom || rainy || kit === 'm1w'
+            ? 'AltRight:1.25 ControlRight:1.25'
+            : 'AltRight ControlRight'
         : 'AltRight:1.25 MetaRight:1.25 ContextMenu:1.25 ControlRight:1.25'),
   )
   if (arrows) {
-    row(13, start + 4, 'ArrowLeft ArrowDown ArrowRight')
-    ;['Delete', 'PageUp', 'PageDown', 'End'].forEach((code, i) => row(15, start + i, code))
+    if (wave) {
+      const up = keys.find((k) => k.code === 'ArrowUp')!
+      up.x += 0.25
+      up.y += 0.25
+    }
+    row(wave ? 13.25 : 13, start + 4 + (wave ? 0.25 : 0), 'ArrowLeft ArrowDown ArrowRight')
+    const nav = wave
+      ? ['PageUp', 'PageDown']
+      : zoom || rainy
+        ? ['Home', 'PageUp', 'PageDown']
+        : kit === 'nut'
+          ? ['Delete', 'PageUp', 'PageDown']
+          : ['Delete', 'PageUp', 'PageDown', 'End']
+    nav.forEach((code, i) => row(wave ? 15.25 : 15, start + i, code))
   }
-  if (id === 'function')
-    row(0, 0, 'Escape F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 PrintScreen Home Insert')
+  if (id === 'function') {
+    if (wave || rainy || zoom) {
+      row(0, 0, 'Escape')
+      row(1.25, 0, 'F1 F2 F3 F4')
+      row(5.5, 0, 'F5 F6 F7 F8')
+      row(9.75, 0, 'F9 F10 F11 F12')
+      row(14, 0, zoom ? 'Delete' : 'PrintScreen')
+      if (!zoom) row(wave ? 15.25 : 15, 0, 'Delete')
+    } else
+      row(
+        0,
+        0,
+        'Escape F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 PrintScreen Home' +
+          (kit === 'm1w' ? '' : ' Insert'),
+      )
+  }
   if (wide) {
     row(0, 0, 'Escape')
     row(2, 0, 'F1 F2 F3 F4')
@@ -422,5 +504,5 @@ export function makeBoard(id: Build['layout']) {
     row(18.7, start + 3, 'Numpad1 Numpad2 Numpad3 NumpadEnter:1:2')
     row(18.7, start + 4, 'Numpad0:2 NumpadDecimal')
   }
-  return { keys, width: Math.max(...keys.map((k) => k.x + k.w)), height: start + 5 }
+  return { keys, width: Math.max(...keys.map((k) => k.x + k.w)), height: start + 5 + (wave ? 0.25 : 0) }
 }

@@ -1,9 +1,9 @@
 import { defaults, layouts, makeBoard, switches, themes, voices, type Build } from './model.ts'
 import { kits, profiles, setInfo, switchInfo } from './products.ts'
 export const routes = {
+  case: 'case',
   switch: 'switch',
   theme: 'keycaps',
-  case: 'case',
   layout: 'layout',
   hardware: 'internals',
   sound: 'sound',
@@ -202,6 +202,7 @@ export function activeId(group: Section, b: Build): string {
     return b.capMode === 'custom'
       ? 'custom'
       : b.theme + (b.edition === 'original' ? '' : '-' + b.edition)
+  if (group === 'hardware' && b.kit !== 'custom') return 'stock'
   if (group === 'case') return b.kit
   if (group === 'switch' || group === 'layout') return b[group]
   return (
@@ -210,11 +211,17 @@ export function activeId(group: Section, b: Build): string {
     )?.id ?? 'custom'
   )
 }
+export function itemName(item: Item) {
+  const brand = item.fields.Brand
+  return brand && item.id !== 'custom' && !item.title.startsWith(brand + ' ')
+    ? brand + ' ' + item.title
+    : item.title
+}
 export function partName(group: Section, b: Build) {
-  if (group === 'theme') return b.capMode === 'custom' ? 'Custom keycaps' : themes[b.theme][0]
-  if (group === 'case') return b.kit === 'custom' ? 'Custom case' : kits[b.kit].name
+  if (group === 'hardware' && b.kit !== 'custom') return 'Stock · ' + b.plate.toUpperCase()
   const id = activeId(group, b)
-  return catalog(group, b).find((item) => item.id === id)?.title ?? 'Custom'
+  const item = catalog(group, b, b.edition).find((i) => i.id === id)
+  return item ? itemName(item) : 'Custom'
 }
 export function preferences(warn: (text: string) => void) {
   const key = 'keyfac.picks.v1'
