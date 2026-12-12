@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-12 · M0–M12 complete · catalog release verified
+Updated 2026-12-12 · M13 complete · M14 underway
 
 ## Context
 
@@ -23,6 +23,11 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M10 · Typed parts and simulation.
 - [x] M11 · Six pages and quick picks.
 - [x] M12 · Regression, visual review and delivery.
+
+- [x] M13 · Reference study and visual acceptance.
+- [ ] M14 · Fixed kit dimensions, compatibility and key printing.
+- [ ] M15 · Shared product renders, 3D desk and stable quick menus.
+- [ ] M16 · Regression, screenshots and publication.
 
 ## Work log
 
@@ -70,6 +75,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M12 · Build, catalog, Chrome integration, workbench and cross-engine tests passed on the final application. Reviewed the new mobile tabs and M1W, Neo65 and Internals previews. The online gallery showed ten product images and switching back restored all 17 local previews. Updated README, screenshots and VERIFICATION.md.
 
+- M12 pushed as 32de7dd. Inspected all ten source images. Yeeti, SA 1976, Laser, Samurai and Botanical need individual color and print maps. Reviewing kit dimensions, USB location, rear details and layouts.
+
+- M13 · Added product variants, source links and limitations in REFERENCES.md. Compared ten key sets, kit drawings and firmware matrices.
+
 ## Remaining work
 
-The six-page release is implemented. Hot ranking is local, with curated cold-start picks. Product visuals and modeled sound are approximations. Lucky75 remains a concept. Original photos require online access. Real phone and speaker checks from VERIFICATION.md remain unverified.
+Implement native kit constraints and geometry, per-key graphics, workspace and previews. Verify all routes.

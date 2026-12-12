@@ -120,3 +120,25 @@ The studio remains a playable home screen. Each dock opens a short list with a l
 1. Verify every part ID and sample, native layouts, dimensions, presets and locks. Test older JSON, corrupt data, repeated hot selection, favorites, reload, back/forward, filters and import/export.
 2. Update the previous browser tests for the new page paths, retain regression checks for playback and rendering. Check production desktop and phone views and default network isolation.
 3. Refresh documentation, screenshots and progress. Push main after each reviewed milestone and verify remote state.
+
+## Fourth iteration · physical references and workspace
+
+The previous renderer reused an ANSI template, three colors and a generic backplate. Two-dimensional card drawings diverged from the actual board. The dock changed scene bounds and the surface was a fixed photo. Replace these assumptions at their source.
+
+### M13 · Evidence and visual acceptance
+1. Inspect original kit diagrams, manufacturer specs, rear views, VIA definitions and actual base-set images. Document the reference variant and confidence level in REFERENCES.md. Separate observed features, inferred dimensions and illustrative substitutions.
+2. Keep Three.js for a shared geometric model. Derive small product renders from the same meshes and materials as the interactive stage. Preserve local operation, release GPU resources and avoid multiple permanent WebGL contexts.
+3. Review assembled and rear views plus off-axis, short and mobile captures. Use fixture checks for key positions, colors, lock enforcement and UI bounds.
+
+### M14 · Kit-first configuration
+1. Move Case to the start of both menus. Show brands beside product names. Define one native layout per fixed SKU. Centralize kit constraints at application, storage, quick menu, import and preset boundaries. Keep compatible MX cap sets and switches selectable. Prevent sensor, layout and internal conflicts. Provide an explicit path back to Custom case.
+2. Replace shared shell details with SKU geometry, calibrated perimeter dimensions, distinct backs, feet, USB-C recesses, dials and accent hardware. Prioritize visible surfaces. Model only enough of the internals for inspection.
+3. Draw print per key. Match base colors, accents, row placement, shifted characters, navigation, legends and icon choices across ten named sets. Reuse the lookup for the flat fallback.
+
+### M15 · Rendering and interaction
+1. Render catalog assets locally from geometry. Model switch stem construction, pins, housings and material families. Inspect full-color product renders with and without a GPU.
+2. Build a dimensional wooden desk and workspace props. Use a real orbit camera with a shared pivot and lighting. Preserve top, low, zoom, pan and exploded inspection. Render the underside over a blurred desk pass. Retire flat scenes and migrate older scene choices.
+3. Place quick menus in the control area outside the stage. Assert that opening any menu preserves both the scene rectangle and the projected keyboard, including mobile.
+
+### M16 · Regression and release
+Run model and browser suites, including fixed/custom swaps and import conflicts. Inspect and publish current captures and note the limits of photo-derived geometry. Push milestones with the progress log.
