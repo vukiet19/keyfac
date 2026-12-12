@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-12 · M0–M4 complete · local studio ready
+Updated 2026-12-12 · M5 complete · M6 underway
 
 ## Context
 
@@ -13,6 +13,11 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M2 · Interactive 3D and fallback.
 - [x] M3 · Configurator, settings, presets and help.
 - [x] M4 · Regression, visual review and local handoff.
+
+- [x] M5 · Parts research and implementation plan.
+- [ ] M6 · Perspective renderer and assembly views.
+- [ ] M7 · Parts configurator and backgrounds.
+- [ ] M8 · Compatibility, audio evidence and handoff.
 
 ## Work log
 
@@ -36,6 +41,8 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M4 · Reinstalled dependencies from the lockfile in an isolated copy. Build and all production Playwright checks passed, including the 2× touch regression. Local probes at 1440 and 390 px measured about 839 KiB transferred, one WebGL context, zero broken requests and zero layout shift. The parts dock keeps taller targets for the material thumbnail and selection on two lines.
 
+- M5 · Mapped Cat 60 assembly choices and component sources in PARTS.md. Added acceptance checks to the plan. Firefox and WebKit test runtimes installed.
+
 ## Remaining work
 
-All local web milestones are complete. See README.md for startup and verification. Optional follow-up includes physical iOS and Android testing, Safari and Firefox checks, listening tests on speakers and hardware latency measurement. The browser suite confirms scheduling and decoded sample selection. The lazy 3D bundle is about 541 kB minified or 136 kB gzip, above the default Vite size advisory. The audio engine uses recorded samples and modeled adjustments.
+Renderer, controls, backgrounds, bundle split and regression. No physical mobile device detected.

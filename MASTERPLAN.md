@@ -69,3 +69,29 @@ Each milestone updates PROGRESS.md in the working tree as work proceeds. Stage o
 ## Maintenance
 
 When adding a switch, update the recording provenance, regenerate the sprite, validate every range and exercise rapid switching. When changing layout, check row widths, duplicate IDs and pointer picking in both renderers. For future improvements, compare native audio latency on physical devices and profile the slowest GPU before increasing shadow resolution.
+
+## Second iteration · the assembly workbench
+
+Follow the [research and part mappings](PARTS.md). The three review angles exposed unstable scale during orbit, flat projection, thin stacked blocks, stretched wood UVs and shallow dishes. The keyboard should remain the primary object on a short laptop screen.
+
+### M5 · Research and contracts
+1. Verify the Cat 60 controls against the assembly guide. Trace selection dependencies, visual targets and sensor families.
+2. Separate documented product characteristics from approximations and the nine existing recording banks. Store public sources with the plan.
+3. Preserve local builds, JSON, layout codes, shortcuts, reduced motion and the flat fallback. Default only fields added in this iteration when reading older saves. Reject invalid palette and enum fields.
+
+### M6 · Renderer
+1. Retain Three.js and TypeScript. Procedural geometry allows holes and supports to track five layouts without downloading five GLB models. Use instancing for repeated details and canvas textures for local print. Dispose replaced GPU resources.
+2. Use a perspective lens, fit the eight corners for preset views, allow user zoom, limit accidental quarter turns, and add explicit top, side, underside and exploded views. Separate layer transforms from key travel. Check the same short viewport as the review.
+3. Model chamfers, recessed plate, PCB, sockets, switches, stabilizers, foam, foot pads, port, rear weight and inlays. Vary cap slope, crown, dish and roughness. Add contact shadow, fill and highlights. Map grain at a consistent physical scale.
+4. Keep rendering on demand. Split cacheable Three core from WebGL code with Vite. Inspect actual output sizes without raising the warning threshold.
+
+### M7 · Workbench
+1. Group switches by sound provenance, expose mechanism and automatically select the PCB family. Apply distinct Web Audio curves for modeled presets.
+2. Add profile, legends, shell and palette editing. Separate mount, plate, stabilization and damping from layout. Make changes visible from the relevant view and retain them through export.
+3. Offer a quiet studio, custom solid, desk and mountain print. Bundle generated WebP locally and request large backgrounds only as needed. Keep controls readable over dark and busy scenes.
+4. Verify new fields through model, audio, renderer, flat view, help, storage and import. Avoid rebuilding GPU resources for volume or tuning.
+
+### M8 · Evidence
+1. Check clean build, original flows, legacy imports, invalid colors, layout count, new controls, camera presets and image loading. Review screenshots at desktop, short, and phone sizes.
+2. Run local Chromium, Firefox and WebKit checks and touch emulation. Record actual renderer and sound path. Measure digital output and browser latency estimates separately from physical round trip.
+3. Record available hardware. Physical iPhone / Android, Safari and calibrated speaker tests require real devices and a loopback path. Keep any unverified checks explicit with reproduction steps. Refresh README, progress and preview. Commit and push each milestone.
