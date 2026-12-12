@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.audit/
+.taste-skill/
+.hallmark/
+*.log
+.env*
+.DS_Store
