@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-12 · M0–M8 complete · local verification passed
+Updated 2026-12-12 · M9 complete · M10 underway
 
 ## Context
 
@@ -18,6 +18,11 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M6 · Perspective renderer and assembly views.
 - [x] M7 · Parts configurator and backgrounds.
 - [x] M8 · Compatibility, audio evidence and handoff.
+
+- [x] M9 · Catalog research and navigation plan.
+- [ ] M10 · Typed parts and simulation.
+- [ ] M11 · Six pages and quick picks.
+- [ ] M12 · Regression, visual review and delivery.
 
 ## Work log
 
@@ -53,6 +58,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M8 · Clean isolated build and both Chrome suites passed. Reviewed the final low, end-on, exploded, solid, alpine and desk captures. Chrome and Firefox reported nonzero post-compressor output. Windows WebKit passed paired media starts and stops in desktop and iPhone emulation. Queried shared endpoint periods. See [verification](VERIFICATION.md) for the evidence and limits.
 
+- M8 pushed as 880eed7. New scope covers six pages, locally ranked quick choices, favorites, immutable product editions, custom modes and expanded internals. User confirmed MonsGeek M1W.
+
+- M9 · Reviewed catalog sources, confirmed M1W, specified local ranking and separated product editions from custom edits. See MASTERPLAN.md and PARTS.md.
+
 ## Remaining work
 
-Local software milestones are complete. Physical iOS and Android checks, Apple Safari, listening on actual speakers and headphones, and calibrated key-to-output timing are unverified. No physical phone, Safari installation or calibrated measurement path was available here. See [the hardware checklist](VERIFICATION.md#hardware-boundary).
+Build catalog and model changes, six pages, local quick picks and tests. Hardware checklist remains in VERIFICATION.md.

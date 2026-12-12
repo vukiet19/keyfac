@@ -95,3 +95,28 @@ Follow the [research and part mappings](PARTS.md). The three review angles expos
 1. Check clean build, original flows, legacy imports, invalid colors, layout count, new controls, camera presets and image loading. Review screenshots at desktop, short, and phone sizes.
 2. Run local Chromium, Firefox and WebKit checks and touch emulation. Record actual renderer and sound path. Measure digital output and browser latency estimates separately from physical round trip.
 3. Record available hardware. Physical iPhone / Android, Safari and calibrated speaker tests require real devices and a loopback path. Keep any unverified checks explicit with reproduction steps. Refresh README, progress and preview. Commit and push each milestone.
+
+## Third iteration · separate parts pages
+
+The studio remains a playable home screen. Each dock opens a short list with a link to a full, addressable page. A single live board and audio context follow the user between pages. The existing local build and background must survive navigation and reloads.
+
+### M9 · Selection and provenance
+1. Review product pages and distinguish reference profiles from visual adaptations. Use MonsGeek M1W as confirmed by the user. Map Yeti to GMK Yeeti, Rainny75 to Rainy75 and Wave75 to PMOKEY.
+2. Keep image references tied to their source pages. Draw offline keyboard previews from actual key layouts, palettes and case parameters. Offer original retailer imagery on demand where available. Mark adaptations clearly.
+3. Rank hot picks by repeated explicit selections in this browser. Seed empty history with a short curated list and label it. Favorites are independent, deduplicated and persisted locally. Never collect keystrokes, infer global market share or promote a one-off nonfavorite.
+
+### M10 · Catalog and physical model
+1. Add typed switch family, brand, sound and source filters. Preserve the licensed sample banks. Model new voices individually and label them.
+2. Bind each named set to its colors, legends and material. Offer fixed editions across supported profiles with clear labels for adaptations. Only Custom allows free changes. Keep the same lock on cases, including imports and indirect controls. Migrate legacy hand-tuned builds.
+3. Add compact 40% support, native kit layouts and responsive case silhouettes. Model differences in bezel, edge treatment, inset weight, side strips, indicator and dial. Permit layout experiments with a visible adaptation notice.
+4. Expand the internal stack with plate, mounting, PCB, acoustic layers, switch pads, treatment, stabilizers and lighting. Couple choices to geometry or sound. Include reusable internal stacks and sound presets.
+
+### M11 · Navigation and editing
+1. Give Switch, Keycaps, Case, Layout, Internals and Sound separate hash URLs, browser history and a studio return action. Keep live preview, saved builds and audio usable. Reset filters on page change.
+2. Make each catalog searchable, filterable and favoritable. Show applied choices and an immediate preview. Keep quick menus limited to hot and favorite entries. Keep background and master volume accessible.
+3. Design desktop split views and mobile stacked views. Preserve keyboard navigation, scrollability, focused editing, flat fallback and local storage recovery.
+
+### M12 · Acceptance
+1. Verify every part ID and sample, native layouts, dimensions, presets and locks. Test older JSON, corrupt data, repeated hot selection, favorites, reload, back/forward, filters and import/export.
+2. Update the previous browser tests for the new page paths, retain regression checks for playback and rendering. Check production desktop and phone views and default network isolation.
+3. Refresh documentation, screenshots and progress. Push main after each reviewed milestone and verify remote state.
