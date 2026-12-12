@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-12 · M11 complete · M12 underway
+Updated 2026-12-12 · M0–M12 complete · catalog release verified
 
 ## Context
 
@@ -22,7 +22,7 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M9 · Catalog research and navigation plan.
 - [x] M10 · Typed parts and simulation.
 - [x] M11 · Six pages and quick picks.
-- [ ] M12 · Regression, visual review and delivery.
+- [x] M12 · Regression, visual review and delivery.
 
 ## Work log
 
@@ -66,6 +66,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M11 · Six hash routes, inline 3D preview, presets, search, filters, local hot picks, favorite hearts, reusable custom drafts and opt-in product photos. Inspected desktop and phone screenshots. Updated the phone navigation to expose every page and seated the dials in the last 75% function position.
 
+- M11 pushed as 6e82b86. Passed desktop layout review, new home ranking and favorites, locked editions, 40% case pairing, component draft recall, six page routes, mobile widths and previous browser flows. Confirmed all ten product photos actually decoded in Chrome. Added an opt-in online gallery with local fallbacks.
+
+- M12 · Build, catalog, Chrome integration, workbench and cross-engine tests passed on the final application. Reviewed the new mobile tabs and M1W, Neo65 and Internals previews. The online gallery showed ten product images and switching back restored all 17 local previews. Updated README, screenshots and VERIFICATION.md.
+
 ## Remaining work
 
-Run new and migrated suites. Refresh screenshots and reference documentation, then verify remote main.
+The six-page release is implemented. Hot ranking is local, with curated cold-start picks. Product visuals and modeled sound are approximations. Lucky75 remains a concept. Original photos require online access. Real phone and speaker checks from VERIFICATION.md remain unverified.

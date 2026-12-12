@@ -29,3 +29,12 @@ No physical phone, Apple Safari runtime or calibrated electromechanical loopback
 - On macOS Safari repeat the same desktop preset, orbit, play and storage checks. Record OS, browser version, output route and whether Web Audio was available.
 - With a listener on speakers and headphones, compare quiet letters, spacebar, fast repetitions and the fixed demo across switch families at a comfortable volume. Check for clicks, missing releases, clipping and unwanted sprite spill. Document listening conditions.
 - For physical latency, capture switch closure and analog audio onset on a common clock. Separate first-load and warmed presses. Record the median and p95 across at least 30 trials per route, keeping sample rate and output device fixed. No physical latency or subjective listening result is claimed here.
+
+## Catalog iteration · M9 through M12
+
+The build now checks six layouts from 44 to 104 keys, plus 82-key M1W and Zoom75 renderings on the 75% layout. The 3D chunks measure 214.90 and 368.83 kB, about 151.13 kB gzip in total. The catalog and interface are in the main module at 59.93 kB or 23.75 kB gzip.
+
+- Run `npm run test:catalog` after building. The suite uses Chrome without WebGL. It checks all six routes, search, switch filters, initial suggestions, repeated selection, pinning and unpinning, custom drafts, fixed editions, sensor and kit layout changes, preset restoration, browser history, reload and overflow at five widths.
+- The Chrome and workbench suites use the same routes and the live WebGL preview. The compatibility suite edits the profile after selecting Custom keycaps. Local-only assertions cover the default offline previews.
+- Manually verified the ten photo endpoints with HTTP HEAD and decoded all ten original images in Chrome through the Product photo action. The online gallery created ten image entries. Switching back restored 17 procedural thumbnails. These checks depend on external hosts and are kept out of automated offline tests.
+- To repeat the photo check, open Keycaps, select a retail colorway and choose Product photo. Then close the dialog and enable Show original photos online. Source links and local previews are available if an image fails. The gallery is off by default and resets on page change.

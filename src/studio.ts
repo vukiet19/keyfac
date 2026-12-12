@@ -152,7 +152,13 @@ export function studio(
     if (page) {
       const loaded = Object.hasOwn(diff, 'layout') && Object.hasOwn(diff, 'volume')
       if (loaded) showPage()
-      else if (page === 'hardware' || page === 'sound') showCards()
+      else if (page === 'hardware' || page === 'sound') {
+        const id = activeId(page, b)
+        if (id === 'custom' && !results.querySelector('[data-item=custom]')) showCards()
+        results.querySelectorAll<HTMLElement>('.entry').forEach((entry) => {
+          entry.querySelector('button')?.setAttribute('aria-pressed', String(entry.dataset.item === id))
+        })
+      }
     }
     persist()
   }
@@ -269,8 +275,10 @@ export function studio(
     if (item.id === 'custom' && group !== 'switch' && group !== 'layout') {
       const draft = drafts.get(group)
       if (draft) diff = { ...take(draft, customFields[group]), ...diff }
-      else if (group === 'hardware') diff = { ...diff, plate: 'copper', mount: 'top' }
-      else if (group === 'sound') diff = { ...diff, depth: 1 }
+      else if (group === 'hardware' || group === 'sound') {
+        tell('Edit the controls to create your custom preset.')
+        return
+      }
     }
     if (activeId(group, b) !== item.id) prefs.record(group, item.id)
     update(diff)
@@ -366,6 +374,7 @@ export function studio(
   let page: Section | undefined
   let edition: Build['edition'] = 'original'
   let search = ''
+  let onlinePhotos = false
   let liked = false
   const filters = new Map<string, string>()
   function renderSelection() {
@@ -438,6 +447,8 @@ export function studio(
         ...catalog(g, b),
         ...(Object.keys(profiles) as Build['profile'][]).flatMap((p) => catalog(g, b, p).slice(1)),
       ]
+    if ((g === 'sound' || g === 'hardware') && !drafts.has(g))
+      all = all.filter((item) => item.id !== 'custom')
     const ordered = all.filter(
       (item) =>
         (!liked || prefs.has(g, item.id)) &&
@@ -485,7 +496,17 @@ export function studio(
       )
       action.setAttribute('aria-pressed', String(active))
       action.setAttribute('aria-label', 'Apply ' + item.title)
-      action.prepend(thumbnail(g, item, b))
+      const reference = item.patch.theme && photos[item.patch.theme]
+      const previewBuild = item.id === 'custom' ? (drafts.get(g) ?? b) : b
+      if (g === 'theme' && onlinePhotos && reference) {
+        const img = element('img', 'thumb online')
+        img.loading = 'lazy'
+        img.alt = item.title + ' original product'
+        img.referrerPolicy = 'no-referrer'
+        img.onerror = () => img.replaceWith(thumbnail(g, item, previewBuild))
+        img.src = reference.photo
+        action.prepend(img)
+      } else action.prepend(thumbnail(g, item, previewBuild))
       action.append(element('small', '', item.description))
       if (g === 'switch') action.append(element('small', 'source', item.fields.Source))
       entry.append(
@@ -560,7 +581,21 @@ export function studio(
         edition = editions.value as Build['edition']
         showCards()
       }
-      tabs.append(editions)
+      const gallery = button(
+        'Show original photos online',
+        Images,
+        () => {
+          onlinePhotos = !onlinePhotos
+          gallery.setAttribute('aria-pressed', String(onlinePhotos))
+          gallery.querySelector('span')!.textContent = onlinePhotos
+            ? 'Show local previews'
+            : 'Show original photos online'
+          showCards()
+        },
+        'gallery-mode',
+      )
+      gallery.setAttribute('aria-pressed', 'false')
+      tabs.append(editions, gallery)
     }
   }
   function renderEditor() {
@@ -644,6 +679,7 @@ export function studio(
     }
     filters.clear()
     search = ''
+    onlinePhotos = false
     liked = false
     edition = page === 'theme' ? b.edition : 'original'
     heading.replaceChildren(element('h2', '', labels[page]), element('small'))

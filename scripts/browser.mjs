@@ -1,3 +1,4 @@
+import { navigation } from './routes.mjs'
 import assert from 'node:assert/strict'
 import { readFile, mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright'
@@ -34,10 +35,7 @@ async function open(gl = true, options = {}) {
 }
 function controls(page) {
   const button = (name) => page.getByRole('button', { name, exact: true })
-  const pick = async (group, name) => {
-    await page.locator('.trigger').filter({ hasText: group }).click()
-    await page.locator('.option').filter({ hasText: name }).first().click()
-  }
+  const { pick } = navigation(page)
   const ready = () => page.waitForFunction(() => document.querySelector('#audio').textContent === '')
   const played = () => page.evaluate(() => window.notes)
   return { button, pick, ready, played }
@@ -54,12 +52,12 @@ async function integration() {
     await page.keyboard.up('a')
     await page.waitForFunction(() => window.notes.length >= 2)
     assert.equal((await played()).length, 2)
-    await page.locator('canvas').click()
+    await page.locator('#scene canvas').click()
     assert.equal((await played()).length, 4)
-    const initial = await page.locator('canvas').screenshot()
+    const initial = await page.locator('#scene canvas').screenshot()
     await button('Top view').click()
     await page.waitForTimeout(150)
-    assert.ok(!initial.equals(await page.locator('canvas').screenshot()))
+    assert.ok(!initial.equals(await page.locator('#scene canvas').screenshot()))
     await button('Zoom in').click()
     await button('Zoom out').click()
     await button('Reset view').click()
@@ -68,7 +66,7 @@ async function integration() {
     await page.mouse.move(175, 203, { steps: 4 })
     await page.mouse.up()
     await page.waitForTimeout(100)
-    assert.ok(!initial.equals(await page.locator('canvas').screenshot()))
+    assert.ok(!initial.equals(await page.locator('#scene canvas').screenshot()))
     await button('Reset view').click()
     for (const [name, duration] of [
       ['MX Red', 47],
@@ -88,11 +86,17 @@ async function integration() {
     for (const item of ['Acrylic', 'Polymer', 'Walnut']) await pick('Case', item)
     for (const item of ['Sorbet', 'Deep sea', 'Glacier', 'After dark', 'Matcha'])
       await pick('Keycaps', item)
-    await page.locator('.trigger').filter({ hasText: 'Sound' }).click()
+    const { open: go, apply, close } = navigation(page)
+    await go('Keycaps')
+    await apply('Custom keycaps')
     await button('ABS').click()
+    await close()
+    await go('Internals')
     await button('Full').click()
+    await close()
+    await go('Sound')
     await page.getByRole('slider', { name: 'Pitch' }).press('ArrowRight')
-    await page.keyboard.press('Escape')
+    await close()
     await button('Mute').click()
     await button('Unmute').click()
     await button('Save build').click()
@@ -107,7 +111,10 @@ async function integration() {
     await pick('Case', 'Aluminum')
     await button('My builds').click()
     await page.locator('.load').filter({ hasText: 'First board' }).click()
-    assert.match(await page.locator('#dock').innerText(), /Walnut/)
+    assert.equal(
+      await page.evaluate(() => JSON.parse(localStorage.getItem('keyfac.v1')).current.case),
+      'wood',
+    )
     await button('My builds').click()
     const downloading = page.waitForEvent('download')
     await button('Export current').click()
@@ -125,8 +132,12 @@ async function integration() {
       })
     await upload('{"bad":1}')
     await page.locator('.warning').filter({ hasText: 'valid' }).waitFor()
-    assert.match(await page.locator('#dock').innerText(), /Walnut/)
+    assert.equal(
+      await page.evaluate(() => JSON.parse(localStorage.getItem('keyfac.v1')).current.case),
+      'wood',
+    )
     preset.build.theme = 'dusk'
+    preset.build.capMode = 'fixed'
     await upload(JSON.stringify(preset))
     await page.locator('dialog').waitFor({ state: 'hidden' })
     assert.match(await page.locator('#dock').innerText(), /After dark/)
@@ -238,7 +249,7 @@ async function touch() {
     await page.goto(url)
     await page.waitForSelector('canvas')
     await ready()
-    const canvas = page.locator('canvas')
+    const canvas = page.locator('#scene canvas')
     assert.ok(
       await canvas.evaluate(
         (el) =>
@@ -250,9 +261,11 @@ async function touch() {
     await canvas.tap()
     await page.waitForFunction(() => window.notes.length === 2)
     await page.locator('.trigger').filter({ hasText: 'Sound' }).tap()
-    assert.ok(await page.getByRole('slider', { name: 'Volume' }).isVisible())
+    await page.locator('a.browse').tap()
+    await page.locator('.editor input[aria-label="Volume"]').waitFor()
+    await page.locator('a[href="#/internals"]').tap()
     await button('Full').tap()
-    await button('Close options').tap()
+    await navigation(page).close()
     await button('Save build').tap()
     await page.getByLabel('Build name').fill('Mobile')
     await page.locator('dialog .primary').tap()

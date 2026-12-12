@@ -11,6 +11,7 @@
     "sounds": "node scripts/sounds.mjs",
     "test": "node scripts/browser.mjs",
     "test:workbench": "node scripts/workbench.mjs",
+    "test:catalog": "node scripts/catalog.mjs",
     "test:compat": "node scripts/compat.mjs"
   },
   "dependencies": {

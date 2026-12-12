@@ -3,6 +3,7 @@ import { strict as assert } from 'node:assert'
 import { readFileSync, statSync } from 'node:fs'
 import {
   defaults,
+  dimensions,
   parts,
   colors,
   pcb,
@@ -29,6 +30,8 @@ for (const kit of Object.keys(kits)) {
   assert.equal(item.shell, kits[kit].shell)
   assert.equal(item.rim, kits[kit].rim)
   assert.equal(item.case, 'aluminum')
+  if (kit === 'm1w' || kit === 'zoom')
+    assert.equal(dimensions({ ...item, layout: 'function' }).board.keys.length, 82)
 }
 for (const theme of Object.keys(retail))
   for (const edition of Object.keys(profiles)) {

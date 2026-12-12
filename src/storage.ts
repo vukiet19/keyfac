@@ -1,11 +1,11 @@
-import { defaults, parseBuild, type Build } from './model.ts'
+import { enforce, defaults, parseBuild, type Build } from './model.ts'
 
 export type Preset = { name: string; build: Build }
 const key = 'keyfac.v1'
 export function readState(): { current: Build; saved: Preset[]; error?: string } {
   try {
     const data = localStorage.getItem(key)
-    if (!data) return { current: { ...defaults }, saved: [] }
+    if (!data) return { current: enforce({ ...defaults, kit: 'neo65' }), saved: [] }
     const { current, saved } = JSON.parse(data)
     if (!Array.isArray(saved) || saved.length > 32) throw Error()
     return {

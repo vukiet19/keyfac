@@ -1,3 +1,4 @@
+import { navigation } from './routes.mjs'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 import assert from 'node:assert/strict'
@@ -24,32 +25,29 @@ try {
     await page.screenshot({ path: '.audit/' + name + '.png' })
   }
   const btn = (name) => page.getByRole('button', { name, exact: true })
-  const open = (name) => page.locator('.trigger').filter({ hasText: name }).click()
-  const pick = async (a, b) => {
-    await open(a)
-    await page.locator('.option').filter({ hasText: b }).first().click()
-  }
+  const { open, close, pick, apply } = navigation(page)
   const select = (label, value) => page.getByLabel(label, { exact: true }).selectOption(value)
   const current = () => page.evaluate(() => JSON.parse(localStorage.getItem('keyfac.v1')).current)
-  const close = () => btn('Close options').click()
+
   await pick('Case', 'Walnut')
   await pick('Keycaps', 'Matcha')
   await pick('Switch', 'Lekker L60')
   await open('Internals')
-  assert.match(await page.locator('#options').innerText(), /Hall effect/)
+  assert.match(await page.locator('.selection').innerText(), /Hall effect/)
   await select('Plate', 'brass')
   await select('Mount', 'gasket')
   await select('Stabilizers', 'tuned')
-  const fits = () => page.locator('#options').evaluate((el) => el.scrollWidth <= el.clientWidth + 1)
+  const fits = () => page.locator('.catalog').evaluate((el) => el.scrollWidth <= el.clientWidth + 1)
   assert.ok(await fits(), 'Desktop parts panel overflow')
   await btn('Full').click()
   await select('Lighting', 'glow')
-  await page.locator('.inspect').first().click()
+  await btn('Exploded view').click()
   await shot('inspector')
   await close()
   await shot('assembly')
   await btn('Reset view').click()
   await open('Keycaps')
+  await apply('Custom keycaps')
   await select('Profile', 'sa')
   await select('Legends', 'center')
   await page.getByLabel('Accents', { exact: true }).fill('#ed9a43')
@@ -62,7 +60,7 @@ try {
   await shot('mountain')
   await btn('Background').click()
   await page.getByLabel('Choose a solid color').fill('#509688')
-  await close()
+  await btn('Close options').click()
   const state = await current()
   assert.equal(state.background, 'solid')
   assert.equal(state.backdrop, '#509688')
@@ -86,7 +84,7 @@ try {
   assert.deepEqual(await current(), state)
   await open('Case')
   await page.getByLabel('Weight', { exact: true }).fill('#4677ad')
-  await page.locator('.inspect').first().click()
+  await btn('Underside').click()
   await close()
   await shot('back')
   assert.equal((await current()).weight, '#4677ad')
@@ -107,7 +105,7 @@ try {
   await shot('small')
   for (const group of ['Internals', 'Case', 'Switch', 'Keycaps', 'Sound']) {
     await open(group)
-    const overflow = await page.locator('#options').evaluate((el) => el.scrollWidth - el.clientWidth)
+    const overflow = await page.locator('.catalog').evaluate((el) => el.scrollWidth - el.clientWidth)
     assert.ok(overflow <= 1, group + ' overflow ' + overflow)
     await close()
   }

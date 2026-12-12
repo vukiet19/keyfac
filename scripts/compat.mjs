@@ -94,8 +94,11 @@ try {
         assert.ok(signal.peak < 1)
       }
       await page.locator('.trigger').filter({ hasText: 'Keycaps' }).click()
+      await page.locator('a.browse').click()
+      await page.getByRole('button', { name: 'Apply Custom keycaps', exact: true }).click()
       await page.getByLabel('Profile', { exact: true }).selectOption('dsa')
-      await page.getByRole('button', { name: 'Close options' }).click()
+      await page.locator('.back-link').click()
+      await page.locator('#dock').waitFor()
       await page.reload()
       await page.waitForSelector('canvas,#flat button')
       assert.equal(

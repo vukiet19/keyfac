@@ -533,3 +533,24 @@
     font-size: 0.725rem;
   }
 }
+.gallery-mode {
+  flex-basis: 100%;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  color: var(--ink);
+  font-weight: 650;
+}
+.gallery-mode svg {
+  width: 16px;
+}
+.gallery-mode[aria-pressed='true'] {
+  background: var(--peach);
+  color: var(--rust);
+}
+.thumb.online {
+  object-fit: contain;
+  background: #eeedea;
+  border-radius: 7px;
+}
