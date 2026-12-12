@@ -1,6 +1,25 @@
 import {
+  take,
+  tuning,
+  inside,
+  activeId,
+  catalog,
+  preferences,
+  partName,
+  routes,
+  labels,
+  type Item,
+  type Section,
+} from './catalog.ts'
+import { kits, photos, setInfo, profiles, switchInfo } from './products.ts'
+import { thumbnail } from './thumbnail.ts'
+import './pages.css'
+import {
   createElement,
-  Check,
+  Heart,
+  ArrowLeft,
+  ArrowUpRight,
+  LayoutGrid,
   ChevronDown,
   CircleHelp,
   FolderOpen,
@@ -23,6 +42,8 @@ import {
 } from 'lucide'
 import {
   cases,
+  enforce,
+  parseBuild,
   defaults,
   layouts,
   switches,
@@ -34,7 +55,7 @@ import {
   colors,
   pcb,
   palette,
-  makeBoard,
+  dimensions,
   voices,
   type Build,
 } from './model.ts'
@@ -123,9 +144,16 @@ export function studio(
     return ok
   }
   function update(diff: Partial<Build>) {
-    b = { ...b, ...diff }
+    b = enforce({ ...b, ...diff })
+    keepDraft()
     change(b)
     sync()
+    renderSelection()
+    if (page) {
+      const loaded = Object.hasOwn(diff, 'layout') && Object.hasOwn(diff, 'volume')
+      if (loaded) showPage()
+      else if (page === 'hardware' || page === 'sound') showCards()
+    }
     persist()
   }
   function range(id: keyof typeof ranges) {
@@ -182,7 +210,7 @@ export function studio(
     select.value = b[id]
     select.onchange = () => update({ [id]: select.value })
     row.append(select)
-    panel.append(row)
+    editor.append(row)
   }
   function swatches(items: Partial<Record<keyof typeof colors, string>>) {
     const row = element('div', 'swatches')
@@ -199,29 +227,460 @@ export function studio(
           ...(id === 'backdrop' ? { background: 'solid' } : {}),
           ...(id === 'light' ? { lighting: 'glow' } : {}),
         })
-        if (id === 'backdrop' || id === 'light') openPanel(current!)
+        if (id === 'backdrop') openPanel('background')
+        if (id === 'light') renderEditor()
       }
       const control = element('label')
       control.append(color, label)
       row.append(control)
     }
-    panel.append(row)
+    if (page) editor.append(row)
+    else panel.append(row)
   }
-  function inspect(action: 'Underside' | 'Exploded view' | 'Reset view') {
-    const view = document.querySelector<HTMLButtonElement>('#view button[title="' + action + '"]')
-    if (!view) return
-    panel.append(
-      button(
-        action === 'Reset view' ? 'Assemble' : action,
-        action === 'Reset view' ? RotateCcw : action === 'Underside' ? PanelBottom : Layers,
-        () => {
-          view.click()
-          if (innerWidth < 1000) closePanel()
-        },
-        'inspect',
+  const prefs = preferences(tell)
+  const customFields = {
+    theme: ['capMode', 'theme', 'profile', 'material', 'alpha', 'accent', 'mod', 'legends', 'edition'],
+    case: ['kit', 'case', 'rim', 'shell', 'weight', 'inlay', 'stripe'],
+    hardware: inside,
+    sound: tuning,
+  } as const
+  const drafts = new Map<Section, Build>()
+  for (const key of Object.keys(customFields) as (keyof typeof customFields)[]) {
+    try {
+      const data = localStorage.getItem('keyfac.draft.' + key)
+      if (data) drafts.set(key, parseBuild(JSON.parse(data)))
+    } catch {
+      /* Missing drafts never prevent navigation. */
+    }
+  }
+  function keepDraft() {
+    for (const group of Object.keys(customFields) as (keyof typeof customFields)[]) {
+      if (activeId(group, b) !== 'custom') continue
+      drafts.set(group, b)
+      try {
+        localStorage.setItem('keyfac.draft.' + group, JSON.stringify(b))
+      } catch {
+        /* Session only. */
+      }
+    }
+  }
+  function applyItem(group: Section, item: Item) {
+    let diff = item.patch
+    if (item.id === 'custom' && group !== 'switch' && group !== 'layout') {
+      const draft = drafts.get(group)
+      if (draft) diff = { ...take(draft, customFields[group]), ...diff }
+      else if (group === 'hardware') diff = { ...diff, plate: 'copper', mount: 'top' }
+      else if (group === 'sound') diff = { ...diff, depth: 1 }
+    }
+    if (activeId(group, b) !== item.id) prefs.record(group, item.id)
+    update(diff)
+    if (group === 'switch' || group === 'sound') preview()
+  }
+  function star(group: Section, item: Item, refresh: () => void) {
+    const marked = prefs.has(group, item.id)
+    const btn = button(
+      (marked ? 'Unfavorite ' : 'Favorite ') + item.title,
+      Heart,
+      () => {
+        prefs.toggle(group, item.id)
+        refresh()
+      },
+      'favorite',
+      true,
+    )
+    btn.setAttribute('aria-pressed', String(marked))
+    return btn
+  }
+  function quick(group: Section) {
+    const picks = prefs.quick(group, b)
+    const link = element(
+      'a',
+      'browse',
+      'Browse all ' +
+        (group === 'switch'
+          ? 'switches'
+          : group === 'case'
+            ? 'cases'
+            : group === 'layout'
+              ? 'layouts'
+              : labels[group].toLowerCase()),
+    )
+    link.href = '#/' + routes[group]
+    link.append(createElement(ArrowUpRight))
+    panel.append(link)
+    for (const [name, items] of [
+      ['Favorites', picks.fav],
+      ['Hot on this device', picks.hot],
+      ['Hot picks · starter list', picks.suggested],
+    ] as const) {
+      if (!items.length) continue
+      subhead(name)
+      for (const item of items) {
+        const row = element('div', 'shortlist')
+        const option = button(
+          item.title,
+          null,
+          () => {
+            applyItem(group, item)
+            closePanel(true)
+          },
+          'option',
+        )
+        option.setAttribute('aria-pressed', String(activeId(group, b) === item.id))
+        option.prepend(thumbnail(group, item, b))
+        if (group === 'theme' && item.patch.edition && item.patch.edition !== 'original')
+          option.append(element('small', '', profiles[item.patch.edition]))
+        row.append(
+          option,
+          star(group, item, () => openPanel(group)),
+        )
+        panel.append(row)
+      }
+    }
+  }
+  const strip = element('div', 'pages-nav')
+  const home = element('a', 'back-link', 'Studio')
+  home.href = '#/'
+  home.prepend(createElement(ArrowLeft))
+  strip.append(home)
+  const pageLinks = element('div', 'page-links')
+  for (const g of Object.keys(routes) as Section[]) {
+    const a = element('a', '', labels[g])
+    a.href = '#/' + routes[g]
+    pageLinks.append(a)
+  }
+  strip.append(pageLinks)
+  const main = document.querySelector('main')!
+  main.before(strip)
+  const aside = element('section', 'catalog')
+  aside.setAttribute('aria-label', 'Parts catalog')
+  main.append(aside)
+  const selection = element('div', 'selection')
+  stage.append(selection)
+  const content = element('div', 'page-content')
+  const editor = element('div', 'editor')
+  const results = element('div', 'results')
+  const bar = element('div', 'filters')
+  const heading = element('div', 'catalog-head')
+  const tabs = element('div', 'facets')
+  let page: Section | undefined
+  let edition: Build['edition'] = 'original'
+  let search = ''
+  let liked = false
+  const filters = new Map<string, string>()
+  function renderSelection() {
+    selection.replaceChildren()
+    if (!page) return
+    const name = partName(page, b)
+    const k = b.kit === 'custom' ? null : kits[b.kit]
+    const meta = {
+      switch: [
+        switchInfo(b.switch).brand,
+        switchInfo(b.switch).type,
+        voices[b.switch] ? 'Modeled' : 'Recorded',
+      ].join(' · '),
+      theme: [
+        b.capMode === 'custom' ? 'Custom' : setInfo(b.theme).brand,
+        profiles[b.profile],
+        b.material.toUpperCase(),
+        ...(b.capMode === 'fixed' && b.profile !== setInfo(b.theme).profile ? ['Adapted'] : []),
+      ].join(' · '),
+      case: k ? k.brand + ' · ' + k.detail : cases[b.case][0] + ' · ' + parts.rim[b.rim],
+      layout: dimensions(b).board.keys.length + ' keys · ' + (b.layout === 'mini' ? 'Compact' : 'ANSI'),
+      hardware: parts.plate[b.plate] + ' · ' + parts.mount[b.mount] + ' · ' + pcb(b.switch),
+      sound: 'Pitch ' + b.pitch + ' st · Depth ' + b.depth + ' dB · Gain ' + b.gain + ' dB',
+    }
+    const info = element('div')
+    info.append(
+      element('h2', '', name),
+      element(
+        'p',
+        '',
+        meta[page] + (k && k.layout !== b.layout ? ' · ' + layouts[b.layout] + ' adapted' : ''),
       ),
     )
+    selection.append(info)
+    const ref = photos[b.theme]
+    if (page === 'theme' && b.capMode === 'fixed' && ref) {
+      const photo = button(
+        'Product photo',
+        Images,
+        () => {
+          modal(name + ' · Product photo')
+          const source = element('a', 'reference', 'View source ↗')
+          source.href = ref.page
+          source.target = '_blank'
+          source.rel = 'noreferrer'
+          const img = element('img', 'product-photo')
+          img.alt = name + ' keycap reference'
+          img.referrerPolicy = 'no-referrer'
+          img.onerror = () =>
+            img.replaceWith(
+              element('p', '', 'Image unavailable. Use the source link to view the original.'),
+            )
+          img.src = ref.photo
+          dialog.classList.add('photo-modal')
+          dialog.append(img, source)
+        },
+        'secondary',
+      )
+      photo.title = 'Load original image from ' + new URL(ref.photo).hostname
+      selection.append(photo)
+    }
   }
+  function showCards() {
+    if (!page) return
+    const g = page
+    const query = search.toLowerCase().trim()
+    let all = catalog(g, b, edition)
+    if (liked && g === 'theme')
+      all = [
+        ...catalog(g, b),
+        ...(Object.keys(profiles) as Build['profile'][]).flatMap((p) => catalog(g, b, p).slice(1)),
+      ]
+    const ordered = all.filter(
+      (item) =>
+        (!liked || prefs.has(g, item.id)) &&
+        [...filters].every(([key, value]) => !value || item.fields[key] === value) &&
+        (
+          item.title +
+          ' ' +
+          item.description +
+          ' ' +
+          Object.values(item.fields).join(' ') +
+          (item.title === 'Yeeti' ? ' yeti' : '')
+        )
+          .toLowerCase()
+          .includes(query),
+    )
+    results.replaceChildren()
+    const count = heading.querySelector('small')!
+    count.textContent = String(ordered.length)
+    for (const item of ordered) {
+      const active = activeId(g, b) === item.id
+      const entry = element('div', 'entry')
+      entry.dataset.item = item.id
+      const action = button(
+        item.title,
+        null,
+        () => {
+          applyItem(g, item)
+          renderEditor()
+          showCards()
+          const card = results.querySelector<HTMLButtonElement>('[data-item="' + item.id + '"] .choose')
+          card?.focus({ preventScroll: true })
+          if (item.id === 'custom') {
+            if (innerWidth > 900) aside.scrollTop = 0
+            else editor.scrollIntoView({ block: 'start' })
+          } else if (g === 'case' || g === 'theme') {
+            if (
+              innerWidth > 900 &&
+              results.querySelector('.choose[aria-pressed=true]')?.getBoundingClientRect().bottom! <
+                aside.getBoundingClientRect().top
+            )
+              aside.scrollTop = 0
+          }
+        },
+        'choose',
+      )
+      action.setAttribute('aria-pressed', String(active))
+      action.setAttribute('aria-label', 'Apply ' + item.title)
+      action.prepend(thumbnail(g, item, b))
+      action.append(element('small', '', item.description))
+      if (g === 'switch') action.append(element('small', 'source', item.fields.Source))
+      entry.append(
+        action,
+        star(g, item, () => {
+          showCards()
+          results
+            .querySelector<HTMLButtonElement>('[data-item="' + item.id + '"] .favorite')
+            ?.focus({ preventScroll: true })
+        }),
+      )
+      results.append(entry)
+    }
+    if (!ordered.length)
+      results.append(
+        element(
+          'p',
+          'empty-list',
+          liked
+            ? 'No matching favorites. Use the heart on a part to add it here.'
+            : 'No parts match. Try another search or filter.',
+        ),
+      )
+  }
+  function makeFilters() {
+    if (!page) return
+    bar.replaceChildren()
+    tabs.replaceChildren()
+    const searchbox = element('input')
+    searchbox.type = 'search'
+    searchbox.placeholder = 'Search ' + labels[page].toLowerCase()
+    searchbox.setAttribute('aria-label', 'Search catalog')
+    searchbox.oninput = () => {
+      search = searchbox.value
+      showCards()
+    }
+    const only = button(
+      'Favorites',
+      Heart,
+      () => {
+        liked = !liked
+        only.setAttribute('aria-pressed', String(liked))
+        const editionFilter = tabs.querySelector<HTMLSelectElement>('[aria-label="Profile editions"]')
+        if (editionFilter) editionFilter.disabled = liked
+        showCards()
+      },
+      'only',
+    )
+    only.setAttribute('aria-pressed', 'false')
+    bar.append(searchbox, only)
+    const all = catalog(page, b)
+    for (const field of Object.keys(all[0].fields)) {
+      const filter = element('select')
+      filter.setAttribute('aria-label', field)
+      filter.append(new Option(field, ''))
+      for (const name of new Set(all.map((a) => a.fields[field]).sort()))
+        filter.append(new Option(name, name))
+      filter.onchange = () => {
+        filters.set(field, filter.value)
+        showCards()
+      }
+      tabs.append(filter)
+    }
+    if (page === 'theme') {
+      const editions = element('select')
+      editions.setAttribute('aria-label', 'Profile editions')
+      editions.append(new Option('Original profiles', 'original'))
+      for (const [id, name] of Object.entries(profiles))
+        editions.append(new Option(name + ' editions', id))
+      editions.value = edition
+      editions.onchange = () => {
+        edition = editions.value as Build['edition']
+        showCards()
+      }
+      tabs.append(editions)
+    }
+  }
+  function renderEditor() {
+    editor.replaceChildren()
+    if (page === 'theme' && b.capMode === 'custom') {
+      selectPart('profile', 'Profile')
+      selectPart('legends', 'Legends')
+      editor.append(segment('material'))
+      swatches({ alpha: 'Alphas', mod: 'Modifiers', accent: 'Accents' })
+    } else if (page === 'case' && b.kit === 'custom') {
+      const base = element('label', 'part-control', 'Material')
+      const list = element('select')
+      list.setAttribute('aria-label', 'Case material')
+      for (const [id, [name]] of Object.entries(cases)) list.append(new Option(name, id))
+      list.value = b.case
+      list.onchange = () => {
+        update({ case: list.value as Build['case'], shell: '' })
+        renderEditor()
+      }
+      base.append(list)
+      editor.append(base)
+      selectPart('rim', 'Case profile')
+      swatches({ shell: 'Shell', weight: 'Weight', inlay: 'Inlay 1', stripe: 'Inlay 2' })
+    } else if (page === 'hardware') {
+      const title = (name: string) => editor.append(element('h3', 'subhead', name))
+      title('Structure')
+      selectPart('plate', 'Plate')
+      selectPart('mount', 'Mount')
+      selectPart('pcbGauge', 'PCB thickness')
+      selectPart('pcbFinish', 'PCB finish')
+      title('Acoustics')
+      editor.append(segment('foam'))
+      selectPart('film', 'Switch pads')
+      selectPart('lining', 'Case lining')
+      selectPart('tape', 'Tape mod')
+      title('Switches & stabilizers')
+      selectPart('spring', 'Spring')
+      selectPart('stabilizer', 'Stabilizers')
+      selectPart('wire', 'Wire')
+      title('Lighting')
+      selectPart('lighting', 'Lighting')
+      swatches({ light: 'Glow color' })
+    } else if (page === 'sound') {
+      if (typeof AudioContext === 'undefined')
+        editor.append(element('p', 'caption', 'Basic audio mode. Tone filters require Web Audio.'))
+      for (const id of ['volume', 'lube', 'pitch', 'brightness', 'depth', 'gain'] as const)
+        editor.append(range(id))
+      editor.append(
+        button(
+          'Reset tuning',
+          RotateCcw,
+          () => {
+            update(take(defaults, tuning))
+            renderEditor()
+          },
+          'secondary',
+        ),
+      )
+    }
+  }
+  function showPage() {
+    closePanel()
+    clear()
+    stopDemo()
+    const slug = location.hash.slice(2)
+    page = (Object.keys(routes) as Section[]).find((g) => routes[g] === slug)
+    document.body.classList.toggle('editing', !!page)
+    strip.hidden = aside.hidden = selection.hidden = !page
+    dock.hidden = !!page
+    const bg = triggers.get('background')!
+    bg.hidden = !!page
+    document.title = page ? labels[page] + ' · Keyfac' : 'Keyfac | Keyboard Studio'
+    pageLinks
+      .querySelectorAll('a')
+      .forEach((a) => a.setAttribute('aria-current', a.hash === location.hash ? 'page' : 'false'))
+    if (!page) {
+      aside.replaceChildren()
+      selection.replaceChildren()
+      window.scrollTo(0, 0)
+      return
+    }
+    filters.clear()
+    search = ''
+    liked = false
+    edition = page === 'theme' ? b.edition : 'original'
+    heading.replaceChildren(element('h2', '', labels[page]), element('small'))
+    const editable = page === 'hardware' || page === 'sound'
+    const caption = element(
+      'p',
+      'catalog-note',
+      page === 'hardware'
+        ? 'PCB sensors follow the switch. Preview parts in Exploded view.'
+        : page === 'sound'
+          ? 'Play a phrase or type to compare settings.'
+          : page === 'case'
+            ? 'A kit loads its native size. Choose Custom case for free editing.'
+            : page === 'theme'
+              ? 'Choose a fixed edition or Custom keycaps to edit the finish.'
+              : page === 'switch'
+                ? 'Select a switch to hear it. Modeled sounds use adjusted recordings.'
+                : 'Changing size adapts the current case and keycaps.',
+    )
+    content.replaceChildren(heading, caption)
+    if (!editable) content.append(bar, tabs)
+    content.append(editor)
+    if (editable) content.append(element('h3', 'subhead', 'Presets'), bar)
+    content.append(results)
+    aside.replaceChildren(content)
+    makeFilters()
+    renderEditor()
+    renderSelection()
+    showCards()
+    aside.scrollTop = 0
+    window.scrollTo(0, 0)
+    if (page === 'hardware')
+      document.querySelector<HTMLButtonElement>('#view [title="Exploded view"]')?.click()
+    else document.querySelector<HTMLButtonElement>('#view [title="Reset view"]')?.click()
+  }
+  window.addEventListener('hashchange', showPage)
+
   function subhead(text: string) {
     panel.append(element('h3', 'subhead', text))
   }
@@ -239,27 +698,7 @@ export function studio(
     )
     panel.replaceChildren(title)
     panel.scrollTop = 0
-    if (group === 'hardware') {
-      panel.append(
-        element(
-          'p',
-          'caption',
-          layouts[b.layout] + ' ANSI · ' + makeBoard(b.layout).keys.length + ' keys',
-        ),
-      )
-      subhead(pcb(b.switch))
-      panel.append(
-        element('p', 'caption', 'PCB follows your switch. This is a visual and sound preview.'),
-      )
-      inspect('Exploded view')
-      inspect('Reset view')
-      selectPart('plate', 'Plate')
-      selectPart('mount', 'Mount')
-      selectPart('stabilizer', 'Stabilizers')
-      panel.append(segment('foam'))
-      selectPart('lighting', 'Lighting')
-      swatches({ light: 'Glow color' })
-    } else if (group === 'background') {
+    if (group === 'background') {
       const gallery = element('div', 'gallery')
       for (const [value, text] of Object.entries(parts.background)) {
         const btn = button(
@@ -279,97 +718,7 @@ export function studio(
       }
       panel.append(gallery)
       swatches({ backdrop: 'Choose a solid color' })
-    } else if (group === 'sound') {
-      if (typeof AudioContext === 'undefined')
-        panel.append(
-          element(
-            'p',
-            'caption',
-            'Basic audio mode. Pitch and volume work here. Tone filters require Web Audio.',
-          ),
-        )
-      const mobileVolume = range('volume')
-      mobileVolume.classList.add('compact-volume')
-      panel.append(mobileVolume)
-      panel.append(segment('material'), segment('foam'))
-      for (const id of ['lube', 'pitch', 'brightness', 'depth', 'gain'] as const) panel.append(range(id))
-      panel.append(
-        button(
-          'Reset tuning',
-          RotateCcw,
-          () => {
-            const { material, foam, lube, pitch, brightness, depth, gain } = defaults
-            update({ material, foam, lube, pitch, brightness, depth, gain })
-            openPanel(group)
-          },
-          'secondary',
-        ),
-      )
-    } else {
-      if (group === 'theme') {
-        selectPart('profile', 'Profile')
-        selectPart('legends', 'Legends')
-        panel.append(segment('material'))
-        swatches({ alpha: 'Alphas', mod: 'Modifiers', accent: 'Accents' })
-        subhead('Color sets')
-      } else if (group === 'case') {
-        swatches({ shell: 'Shell', weight: 'Weight', inlay: 'Inlay 1', stripe: 'Inlay 2' })
-        inspect('Underside')
-        inspect('Reset view')
-        subhead('Case material')
-      } else if (group === 'switch') {
-        subhead(pcb(b.switch))
-        panel.append(
-          element('p', 'caption', 'Selecting a switch previews its sound and matches the sensor board.'),
-        )
-        subhead('Recorded switches')
-      }
-      const catalog = { switch: switches, theme: themes, case: cases, layout: layouts }[group]
-      for (const [value, item] of Object.entries(catalog)) {
-        if (group === 'switch' && value === 'yellow') subhead('Modeled from recordings')
-        const label = typeof item === 'string' ? item : item[0]
-        const option = button(
-          label,
-          null,
-          () => {
-            update({
-              [group]: value,
-              ...(group === 'theme'
-                ? { alpha: '', mod: '', accent: '' }
-                : group === 'case'
-                  ? { shell: '' }
-                  : {}),
-            })
-            closePanel(option.matches(':focus-visible'))
-            if (group === 'switch') preview()
-          },
-          'option',
-        )
-        option.setAttribute('aria-pressed', String(b[group] === value))
-        if (typeof item !== 'string') {
-          const chip = element('i', 'sample')
-          chip.style.background =
-            group === 'theme'
-              ? 'linear-gradient(115deg,' + item[1] + ' 40%,' + item[2] + ' 40% 75%,' + item[3] + ' 75%)'
-              : group === 'case'
-                ? item[1]
-                : item[2]
-          option.prepend(chip)
-          if (group !== 'theme')
-            option.append(
-              element(
-                'small',
-                '',
-                group === 'case'
-                  ? item[2]
-                  : item[1] + (voices[value as Build['switch']] ? ' · Modeled' : ''),
-              ),
-            )
-        }
-        if (b[group] === value) option.append(createElement(Check))
-        panel.append(option)
-      }
-    }
+    } else quick(group)
     placePanel()
     if (focus) panel.querySelector<HTMLElement>('[aria-pressed=true], input')?.focus()
   }
@@ -421,6 +770,7 @@ export function studio(
     stopDemo()
     const heading = element('h2', '', title)
     heading.id = 'dialog-title'
+    dialog.classList.remove('photo-modal')
     dialog.replaceChildren(
       heading,
       button('Close', X, () => dialog.close(), 'dismiss icon', true),
@@ -447,7 +797,7 @@ export function studio(
       ],
       [
         'Shape the sound',
-        'Six switches use recording banks. Seven modeled switches adapt those recordings with pitch and EQ. Case and key size change pitch and tone. Foam and lube soften highs and shorten the tail. Keycap colors affect appearance only.',
+        'Six switches use recording banks. Additional modeled switches adapt those recordings with pitch and EQ. Case and key size change pitch and tone. Foam and lube soften highs and shorten the tail. Keycap colors affect appearance only.',
       ],
       [
         'Choose a material',
@@ -459,7 +809,7 @@ export function studio(
       ],
       [
         'Change the finish',
-        'Choose a profile and edit three colors under Keycaps. Choosing a color set resets those overrides. Case controls the shell, weight and two rear inlays. Background changes your workspace.',
+        'Open Parts to browse the full catalogs. Mark favorites with a heart. Hot picks reflect repeated selections here, with starter suggestions until then. Select Custom keycaps or Custom case for free editing. Background changes your workspace.',
       ],
       [
         'Keep a build',
@@ -600,7 +950,10 @@ export function studio(
     true,
   )
   volume.append(mute, range('volume'))
+  const browse = button('Parts', LayoutGrid, () => (location.hash = '#/switch'), 'secondary parts-btn')
+  browse.setAttribute('aria-label', 'Parts')
   nav.append(
+    browse,
     volume,
     button('Help', CircleHelp, help, 'icon', true),
     element('i', 'divider'),
@@ -710,22 +1063,11 @@ export function studio(
     dock.append(trigger)
   }
   function sync() {
-    const tuned = (['foam', 'material', 'lube', 'pitch', 'brightness', 'depth', 'gain'] as const).some(
-      (id) => b[id] !== defaults[id],
-    )
-    const labels = {
-      switch: switches[b.switch][0],
-      case: cases[b.case][0],
-      theme: themes[b.theme][0],
-      layout: layouts[b.layout],
-      hardware: parts.plate[b.plate],
-      background: parts.background[b.background],
-      sound: tuned ? 'Custom' : 'Default',
-    }
     for (const [key, trigger] of triggers) {
       if (key === 'background') continue
-      trigger.querySelector('strong')!.textContent = labels[key]
-      trigger.title = groups[key] + ' · ' + labels[key]
+      const value = partName(key, b)
+      trigger.querySelector('strong')!.textContent = value
+      trigger.title = groups[key] + ' · ' + value
     }
     stage.dataset.background = b.background
     stage.style.setProperty('--backdrop', b.backdrop)
@@ -745,13 +1087,15 @@ export function studio(
     slider.value = String(b.volume)
     slider.style.setProperty('--fill', b.volume + '%')
     volume.querySelector('output')!.textContent = b.volume + '%'
-    const compact = panel.querySelector<HTMLInputElement>('.compact-volume input')
+    const compact = editor.querySelector<HTMLInputElement>('input[aria-label="Volume"]')
     if (compact) {
       compact.value = String(b.volume)
       compact.style.setProperty('--fill', b.volume + '%')
-      panel.querySelector('output')!.textContent = b.volume + '%'
+      compact.closest('label')!.querySelector('output')!.textContent = b.volume + '%'
     }
   }
+  keepDraft()
   sync()
+  showPage()
   return tell
 }

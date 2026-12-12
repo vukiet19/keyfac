@@ -112,27 +112,29 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
   const opening = () => [cutout(0, 0, board.width + 0.17, board.height + 0.17)]
   place(body, panel(w - 0.075, d - 0.075, 0.265, radius, opening(), 0.043), casing, 0.393)
   place(body, panel(w - 0.04, d - 0.04, 0.042, radius, opening(), 0.016), casing, 0.684)
-  // Distinctive hardware is mounted outside of the key grid.
+  // Knob editions occupy the final key position on the function row.
   if (b.kit === 'm1w' || b.kit === 'zoom') {
-    const x = w / 2 - 0.22,
-      z = -d / 2 + 0.24
+    const native = b.layout === 'function'
+    const x = native ? board.width / 2 - 0.5 : w / 2 - 0.22,
+      z = native ? -board.height / 2 + 0.5 : -d / 2 + 0.24
+    const r = native ? 0.398 : 0.19
     const dial = b.kit === 'zoom' ? '#edbb82' : '#747175'
-    place(body, new T.CylinderGeometry(0.257, 0.257, 0.11, 36), finish(black), 0.735, x, z)
-    place(body, new T.CylinderGeometry(0.214, 0.214, 0.32, 36), finish(dial, 0.64, 0.29), 0.933, x, z)
+    place(body, new T.CylinderGeometry(r + 0.04, r + 0.04, 0.12, 36), finish(black), 0.735, x, z)
+    place(body, new T.CylinderGeometry(r, r, 0.54, 36), finish(dial, 0.64, 0.29), 1.07, x, z)
     for (let i = 0; i < 24; i++)
       box(
         body,
         0.018,
         0.22,
         0.019,
-        x + 0.214 * Math.sin((i * Math.PI) / 12),
-        0.91,
-        z + 0.214 * Math.cos((i * Math.PI) / 12),
+        x + r * Math.sin((i * Math.PI) / 12),
+        1.14,
+        z + r * Math.cos((i * Math.PI) / 12),
         dial,
         0.006,
         0.65,
       )
-    box(body, 0.026, 0.014, 0.13, x, 1.098, z - 0.082, black)
+    box(body, 0.026, 0.014, 0.13, x, 1.342, z - r * 0.62, black)
   }
   if (b.kit === 'm1w' || b.kit === 'neo80' || b.kit === 'neo65') {
     for (const side of [-1, 1])

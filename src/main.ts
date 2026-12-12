@@ -1,7 +1,7 @@
 import '@fontsource-variable/manrope'
 import '@fontsource-variable/space-grotesk'
 import './style.css'
-import { makeBoard, palette, enums, colors, recording, type Build } from './model.ts'
+import { dimensions, palette, enums, colors, recording, type Build } from './model.ts'
 import { readState } from './storage.ts'
 import { studio } from './studio.ts'
 import './studio.css'
@@ -23,7 +23,7 @@ const held = new Map<string, number>()
 let keys = new Set<string>()
 const flatKeys = new Map<string, HTMLElement>()
 function redraw() {
-  const board = makeBoard(build.layout)
+  const board = dimensions(build).board
   keys = new Set(board.keys.map((k) => k.code))
   if (scene) {
     scene.build(build)
@@ -149,7 +149,7 @@ function fallback() {
 }
 async function start() {
   void player.select(build)
-  keys = new Set(makeBoard(build.layout).keys.map((key) => key.code))
+  keys = new Set(dimensions(build).board.keys.map((key) => key.code))
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('webgl2', { alpha: true, antialias: true })
   if (!context) return fallback()
@@ -184,6 +184,7 @@ async function start() {
       }
       view.append(button)
     }
+    if (location.hash === '#/internals') scene.perspective('explode')
   } catch {
     fallback()
   }
@@ -193,7 +194,7 @@ const tell = studio(
   state.saved,
   (next) => {
     const previous = build
-    if (next.layout !== previous.layout) clearInput()
+    if (next.layout !== previous.layout || next.kit !== previous.kit) clearInput()
     build = next
     if (recording(next) !== recording(previous)) void player.select(next)
     else player.volume(next.volume)

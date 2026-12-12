@@ -232,6 +232,8 @@ export function enforce(input: Build): Build {
 }
 export function dimensions(b: Build) {
   const board = makeBoard(b.layout)
+  if (b.layout === 'function' && (b.kit === 'm1w' || b.kit === 'zoom'))
+    board.keys = board.keys.filter((k) => k.code !== 'Insert')
   const gap = { slim: 0.44, classic: 0.68, block: 0.81, wide: 1.1, round: 0.74 }[b.rim]
   return {
     board,

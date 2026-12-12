@@ -1,0 +1,535 @@
+/* Parts pages share the persistent stage and audio engine. */
+.pages-nav,
+.page-links,
+.selection,
+.filters,
+.facets,
+.catalog-head,
+.shortlist,
+.back-link,
+.browse {
+  display: flex;
+  align-items: center;
+}
+.pages-nav {
+  padding: 0 4%;
+  gap: 28px;
+  min-height: 54px;
+  border-block: 1px solid var(--line);
+  background: var(--paper);
+}
+.pages-nav a,
+.browse,
+.reference {
+  font-size: 0.9rem;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--ink);
+}
+.page-links {
+  gap: clamp(16px, 2.5vw, 42px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.back-link {
+  gap: 8px;
+  color: var(--rust) !important;
+  padding-right: 22px;
+  border-right: 1px solid var(--line);
+}
+.page-links a {
+  display: block;
+  padding: 16px 0 13px;
+  border-bottom: 3px solid transparent;
+}
+.page-links [aria-current='page'] {
+  border-color: var(--accent);
+  color: var(--rust);
+}
+.page-links a:hover,
+.reference:hover {
+  color: var(--accent);
+}
+.editing main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(408px, 34%, 555px);
+  height: calc(100dvh - 139px);
+  flex: none;
+  min-height: 420px;
+}
+.editing .parts-btn,
+.editing #hint {
+  display: none;
+}
+.editing #stage {
+  min-width: 0;
+  min-height: 0;
+}
+.editing #stage:before {
+  inset: 12px;
+  border-radius: 18px;
+}
+.editing #stage #scene {
+  inset: 106px 0 77px;
+}
+.editing #flat {
+  margin: 20px 0 0;
+}
+.editing #view {
+  bottom: 24px;
+}
+.editing #stage .demo {
+  bottom: 26px;
+}
+.selection {
+  position: absolute;
+  top: 26px;
+  left: 5%;
+  right: 5%;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 1;
+}
+.selection p,
+.catalog-note {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-top: 5px;
+  font-weight: 550;
+}
+.selection h2 {
+  font-size: clamp(1.45rem, 2.2vw, 2.05rem);
+}
+#stage:not([data-background='studio']) .selection > div {
+  padding: 10px 15px;
+  border-radius: 14px;
+  background: var(--paper);
+}
+.selection button {
+  flex-shrink: 0;
+}
+.catalog {
+  background: var(--paper);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-left: 1px solid var(--line);
+  scrollbar-gutter: stable;
+}
+.page-content {
+  padding: 24px clamp(15px, 1.7vw, 28px) 42px;
+}
+.catalog-head {
+  gap: 12px;
+  justify-content: space-between;
+}
+.catalog-head h2 {
+  font-size: 1.7rem;
+}
+.catalog-head small {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.catalog-note {
+  margin: 6px 0 16px;
+  max-width: 43ch;
+}
+.filters,
+.facets {
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.filters input,
+.facets select,
+.only {
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  font-size: 0.82rem;
+  font-weight: 650;
+  min-width: 0;
+}
+.filters input {
+  flex: 1;
+  background: var(--bg);
+}
+.only svg,
+.favorite svg {
+  width: 17px;
+}
+.facets {
+  flex-wrap: wrap;
+}
+.facets select {
+  flex: 1 1 40%;
+  cursor: pointer;
+}
+.facets:empty,
+.editor:empty {
+  display: none;
+}
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.entry {
+  position: relative;
+  min-width: 0;
+}
+.choose {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #f8f7f4;
+  text-align: left;
+  padding: 14px 12px;
+  overflow: hidden;
+}
+.choose:hover {
+  background: #f1efe9;
+  border-color: #bcbbb6;
+}
+.choose[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: #fff4eb;
+}
+.choose span {
+  font: 700 1.01rem var(--display);
+  letter-spacing: -0.3px;
+}
+.choose small {
+  font-size: 0.745rem;
+  color: #626167;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.choose .source {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #924420;
+}
+.thumb {
+  display: block;
+  aspect-ratio: 384/172;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  align-self: center;
+}
+.choose .thumb {
+  margin: 10px auto 6px;
+}
+.favorite {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.entry .favorite {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  background: #fffdf8ed;
+}
+.favorite[aria-pressed='true'],
+.only[aria-pressed='true'] {
+  color: var(--rust);
+  background: var(--peach);
+}
+.favorite[aria-pressed='true'] svg,
+.only[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.browse {
+  justify-content: space-between;
+  padding: 12px;
+  background: var(--ink);
+  color: white;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.browse:hover {
+  background: var(--rust);
+}
+.shortlist .option {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  gap: 10px;
+  min-height: 52px;
+}
+.shortlist .thumb {
+  width: 80px;
+  flex-shrink: 0;
+}
+.shortlist .option span {
+  font-size: 0.87rem;
+  text-align: left;
+}
+.shortlist .option small {
+  margin-left: auto;
+}
+.empty-list {
+  grid-column: 1/-1;
+  font-size: 0.9rem;
+  padding: 12px;
+}
+.editor {
+  padding-bottom: 16px;
+  margin: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.editor .range {
+  font-size: 0.85rem;
+  min-height: 46px;
+  font-weight: 650;
+}
+.editor .range span {
+  width: 80px;
+  flex-shrink: 0;
+}
+.editor input[type='range'] {
+  min-width: 0;
+}
+.editor output {
+  width: 60px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.editor .segment > span {
+  width: 70px;
+}
+.editor .segment button {
+  min-width: 0;
+}
+.editor .part-control,
+.editor .segment {
+  margin: 6px 0;
+}
+.editor .subhead {
+  font-size: 1.04rem;
+  margin: 18px 0 10px;
+}
+.editor .secondary {
+  margin-top: 12px;
+}
+.photo-modal {
+  width: min(940px, 94vw);
+}
+.product-photo {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  max-height: 61vh;
+  margin: 15px auto;
+}
+.reference {
+  display: inline-block;
+  margin-top: 10px;
+}
+@media (min-width: 761px) and (max-height: 680px) {
+  .editing main {
+    height: calc(100dvh - 119px);
+  }
+}
+@media (min-width: 901px) and (max-width: 1080px) {
+  .editing #view button {
+    min-width: 35px;
+  }
+  .editing #stage .demo {
+    min-width: 100px;
+    padding: 0 9px;
+  }
+  .editing .selection button {
+    font-size: 0.75rem;
+    padding: 0 8px;
+  }
+}
+@media (max-width: 900px) {
+  .pages-nav {
+    min-height: 46px;
+    gap: 15px;
+    padding-right: 10px;
+  }
+  .back-link {
+    padding-right: 12px;
+    gap: 4px;
+  }
+  .page-links a {
+    padding: 11px 0 9px;
+  }
+  .pages-nav a {
+    font-size: 0.81rem;
+  }
+  .editing main {
+    display: flex;
+    height: auto;
+    min-height: 0;
+    flex: 1;
+  }
+  .editing #stage {
+    width: 100%;
+    flex: none;
+    height: clamp(280px, 41dvh, 414px);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 2;
+  }
+  .catalog {
+    border: 0;
+    border-top: 1px solid var(--line);
+    overflow: visible;
+  }
+  .editing #stage #scene {
+    inset: 78px 0 65px;
+  }
+  .editing .selection {
+    top: 14px;
+  }
+  .selection h2 {
+    font-size: 1.25rem;
+  }
+  .selection p {
+    font-size: 0.73rem;
+    margin: 2px 0 0;
+  }
+  .selection button {
+    font-size: 0.75rem;
+    padding: 0 8px;
+    height: 36px;
+  }
+  .editing #stage #view {
+    bottom: 12px;
+    right: 4%;
+    padding: 1px;
+  }
+  .editing #stage .demo {
+    bottom: 13px;
+    left: 4%;
+    padding: 0;
+    min-width: 42px;
+    height: 44px;
+  }
+  .editing .demo span {
+    display: none;
+  }
+  .editing #stage:before {
+    inset: 4px;
+  }
+  .page-content {
+    padding: 16px 5% 45px;
+  }
+  .results {
+    grid-template-columns: repeat(auto-fill, minmax(min(160px, 45%), 1fr));
+  }
+  .editor {
+    scroll-margin-top: calc(41dvh + 12px);
+  }
+  .editing .catalog-head h2 {
+    font-size: 1.4rem;
+  }
+  .catalog-note {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 760px) {
+  nav .parts-btn {
+    padding: 0;
+    min-width: 38px;
+    width: 38px;
+  }
+  .parts-btn span {
+    display: none;
+  }
+}
+@media (max-width: 395px) {
+  header nav button,
+  header nav .icon,
+  header nav .library,
+  header nav .parts-btn,
+  header nav .primary {
+    width: 34px;
+    min-width: 34px;
+    margin: 0;
+    padding: 0;
+  }
+  .editing #stage #view button {
+    min-width: 31px;
+    width: 31px;
+  }
+  .choose {
+    padding: 11px 8px;
+  }
+  .choose span {
+    font-size: 0.94rem;
+  }
+  .shortlist .thumb {
+    width: 61px;
+  }
+}
+@media (max-width: 900px) and (max-height: 535px) {
+  .editing #stage {
+    position: relative;
+  }
+}
+.editing header .volume .range {
+  display: none;
+}
+.editing header .volume {
+  margin: 0;
+}
+.page-links a:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 900px) {
+  .page-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 12px;
+    flex: 1;
+    overflow: visible;
+  }
+  .page-links a {
+    text-align: center;
+    padding: 7px 0 4px;
+  }
+  .back-link {
+    padding-right: 8px;
+  }
+  .pages-nav {
+    gap: 8px;
+  }
+  .page-links a,
+  .back-link {
+    font-size: 0.76rem;
+  }
+  .pages-nav .back-link svg {
+    width: 16px;
+  }
+}
+@media (max-width: 355px) {
+  .pages-nav {
+    padding: 0 6px;
+    gap: 5px;
+  }
+  .page-links {
+    gap: 0 5px;
+  }
+  .page-links a,
+  .pages-nav .back-link {
+    font-size: 0.725rem;
+  }
+}
