@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-12 · M3 complete · M4 next
+Updated 2026-12-12 · M0–M4 complete · local studio ready
 
 ## Context
 
@@ -12,7 +12,7 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M1 · Typed layout, model and sound engine.
 - [x] M2 · Interactive 3D and fallback.
 - [x] M3 · Configurator, settings, presets and help.
-- [ ] M4 · Regression, visual review and local handoff.
+- [x] M4 · Regression, visual review and local handoff.
 
 ## Work log
 
@@ -30,6 +30,12 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M3 · All choices, tone, mute, audition, keyboard navigation, named save/load, deletion and valid/invalid JSON passed in the production browser test. Five viewport checks and both delayed recording cases passed.
 
+- M3 pushed as a33f4b1. Reviewing contrast, mobile controls, keyboard behavior and fresh-install reproducibility.
+
+- Clean install and build passed. Touch emulation at 2× density exposed a CSS sizing issue. The canvas now matches its host and the diagnostic tap scheduled both strokes. Added an explicit regression assertion.
+
+- M4 · Reinstalled dependencies from the lockfile in an isolated copy. Build and all production Playwright checks passed, including the 2× touch regression. Local probes at 1440 and 390 px measured about 839 KiB transferred, one WebGL context, zero broken requests and zero layout shift. The parts dock keeps taller targets for the material thumbnail and selection on two lines.
+
 ## Remaining work
 
-Review final contrast, input edge cases, regenerate a clean build, repeat tests and verify remote.
+All local web milestones are complete. See README.md for startup and verification. Optional follow-up includes physical iOS and Android testing, Safari and Firefox checks, listening tests on speakers and hardware latency measurement. The browser suite confirms scheduling and decoded sample selection. The lazy 3D bundle is about 541 kB minified or 136 kB gzip, above the default Vite size advisory. The audio engine uses recorded samples and modeled adjustments.

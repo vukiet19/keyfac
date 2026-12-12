@@ -13,7 +13,17 @@ async function fetchFile(path) {
   return response
 }
 await writeFile(join(dest, 'LICENSE.txt'), (await (await fetchFile('LICENSE')).text()).trimEnd() + '\n')
-const packs = ['black-pbt','black-abs','brown-pbt','brown-abs','blue-pbt','blue-abs','red-abs','topre','oreo']
+const packs = [
+  'black-pbt',
+  'black-abs',
+  'brown-pbt',
+  'brown-abs',
+  'blue-pbt',
+  'blue-abs',
+  'red-abs',
+  'topre',
+  'oreo',
+]
 for (const pack of packs) {
   const folder = { topre: 'topre-purple-hybrid-pbt', oreo: 'eg-oreo' }[pack] ?? 'cherrymx-' + pack
   const path = 'keyboard/' + folder + '/'
@@ -21,11 +31,36 @@ for (const pack of packs) {
   const raw = '.audit/raw/' + pack + '.ogg'
   await writeFile(raw, new Uint8Array(await (await fetchFile(path + config.audio_file)).arrayBuffer()))
   const output = join(dest, pack + '.mp3')
-  execFileSync('ffmpeg', ['-v','error','-y','-i',raw,'-map_metadata','-1','-ac','1','-ar','44100','-b:a','128k',output])
-  const seconds = Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',output]))
+  execFileSync('ffmpeg', [
+    '-v',
+    'error',
+    '-y',
+    '-i',
+    raw,
+    '-map_metadata',
+    '-1',
+    '-ac',
+    '1',
+    '-ar',
+    '44100',
+    '-b:a',
+    '128k',
+    output,
+  ])
+  const seconds = Number(
+    execFileSync('ffprobe', [
+      '-v',
+      'error',
+      '-show_entries',
+      'format=duration',
+      '-of',
+      'csv=p=0',
+      output,
+    ]),
+  )
   const slices = {}
   for (const [code, { timing }] of Object.entries(config.definitions)) {
-    if (timing.length !== 2 || timing.some(([a,b]) => a < 0 || b <= a || b > seconds * 1000 + 1)) {
+    if (timing.length !== 2 || timing.some(([a, b]) => a < 0 || b <= a || b > seconds * 1000 + 1)) {
       throw new Error(pack + ' ' + code + ' ' + JSON.stringify(timing) + ' ' + seconds)
     }
     slices[code] = timing
