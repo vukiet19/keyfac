@@ -1,0 +1,7 @@
+Keyboard sounds from Mechvibes (https://mechvibes.com)
+Copyright (c) Hai Nguyen, licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Source https://github.com/hainguyents13/mechvibes/tree/d9192e34885dc8700806361301d0d4c3ccf3382b/soundpacks/keyboard
+Cherry MX Black, Brown and Blue in ABS and PBT, MX Red ABS, Topre Purple Hybrid PBT and EG Oreo.
+Keyfac converted Ogg recordings to mono MP3 and extracted timing pairs from the v2 manifests.
+The full license is provided in LICENSE.txt.
