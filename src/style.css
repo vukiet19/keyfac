@@ -226,3 +226,35 @@ nav button {
     animation: none !important;
   }
 }
+#view [aria-pressed='true'] {
+  background: #ffe7da;
+  color: #af3911;
+}
+@media (min-width: 761px) and (max-width: 1120px) {
+  #hint {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #stage #view {
+    right: auto;
+    bottom: 60px;
+  }
+  #stage #scene {
+    bottom: 114px;
+  }
+  #stage .demo {
+    bottom: 5px;
+    min-width: 106px;
+    height: 42px;
+    left: 5%;
+  }
+  #stage #hint {
+    right: 5%;
+    bottom: 16px;
+    font-size: 0.78rem;
+  }
+  #stage #hint > *:nth-child(n + 3) {
+    display: none;
+  }
+}

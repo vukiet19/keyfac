@@ -4,6 +4,13 @@ export const switches = {
   brown: ['MX Brown', 'Soft tactile', '#885034'],
   blue: ['MX Blue', 'Clicky', '#3576c0'],
   topre: ['Topre Purple', 'Electrocapacitive', '#9377bf'],
+  yellow: ['Milky Yellow', 'Gateron · Linear', '#edbc30'],
+  oil: ['Oil King', 'Gateron · Linear', '#19191e'],
+  panda: ['Holy Panda X', 'Drop · Tactile', '#ef825b'],
+  white: ['BOX White', 'Kailh · Clicky', '#faf8f1'],
+  jade: ['BOX Jade', 'Kailh · Clicky', '#39b994'],
+  navy: ['BOX Navy', 'Kailh · Clicky', '#345187'],
+  lekker: ['Lekker L60', 'Wooting · Magnetic', '#6accc8'],
   oreo: ['EG Oreo', 'Creamy tactile', '#cdcbc1'],
 }
 export const cases = {
@@ -37,7 +44,28 @@ export const limits = {
   lube: [0, 3],
   volume: [0, 100],
 }
+export const parts = {
+  profile: { cherry: 'Cherry', oem: 'OEM', sa: 'SA', dsa: 'DSA' },
+  legends: { classic: 'Classic', center: 'Center', blank: 'Blank' },
+  plate: { alu: 'Aluminum', fr4: 'FR4', pc: 'Polycarbonate', brass: 'Brass', carbon: 'Carbon' },
+  mount: { ring: 'O-ring', gasket: 'Gasket', tray: 'Tray' },
+  stabilizer: { stock: 'Stock', tuned: 'Lubed' },
+  background: { studio: 'Studio', desk: 'Oak desk', alpine: 'Alpine', solid: 'Solid color' },
+  lighting: { off: 'Off', glow: 'Underglow' },
+}
+export const colors = {
+  alpha: '',
+  mod: '',
+  accent: '',
+  shell: '',
+  weight: '#c89a5f',
+  inlay: '#ff5626',
+  stripe: '#fdf3df',
+  light: '#58deff',
+  backdrop: '#bfd3cd',
+}
 export const enums = {
+  ...parts,
   switch: switches,
   case: cases,
   theme: themes,
@@ -45,11 +73,19 @@ export const enums = {
   material: materials,
   foam: foams,
 }
-export type Build = { [K in keyof typeof enums]: keyof (typeof enums)[K] } & Record<
-  keyof typeof limits,
-  number
->
+export type Build = typeof colors & { [K in keyof typeof enums]: keyof (typeof enums)[K] } & Record<
+    keyof typeof limits,
+    number
+  >
 export const defaults: Build = {
+  ...colors,
+  profile: 'cherry',
+  legends: 'classic',
+  plate: 'alu',
+  mount: 'ring',
+  stabilizer: 'stock',
+  background: 'studio',
+  lighting: 'off',
   switch: 'black',
   case: 'aluminum',
   theme: 'rally',
@@ -67,7 +103,18 @@ export function parseBuild(value: unknown): Build {
   if (!value || typeof value !== 'object') throw Error('Missing settings')
   const fields = value as Record<string, unknown>
   const build = { ...defaults }
+  for (const [key, fallback] of Object.entries(colors)) {
+    if (!Object.hasOwn(fields, key)) continue
+    const color = fields[key]
+    if (
+      typeof color !== 'string' ||
+      (!(color === '' && fallback === '') && !/^#[0-9a-f]{6}$/i.test(color))
+    )
+      throw Error('Invalid ' + key)
+    Object.assign(build, { [key]: color })
+  }
   for (const [key, options] of Object.entries(enums)) {
+    if (Object.hasOwn(parts, key) && !Object.hasOwn(fields, key)) continue
     const field = fields[key]
     if (typeof field !== 'string' || !Object.hasOwn(options, field)) throw Error('Invalid ' + key)
     Object.assign(build, { [key]: field })
@@ -86,9 +133,44 @@ export function parseBuild(value: unknown): Build {
   }
   return build
 }
+export function palette(b: Build) {
+  const [, alpha, mod, accent, ink, modInk] = themes[b.theme]
+  const contrast = (hex: string) =>
+    parseInt(hex.slice(1, 3), 16) * 0.299 +
+      parseInt(hex.slice(3, 5), 16) * 0.587 +
+      parseInt(hex.slice(5, 7), 16) * 0.114 >
+    150
+      ? '#20212a'
+      : '#fffdfa'
+  return {
+    alpha: b.alpha || alpha,
+    mod: b.mod || mod,
+    accent: b.accent || accent,
+    alphaInk: b.alpha ? contrast(b.alpha) : ink,
+    modInk: b.mod ? contrast(b.mod) : modInk,
+    accentInk: contrast(b.accent || accent),
+    shell: b.shell || cases[b.case][1],
+  }
+}
+export const voices: Partial<Record<Build['switch'], [string, number, number, number]>> = {
+  yellow: ['red', -0.65, 1.8, -1.3],
+  oil: ['black', -1.15, 2.3, -2.4],
+  panda: ['brown', 0.65, 1.5, 0.85],
+  white: ['blue', 1.4, -1.4, 1.6],
+  jade: ['blue', 0.5, 0.4, 2.6],
+  navy: ['blue', -0.84, 1.3, 1.1],
+  lekker: ['red', 0.78, -1, 1.05],
+}
+export const pcb = (sw: Build['switch']) =>
+  sw === 'topre'
+    ? 'Capacitive · dedicated sliders'
+    : sw === 'lekker'
+      ? 'Hall effect · magnetic sensors'
+      : 'MX · hot-swap sockets'
 export function recording(b: Build) {
+  const source = voices[b.switch]?.[0] ?? b.switch
   if (b.switch === 'topre' || b.switch === 'oreo') return b.switch
-  return b.switch + '-' + (b.switch === 'red' ? 'abs' : b.material)
+  return source + '-' + (source === 'red' ? 'abs' : b.material)
 }
 export type Key = {
   code: string

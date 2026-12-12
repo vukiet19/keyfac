@@ -1,21 +1,25 @@
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
-import { makeBoard, themes, cases, type Build, type Key } from './model.ts'
+import { assembly, stack, type Layer } from './assembly.ts'
+import { makeBoard, palette, type Build, type Key } from './model.ts'
 
 // The cap surface is lofted between rounded rings. The inner rings form a shallow dish.
-function capGeometry(w: number, h: number, space: boolean) {
+function capGeometry(w: number, h: number, space: boolean, profile: Build['profile'], row: number) {
   const vertices: number[] = [],
     uv: number[] = [],
     faces: number[] = []
+  const spherical = profile === 'dsa' || profile === 'sa'
+  const sculpt = profile === 'dsa' ? 0 : row - 2
+  const height = { cherry: 0.438, oem: 0.525, sa: 0.637, dsa: 0.407 }[profile] + Math.abs(sculpt) * 0.028
   const steps = 8,
     count = 4 * steps
   const rings = [
     [0, 0, 0.085],
     [0.004, 0.05, 0.09],
-    [0.065, 0.32, 0.103],
-    [0.078, 0.355, 0.105],
-    [0.093, 0.375, 0.095],
-    [0.115, 0.383, 0.082],
+    [0.084, 0.31, 0.105],
+    [0.098, 0.353, 0.111],
+    [0.111, 0.375, 0.104],
+    [0.132, 0.383, 0.085],
     [0.15, 0.38, 0.074],
     [0.215, 0.372, 0.06],
     [0.28, 0.365, 0.04],
@@ -29,7 +33,15 @@ function capGeometry(w: number, h: number, space: boolean) {
       const x =
         (corner === 0 || corner === 3 ? 1 : -1) * (w / 2 - inset - radius) + radius * Math.cos(angle)
       const z = (corner < 2 ? 1 : -1) * (h / 2 - inset - radius) + radius * Math.sin(angle)
-      vertices.push(x, space && i > 4 ? 0.375 + inset * 0.06 : y, z)
+      const nx = x / (w / 2 - 0.13),
+        nz = z / (h / 2 - 0.13)
+      const dish = space
+        ? -0.035 * nz * nz
+        : spherical
+          ? 0.059 * (nx * nx + nz * nz - 1)
+          : 0.046 * (nx * nx - 1)
+      const crown = i >= 5 ? height + dish : (y * height) / 0.383 + dish * (i / 5) ** 4
+      vertices.push(x, crown - sculpt * z * (profile === 'sa' ? 0.079 : 0.052) * (y / 0.38), z)
       uv.push(x / w + 0.5, 0.5 - z / h)
       if (i > 0) {
         const a = (i - 1) * count + j,
@@ -61,7 +73,7 @@ function texture(w: number, h: number, draw: (ctx: CanvasRenderingContext2D) => 
   draw(canvas.getContext('2d')!)
   const map = new T.CanvasTexture(canvas)
   map.colorSpace = T.SRGBColorSpace
-  map.anisotropy = 4
+  map.anisotropy = 8
   return map
 }
 const shiftMarks: Record<string, string> = {
@@ -87,12 +99,13 @@ const shiftMarks: Record<string, string> = {
   '/': '?',
   '`': '~',
 }
-function legend(key: Key, base: string, ink: string, accent: string) {
+function legend(key: Key, base: string, ink: string, accent: string, mode: Build['legends']) {
   const w = 192 * key.w,
     h = 192 * key.h
   return texture(w, h, (g) => {
     g.fillStyle = base
     g.fillRect(0, 0, w, h)
+    if (mode === 'blank') return
     g.fillStyle = ink
     g.textBaseline = 'middle'
     const label = key.label
@@ -111,6 +124,9 @@ function legend(key: Key, base: string, ink: string, accent: string) {
         g.lineTo(x + 14, 114)
         g.fill()
       }
+    } else if (mode === 'center') {
+      g.textAlign = 'center'
+      print(label, w / 2, h / 2, label.length === 1 ? 61 : 36)
     } else if (key.code.startsWith('Arrow')) {
       g.textAlign = 'center'
       print(label, w / 2, h / 2, 76)
@@ -118,23 +134,28 @@ function legend(key: Key, base: string, ink: string, accent: string) {
       print(shiftMarks[label], 48, 65, 38)
       print(label, 48, 121, 39)
     } else {
-      const size = label.length === 1 ? 51 : label.length < 4 ? 36 : 30
-      print(label, 45, 72, size)
+      const size = label.length === 1 ? 56 : label.length < 4 ? 39 : 32
+      print(label, 46, 77, size)
       if (key.code === 'Enter' || key.code === 'Backspace' || key.code === 'Tab') {
         g.textAlign = 'right'
         print(key.code === 'Enter' ? '↵' : key.code === 'Tab' ? '⇥' : '←', w - 46, 114, 45)
       }
     }
-    if (key.code === 'KeyF' || key.code === 'KeyJ') {
-      g.fillStyle = 'rgba(0,0,0,.23)'
-      g.fillRect(76, 135, 40, 4)
-      g.fillStyle = 'rgba(255,255,255,.68)'
-      g.fillRect(76, 131, 40, 4)
-    }
   })
 }
-function contact(w: number, h: number) {
+function contact(w: number, h: number, glow: string) {
   return texture(1024, 512, (g) => {
+    if (glow) {
+      g.shadowColor = glow
+      g.shadowBlur = 58
+      g.fillStyle = glow
+      g.fillRect(
+        (1024 * 2.4) / (w + 5),
+        (512 * 2.4) / (h + 5),
+        (1024 * w) / (w + 5),
+        (512 * h) / (h + 5),
+      )
+    }
     const scale = 1024 / (w + 5)
     g.scale(scale, 512 / (h + 5))
     for (const [blur, offset, alpha] of [
@@ -153,16 +174,18 @@ function contact(w: number, h: number) {
   })
 }
 function wood() {
+  let seed = 317
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   return texture(1024, 256, (g) => {
-    g.fillStyle = '#af7448'
+    g.fillStyle = '#985c37'
     g.fillRect(0, 0, 1024, 256)
-    for (let i = 0; i < 650; i++) {
+    for (let i = 0; i < 1150; i++) {
       g.strokeStyle = i % 3 ? 'rgba(70,32,11,.15)' : 'rgba(250,192,128,.22)'
-      g.lineWidth = 0.2 + Math.random() * 1.2
+      g.lineWidth = 0.15 + rand() * 0.74
       g.beginPath()
-      const y = Math.random() * 256
+      const y = rand() * 256
       for (let x = 0; x <= 1024; x += 4)
-        g.lineTo(x, y + 3 * Math.sin(x / 70 + y / 14) + Math.sin(x / 24 + y * 0.14))
+        g.lineTo(x, y + 5 * Math.sin(x / 90 + y / 21) + Math.sin(x / 17 + y * 0.14) + rand() * 0.7)
       g.stroke()
     }
   })
@@ -178,20 +201,46 @@ export function createScene(
   const world = new T.Scene()
   const body = new T.Group()
   world.add(body)
-  const camera = new T.OrthographicCamera(-10, 10, 6, -6, 0.1, 100)
-  const sun = new T.DirectionalLight(0xfff6e6, 1.86)
-  sun.position.set(-5, 12, -4)
-  const fill = new T.DirectionalLight(0xffffff, 0.62)
-  fill.position.set(8, 5, 4)
-  world.add(new T.HemisphereLight(0xfffaff, 0xe3dcd8, 1.56), sun, fill)
+  const camera = new T.PerspectiveCamera(24, 1, 0.05, 150)
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.autoUpdate = false
+  renderer.shadowMap.type = T.PCFShadowMap
+  const sun = new T.DirectionalLight(0xfff6ef, 1.77)
+  sun.position.set(-6, 14, 4)
+  sun.castShadow = true
+  sun.shadow.mapSize.set(2048, 2048)
+  Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 0.1, far: 40 })
+  sun.shadow.normalBias = 0.014
+  sun.shadow.bias = -0.00014
+  sun.shadow.radius = 3.5
+  const rim = new T.DirectionalLight(0xe1ebff, 1.03)
+  rim.position.set(4, 4, -9)
+  world.add(new T.HemisphereLight(0xfffcfa, 0xded9d7, 1.12), sun, rim)
+  const env = texture(256, 128, (g) => {
+    g.fillStyle = '#4a5057'
+    g.fillRect(0, 0, 256, 128)
+    g.fillStyle = '#fefbfa'
+    g.fillRect(0, 0, 256, 26)
+    g.fillRect(25, 34, 50, 22)
+    g.fillRect(150, 42, 62, 9)
+  })
+  env.mapping = T.EquirectangularReflectionMapping
+  world.environment = env
+  world.environmentIntensity = 0.37
   const keyMap = new Map<string, T.Mesh<T.BufferGeometry, T.MeshStandardMaterial[]>>()
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const pressed = new Set<string>()
-  let yaw = 0.115,
-    elevation = 1.02,
+  let yaw = 0.12,
+    elevation = 0.83,
     zoom = 1,
     width = 16,
     height = 5
+  let exploded = false,
+    underside = false
+  let layers: ReturnType<typeof assembly> | undefined
+  let shadow: T.Mesh
+  let panX = 0,
+    panY = 0
   let frame = 0,
     previous = 0
   function paint() {
@@ -217,121 +266,126 @@ export function createScene(
   function fit() {
     const w = host.clientWidth,
       h = host.clientHeight
-    if (!w || !h) return
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
-    renderer.setSize(w, h, false)
-    const across = Math.abs(Math.cos(yaw)) * width + Math.abs(Math.sin(yaw)) * height
-    const depth = Math.abs(Math.sin(yaw)) * width + Math.abs(Math.cos(yaw)) * height
-    const units = Math.max(
-      across / (w < 640 ? 0.94 : 0.84),
-      ((depth * Math.sin(elevation) + 1.2 * Math.cos(elevation)) * w) / h / 0.84,
+    if (!w || !h || !layers) return
+    const density = Math.min(2, Math.max(1.35, devicePixelRatio))
+    if (renderer.getPixelRatio() !== density) renderer.setPixelRatio(density)
+    renderer.shadowMap.needsUpdate = true
+    if (
+      canvas.width !== Math.floor(w * renderer.getPixelRatio()) ||
+      canvas.height !== Math.floor(h * renderer.getPixelRatio())
     )
-    const half = units / 2 / zoom
-    Object.assign(camera, { left: -half, right: half, top: (half * h) / w, bottom: (-half * h) / w })
-    camera.position.set(0, 30 * Math.sin(elevation) + 0.43, 30 * Math.cos(elevation))
-    camera.lookAt(0, 0.43, 0)
+      renderer.setSize(w, h, false)
+    camera.aspect = w / h
+    for (const key of Object.keys(stack) as Layer[]) layers[key].position.y = exploded ? stack[key] : 0
+    const middle = exploded ? 2.46 : 0.655
+    body.rotation.set(underside ? Math.PI : 0.06, yaw, 0, 'YXZ')
+    body.position.y = underside ? middle * 2 : 0
+    shadow.visible = !underside
+    // A short widescreen needs a lower sightline when looking down the length.
+    const endOn = Math.abs(Math.sin(yaw)) ** 1.35 * T.MathUtils.smoothstep(camera.aspect, 1.3, 3.4)
+    const angle = Math.max(0.09, elevation * (1 - 0.81 * endOn))
+    const sin = Math.sin(angle),
+      cos = Math.cos(angle)
+    // Fit perspective against actual corner depth. Avoid changing lens distortion with zoom.
+    let distance = 0
+    const tangent = Math.tan((camera.fov * Math.PI) / 360)
+    const bounds = []
+    for (const x of [-width / 2, width / 2])
+      for (const z of [-height / 2, height / 2])
+        for (const y of [-0.08, exploded ? 5 : 1.47]) {
+          const p = new T.Vector3(x, y, z).applyEuler(body.rotation).add(body.position)
+          const v = (p.y - middle) * cos - p.z * sin
+          const depth = (p.y - middle) * sin + p.z * cos
+          distance = Math.max(
+            distance,
+            depth +
+              Math.max(Math.abs(p.x) / (camera.aspect * (w < 650 ? 0.945 : 0.88)), Math.abs(v) / 0.975) /
+                tangent,
+          )
+          bounds.push({ depth, v })
+        }
+    const projected = bounds.map(({ depth, v }) => v / (distance - depth))
+    const offset = (Math.min(...projected) + Math.max(...projected)) / 2
+    camera.position.set(0, middle + distance * sin, distance * cos)
+    camera.lookAt(0, middle, 0)
+    camera.zoom = zoom
     camera.updateProjectionMatrix()
-    body.rotation.y = yaw
+    camera.projectionMatrix.elements[8] = panX
+    camera.projectionMatrix.elements[9] = (offset * zoom) / tangent + panY
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
     paint()
   }
-  function build(b: Build) {
-    const geometries = new Map<string, T.BufferGeometry>()
-    const oldGeos = new Set<T.BufferGeometry>()
+  function dispose() {
+    const resources = new Set<{ dispose(): void }>()
     body.traverse((obj) => {
       if (!(obj instanceof T.Mesh)) return
-      oldGeos.add(obj.geometry)
+      resources.add(obj.geometry)
+      if (obj instanceof T.InstancedMesh) resources.add(obj)
       for (const mat of [obj.material].flat()) {
-        mat.map?.dispose()
-        mat.dispose()
+        if (mat.map) resources.add(mat.map)
+        resources.add(mat)
       }
     })
-    oldGeos.forEach((geo) => geo.dispose())
+    resources.forEach((item) => item.dispose())
     body.clear()
     keyMap.clear()
+  }
+  function build(b: Build) {
+    dispose()
+    const geometries = new Map<string, T.BufferGeometry>()
     const board = makeBoard(b.layout)
     width = board.width + 0.69
     height = board.height + 0.69
-    const [, alpha, mod, accent, ink, modInk] = themes[b.theme]
-    const base = cases[b.case][1]
-    const shadow = new T.Mesh(
+    const paint = palette(b)
+    const { accent } = paint
+    shadow = new T.Mesh(
       new T.PlaneGeometry(width + 5, height + 5),
-      new T.MeshBasicMaterial({ map: contact(width, height), transparent: true, depthWrite: false }),
+      new T.MeshBasicMaterial({
+        map: contact(width, height, b.lighting === 'glow' ? b.light : ''),
+        transparent: true,
+        depthWrite: false,
+      }),
     )
-    shadow.rotation.x = -Math.PI / 2
-    shadow.position.y = -0.035
+    shadow.rotation.x = -Math.PI / 2 - 0.06
+    shadow.position.y = -0.104 - height * 0.03
     body.add(shadow)
-    function slab(
-      w: number,
-      h: number,
-      d: number,
-      y: number,
-      r: number,
-      params: T.MeshStandardMaterialParameters,
-    ) {
-      const block = new T.Mesh(new RoundedBoxGeometry(w, h, d, 4, r), new T.MeshStandardMaterial(params))
-      block.position.y = y
-      body.add(block)
-    }
-    slab(width - 0.09, 0.21, height - 0.09, 0.105, 0.1, { color: 0x29292d })
-    slab(width, 0.5, height, 0.34, 0.18, {
-      color: b.case === 'wood' ? 0xffffff : base,
-      map: b.case === 'wood' ? wood() : null,
-      metalness: b.case === 'aluminum' ? 0.36 : 0.04,
-      roughness: b.case === 'acrylic' ? 0.12 : 0.45,
-      transparent: b.case === 'acrylic',
-      opacity: b.case === 'acrylic' ? 0.78 : 1,
-    })
-    slab(width - 0.5, 0.11, height - 0.5, 0.548, 0.055, { color: 0x1a1c20 })
-    if (b.layout === 'arrow' || b.layout === 'function') {
-      const badge = new T.Mesh(
-        new RoundedBoxGeometry(0.78, 0.08, 0.78, 3, 0.04),
-        new T.MeshStandardMaterial({ color: base, metalness: 0.34, roughness: 0.44 }),
-      )
-      badge.position.set(4.5, 0.63, board.height / 2 - 0.5)
-      body.add(badge)
-      for (let i = 0; i < 3; i++) {
-        const stripe = new T.Mesh(
-          new RoundedBoxGeometry(0.066, 0.02, 0.29, 2, 0.01),
-          new T.MeshStandardMaterial({ color: i === 0 ? accent : alpha }),
-        )
-        stripe.position.copy(badge.position)
-        stripe.position.x += (i - 1) * 0.124
-        stripe.position.y += 0.05
-        stripe.rotation.y = -0.36
-        body.add(stripe)
-      }
-    }
+    layers = assembly(body, b, board, wood)
     for (const key of board.keys) {
-      const id = key.w + 'x' + key.h
+      const row = Math.max(0, Math.round(key.y - board.height + 5))
+      const id = [key.w, key.h, row].join('x')
       if (!geometries.has(id))
-        geometries.set(id, capGeometry(key.w - 0.056, key.h - 0.056, key.code === 'Space'))
-      const color = key.kind === 'alpha' ? alpha : key.kind === 'accent' ? accent : mod
-      const text =
-        key.kind === 'alpha'
-          ? ink
-          : key.kind === 'mod'
-            ? modInk
-            : ['matcha', 'dusk', 'tide'].includes(b.theme)
-              ? '#28261e'
-              : '#fffaf4'
+        geometries.set(
+          id,
+          capGeometry(key.w - 0.057, key.h - 0.057, key.code === 'Space', b.profile, row),
+        )
+      const color = paint[key.kind]
+      const text = paint[`${key.kind}Ink`]
       const side = new T.MeshStandardMaterial({
         color: new T.Color(color).multiplyScalar(0.83),
         roughness: 0.65,
         vertexColors: true,
       })
       const top = new T.MeshStandardMaterial({
-        map: legend(key, color, text, accent),
+        map: legend(key, color, text, accent, b.legends),
         roughness: b.material === 'pbt' ? 0.84 : 0.27,
         emissive: accent,
         emissiveIntensity: 0,
         vertexColors: true,
       })
       const cap = new T.Mesh(geometries.get(id)!, [side, top])
-      const rest = 0.625 + Math.abs(key.y - 2.8) * 0.027
+      const rest = 0.802
       cap.position.set(key.x + key.w / 2 - board.width / 2, rest, key.y + key.h / 2 - board.height / 2)
-      cap.rotation.x = (key.y - 2.8) * 0.027
+      cap.castShadow = cap.receiveShadow = true
+      if (key.code === 'KeyF' || key.code === 'KeyJ') {
+        const bar = new T.Mesh(
+          new RoundedBoxGeometry(0.19, 0.024, 0.033, 2, 0.01),
+          new T.MeshStandardMaterial({ color }),
+        )
+        bar.position.set(0, { cherry: 0.407, oem: 0.494, sa: 0.61, dsa: 0.378 }[b.profile], 0.216)
+        cap.add(bar)
+      }
       cap.userData = { code: key.code, rest }
-      body.add(cap)
+      layers.caps.add(cap)
       keyMap.set(key.code, cap)
     }
     fit()
@@ -356,26 +410,31 @@ export function createScene(
     },
     rotate(dx: number, dy: number) {
       yaw -= dx * 0.005
-      elevation = T.MathUtils.clamp(elevation + dy * 0.005, 0.35, 1.57)
+      elevation = T.MathUtils.clamp(elevation + dy * 0.005, 0.09, 1.57)
+      fit()
+    },
+    pan(dx: number, dy: number) {
+      panX = T.MathUtils.clamp(panX - (dx * 2) / host.clientWidth, -zoom, zoom)
+      panY = T.MathUtils.clamp(panY + (dy * 2) / host.clientHeight, -zoom, zoom)
       fit()
     },
     zoom(amount: number) {
-      zoom = T.MathUtils.clamp(zoom + amount, 0.65, 1.65)
+      zoom = T.MathUtils.clamp(zoom + amount, 0.65, 3)
       fit()
     },
-    reset() {
-      yaw = 0.115
-      elevation = 1.02
-      zoom = 1
-      fit()
-    },
-    top() {
-      yaw = 0
-      elevation = 1.57
+    perspective(mode: 'reset' | 'top' | 'low' | 'bottom' | 'explode') {
+      panX = panY = 0
+      exploded = mode === 'explode'
+      underside = mode === 'bottom'
+      yaw = mode === 'reset' ? 0.12 : mode === 'low' ? -0.385 : exploded ? 0.135 : 0
+      elevation = mode === 'top' || underside ? 1.57 : mode === 'low' ? 0.26 : exploded ? 0.32 : 0.83
       zoom = 1
       fit()
     },
     stop() {
+      dispose()
+      env.dispose()
+      sun.shadow.dispose()
       observer.disconnect()
       cancelAnimationFrame(frame)
       renderer.dispose()

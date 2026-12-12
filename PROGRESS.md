@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-12 · M5 complete · M6 underway
+Updated 2026-12-12 · M6 complete · M7 underway
 
 ## Context
 
@@ -15,7 +15,7 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M4 · Regression, visual review and local handoff.
 
 - [x] M5 · Parts research and implementation plan.
-- [ ] M6 · Perspective renderer and assembly views.
+- [x] M6 · Perspective renderer and assembly views.
 - [ ] M7 · Parts configurator and backgrounds.
 - [ ] M8 · Compatibility, audio evidence and handoff.
 
@@ -43,6 +43,8 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M5 · Mapped Cat 60 assembly choices and component sources in PARTS.md. Added acceptance checks to the plan. Firefox and WebKit test runtimes installed.
 
+- M6 · Perspective, low, top, exploded and rear views now render separate layers. Checked short-screen Chrome captures. Toned down bright caps and lowered the end-on sightline. Added migration defaults, sensor families and modeled voices. Build passes. The two lazy 3D chunks total about 150 kB gzip, up from 136 kB before the visual upgrades.
+
 ## Remaining work
 
-Renderer, controls, backgrounds, bundle split and regression. No physical mobile device detected.
+Expose component, finish and scene settings. Verify new and original workflows and real device availability.

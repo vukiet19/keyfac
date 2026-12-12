@@ -27,6 +27,7 @@ import {
   limits,
   materials,
   foams,
+  voices,
   type Build,
 } from './model.ts'
 import { download, readFile, store, type Preset } from './storage.ts'
@@ -208,7 +209,15 @@ export function studio(
                 : item[2]
           option.prepend(chip)
           if (group !== 'theme')
-            option.append(element('small', '', group === 'case' ? item[2] : item[1]))
+            option.append(
+              element(
+                'small',
+                '',
+                group === 'case'
+                  ? item[2]
+                  : item[1] + (voices[value as Build['switch']] ? ' · Modeled' : ''),
+              ),
+            )
         }
         if (b[group] === value) option.append(createElement(Check))
         panel.append(option)

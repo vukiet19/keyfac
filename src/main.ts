@@ -1,12 +1,12 @@
 import '@fontsource-variable/manrope'
 import '@fontsource-variable/space-grotesk'
 import './style.css'
-import { makeBoard, themes, recording, type Build } from './model.ts'
+import { makeBoard, palette, enums, colors, recording, type Build } from './model.ts'
 import { readState } from './storage.ts'
 import { studio } from './studio.ts'
 import './studio.css'
 import { Player } from './audio.ts'
-import { createElement, Minus, Plus, RotateCcw, Scan } from 'lucide'
+import { createElement, Layers, PanelBottom, Box, Minus, Plus, RotateCcw, Scan } from 'lucide'
 
 const sceneHost = document.querySelector<HTMLElement>('#scene')!
 const flat = document.querySelector<HTMLElement>('#flat')!
@@ -32,12 +32,13 @@ function redraw() {
   flat.replaceChildren()
   flatKeys.clear()
   flat.style.aspectRatio = board.width + '/' + board.height
-  const [, alpha, mod, accent, ink, modInk] = themes[build.theme]
+  const paint = palette(build)
+  flat.style.borderColor = paint.shell
   for (const key of board.keys) {
     const button = document.createElement('button')
     button.type = 'button'
     button.dataset.code = key.code
-    button.textContent = key.label
+    button.textContent = build.legends === 'blank' ? '' : key.label
     button.tabIndex = -1
     button.setAttribute('aria-label', key.code)
     Object.assign(button.style, {
@@ -45,8 +46,8 @@ function redraw() {
       top: (key.y / board.height) * 100 + '%',
       width: (key.w / board.width) * 100 + '%',
       height: (key.h / board.height) * 100 + '%',
-      background: key.kind === 'alpha' ? alpha : key.kind === 'mod' ? mod : accent,
-      color: key.kind === 'mod' ? modInk : key.kind === 'accent' ? '#17171a' : ink,
+      background: paint[key.kind],
+      color: paint[`${key.kind}Ink`],
     })
     flatKeys.set(key.code, button)
     flat.append(button)
@@ -116,11 +117,16 @@ for (const host of [flat, sceneHost]) {
     const code = scene?.pick(event.clientX, event.clientY) ?? (event.target as HTMLElement).dataset.code
     host.setPointerCapture(event.pointerId)
     if (code) press('p' + event.pointerId, code)
-    else if (scene) orbit = { id: event.pointerId, x: event.clientX, y: event.clientY }
+    if (scene) orbit = { id: event.pointerId, x: event.clientX, y: event.clientY }
   })
   host.addEventListener('pointermove', (event) => {
     if (orbit?.id !== event.pointerId) return
-    scene?.rotate(event.clientX - orbit.x, event.clientY - orbit.y)
+    if (active.has('p' + event.pointerId)) {
+      if (Math.hypot(event.clientX - orbit.x, event.clientY - orbit.y) < 6) return
+      release('p' + event.pointerId)
+    }
+    if (event.shiftKey) scene?.pan(event.clientX - orbit.x, event.clientY - orbit.y)
+    else scene?.rotate(event.clientX - orbit.x, event.clientY - orbit.y)
     orbit.x = event.clientX
     orbit.y = event.clientY
   })
@@ -158,14 +164,24 @@ async function start() {
     for (const [name, icon, action] of [
       ['Zoom out', Minus, () => scene?.zoom(-0.1)],
       ['Zoom in', Plus, () => scene?.zoom(0.1)],
-      ['Top view', Scan, () => scene?.top()],
-      ['Reset view', RotateCcw, () => scene?.reset()],
+      ['Top view', Scan, () => scene?.perspective('top')],
+      ['Low view', Box, () => scene?.perspective('low')],
+      ['Underside', PanelBottom, () => scene?.perspective('bottom')],
+      ['Exploded view', Layers, () => scene?.perspective('explode')],
+      ['Reset view', RotateCcw, () => scene?.perspective('reset')],
     ] as const) {
       const button = document.createElement('button')
       button.title = name
       button.setAttribute('aria-label', name)
       button.append(createElement(icon))
-      button.onclick = action
+      button.onclick = () => {
+        action()
+        if (!name.startsWith('Zoom')) {
+          for (const child of view.querySelectorAll('[aria-pressed]'))
+            child.setAttribute('aria-pressed', 'false')
+          if (name !== 'Reset view') button.setAttribute('aria-pressed', 'true')
+        }
+      }
       view.append(button)
     }
   } catch {
@@ -182,10 +198,9 @@ const tell = studio(
     if (recording(next) !== recording(previous)) void player.select(next)
     else player.volume(next.volume)
     if (
-      next.theme !== previous.theme ||
-      next.layout !== previous.layout ||
-      next.case !== previous.case ||
-      next.material !== previous.material
+      (Object.keys({ ...enums, ...colors }) as (keyof Build)[]).some(
+        (key) => key !== 'background' && key !== 'backdrop' && next[key] !== previous[key],
+      )
     )
       redraw()
   },

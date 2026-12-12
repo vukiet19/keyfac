@@ -1,4 +1,4 @@
-import { recording, type Build } from './model.ts'
+import { recording, voices, type Build } from './model.ts'
 
 type Sample = { buffer: AudioBuffer; slices: Record<string, [number, number][]> }
 type Strike = { released: boolean; playRelease?: () => void }
@@ -12,19 +12,25 @@ function tone(b: Build, code: string) {
   const [base, bass, treble] = bodyTone[b.case]
   const foam = { none: 0, plate: 0.5, full: 1 }[b.foam]
   const size = code === 'Space' ? 0.89 : /Enter|Shift|Backspace/.test(code) ? 0.94 : 1
+  const [bank, pitch, low, high] = voices[b.switch] ?? [b.switch, 0, 0, 0]
+  const plate = { alu: 0, pc: -1.8, fr4: -0.9, carbon: 1.3, brass: 2.1 }[b.plate]
+  const mount = { ring: 0, gasket: -0.8, tray: 1.2 }[b.mount]
+  const profile = { cherry: 0, sa: -0.9, dsa: 0.6, oem: -0.35 }[b.profile]
+  const damp = size < 1 && b.stabilizer === 'tuned' ? 1 : 0
   const model =
-    b.switch === 'red' && b.material === 'pbt'
+    bank === 'red' && b.material === 'pbt'
       ? -1
       : (b.switch === 'topre' || b.switch === 'oreo') && b.material === 'abs'
         ? 1
         : 0
   const travel = 1 + (Math.random() - 0.5) * 0.032
   return {
-    rate: base * size * (1 + 0.035 * model) * travel * 2 ** (b.pitch / 12),
-    low: bass + b.depth + foam,
-    high: treble + b.brightness + 2 * model - 3.5 * foam - 0.8 * b.lube,
+    rate: base * size * (1 + 0.035 * model) * travel * 2 ** ((b.pitch + pitch + profile) / 12),
+    low: bass + b.depth + foam + low - mount * 0.5 - plate * 0.35,
+    high:
+      treble + b.brightness + high + plate + mount - 2 * damp + 2 * model - 3.5 * foam - 0.8 * b.lube,
     cutoff: 19000 - 9400 * foam,
-    decay: 0.08 + 0.65 * foam + 0.055 * b.lube,
+    decay: 0.08 + damp * 0.17 + 0.65 * foam + 0.055 * b.lube,
     level: 0.82 * 10 ** ((b.gain - foam - 0.25 * b.lube) / 20),
   }
 }
