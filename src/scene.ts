@@ -1,3 +1,5 @@
+import { switchModel } from './switchModel.ts'
+import { workspace } from './workspace.ts'
 import { printing } from './print.ts'
 import { profileHeights } from './products.ts'
 import * as T from 'three'
@@ -113,7 +115,12 @@ function legend(key: Key, face: ReturnType<typeof printing>, mode: Build['legend
     g.textBaseline = 'middle'
 
     const print = (text: string, x: number, y: number, size: number) => {
-      g.font = 'bold ' + size + 'px Arial, sans-serif'
+      g.font =
+        '700 ' +
+        size +
+        'px ' +
+        (mode === 'center' ? '"Space Grotesk Variable", ' : '') +
+        'Arial, sans-serif'
       g.fillText(text, x, y, w - 66)
     }
     if (leaf) {
@@ -210,13 +217,47 @@ export function createScene(
   host: HTMLElement,
   canvas: HTMLCanvasElement,
   context: WebGL2RenderingContext,
+  product = false,
 ) {
   const renderer = new T.WebGLRenderer({ canvas, context, alpha: true, antialias: true })
   canvas.setAttribute('aria-label', 'Interactive keyboard. Type, tap a key or drag to rotate.')
   host.append(canvas)
   const world = new T.Scene()
   const body = new T.Group()
+  const specimen = new T.Group()
+  world.add(specimen)
+  let inspect = false
   world.add(body)
+  const desk = product ? undefined : workspace()
+  if (desk) world.add(desk.root)
+  const defocus = new T.WebGLRenderTarget(64, 32, {
+    minFilter: T.LinearFilter,
+    magFilter: T.LinearFilter,
+  })
+  const blurBuffer = defocus.clone()
+  const camera2D = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1)
+  const blur = new T.Mesh(
+    new T.PlaneGeometry(2, 2),
+    new T.ShaderMaterial({
+      uniforms: { frame: { value: defocus.texture }, stepUV: { value: new T.Vector2() } },
+      vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+      fragmentShader: `uniform sampler2D frame;uniform vec2 stepUV;varying vec2 vUv;
+    void main(){
+      vec4 col=texture2D(frame,vUv)*.227027;
+      for(int i=0;i<2;i++){
+        float signDir=i==0?1.:-1.;
+        col+=texture2D(frame,vUv+signDir*stepUV*1.384615)*.316216;
+        col+=texture2D(frame,vUv+signDir*stepUV*3.230769)*.070270;
+      }
+      gl_FragColor=col;
+    }`,
+    }),
+  )
+  const deskView = new T.PerspectiveCamera()
+  let tilt = 0,
+    floor = 0
+  const vertical = new T.Vector3(0, 1, 0)
+
   const camera = new T.PerspectiveCamera(24, 1, 0.05, 150)
   renderer.shadowMap.enabled = true
   renderer.shadowMap.autoUpdate = false
@@ -226,8 +267,8 @@ export function createScene(
   sun.castShadow = true
   sun.shadow.mapSize.set(2048, 2048)
   Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 0.1, far: 40 })
-  sun.shadow.normalBias = 0.014
-  sun.shadow.bias = -0.00014
+  sun.shadow.normalBias = 0.024
+  sun.shadow.bias = -0.00028
   sun.shadow.radius = 3.5
   const rim = new T.DirectionalLight(0xe1ebff, 1.03)
   rim.position.set(4, 4, -9)
@@ -278,7 +319,31 @@ export function createScene(
         paint()
       }
     }
-    renderer.render(world, camera)
+    if ((underside || inspect) && desk) {
+      // Resolve the live workspace at low spatial frequency before drawing the sharp underside.
+      body.visible = specimen.visible = false
+      renderer.setRenderTarget(defocus)
+      renderer.render(world, inspect ? deskView : camera)
+      blurBuffer.setSize(defocus.width, defocus.height)
+      const u = blur.material.uniforms
+      u.frame.value = defocus.texture
+      u.stepUV.value.set(1 / defocus.width, 0)
+      renderer.setRenderTarget(blurBuffer)
+      renderer.render(blur, camera2D)
+      u.frame.value = blurBuffer.texture
+      u.stepUV.value.set(0, 1 / defocus.height)
+      renderer.setRenderTarget(defocus)
+      renderer.render(blur, camera2D)
+      renderer.setRenderTarget(null)
+      body.visible = !inspect
+      specimen.visible = inspect
+      desk.root.visible = false
+      world.background = defocus.texture
+      world.backgroundIntensity = 0.72
+      renderer.render(world, camera)
+      world.background = null
+      desk.root.visible = true
+    } else renderer.render(world, camera)
   }
   function fit() {
     const w = host.clientWidth,
@@ -286,7 +351,7 @@ export function createScene(
     if (!w || !h || !layers) return
     const density = Math.min(2, devicePixelRatio)
     if (renderer.getPixelRatio() !== density) renderer.setPixelRatio(density)
-    const shadowState = [yaw, exploded, underside].join('/')
+    const shadowState = [yaw, exploded, underside, inspect].join('/')
     if (lastShadow !== shadowState) {
       renderer.shadowMap.needsUpdate = true
       lastShadow = shadowState
@@ -297,14 +362,19 @@ export function createScene(
     )
       renderer.setSize(w, h, false)
     camera.aspect = w / h
+    body.visible = !inspect
+    specimen.visible = inspect
     for (const key of Object.keys(stack) as Layer[]) layers[key].position.y = exploded ? stack[key] : 0
     const middle = exploded ? 2.46 : 0.655
-    body.rotation.set(underside ? Math.PI : 0.06, yaw, 0, 'YXZ')
+    body.rotation.set(underside ? 0 : tilt, 0, underside ? Math.PI : 0)
     body.position.y = underside ? middle * 2 : 0
     shadow.visible = !underside
     // A short widescreen needs a lower sightline when looking down the length.
     const endOn = Math.abs(Math.sin(yaw)) ** 1.35 * T.MathUtils.smoothstep(camera.aspect, 1.3, 3.4)
-    const angle = Math.max(0.09, elevation * (1 - 0.81 * endOn))
+    const angle = inspect ? 1.08 : Math.max(0.145, elevation * (1 - 0.46 * endOn))
+    desk?.place(width, angle, yaw)
+    if (underside || inspect)
+      defocus.setSize(Math.max(12, Math.round(w / 7)), Math.max(12, Math.round(h / 7)))
     const sin = Math.sin(angle),
       cos = Math.cos(angle)
     // Fit perspective against actual corner depth. Avoid changing lens distortion with zoom.
@@ -313,32 +383,57 @@ export function createScene(
     const bounds = []
     for (const x of [-width / 2, width / 2])
       for (const z of [-height / 2, height / 2])
-        for (const y of [-0.08, exploded ? 5 : 1.47]) {
-          const p = new T.Vector3(x, y, z).applyEuler(body.rotation).add(body.position)
+        for (const y of [floor + z * Math.tan(tilt), exploded ? 5 : 1.47]) {
+          const p = new T.Vector3(x, y, z)
+            .applyEuler(body.rotation)
+            .add(body.position)
+            .applyAxisAngle(vertical, yaw)
           const v = (p.y - middle) * cos - p.z * sin
           const depth = (p.y - middle) * sin + p.z * cos
           distance = Math.max(
             distance,
             depth +
-              Math.max(Math.abs(p.x) / (camera.aspect * (w < 650 ? 0.945 : 0.88)), Math.abs(v) / 0.975) /
+              Math.max(
+                Math.abs(p.x) / (camera.aspect * (product ? 0.93 : w < 650 ? 0.92 : 0.77)),
+                Math.abs(v) / (product ? 0.94 : 0.79),
+              ) /
                 tangent,
           )
           bounds.push({ depth, v })
         }
     const projected = bounds.map(({ depth, v }) => v / (distance - depth))
     const offset = (Math.min(...projected) + Math.max(...projected)) / 2
-    camera.position.set(0, middle + distance * sin, distance * cos)
+    camera.position.set(
+      -Math.sin(yaw) * distance * cos,
+      middle + distance * sin,
+      Math.cos(yaw) * distance * cos,
+    )
     camera.lookAt(0, middle, 0)
+    if (inspect) {
+      deskView.copy(camera)
+      deskView.zoom = 1
+      deskView.updateProjectionMatrix()
+      const dist = (product ? 63 : h < 440 ? 94 : 83) / Math.min(camera.aspect, 1)
+      camera.position.set(
+        -Math.sin(yaw) * dist * Math.cos(elevation),
+        dist * Math.sin(elevation),
+        Math.cos(yaw) * dist * Math.cos(elevation),
+      )
+      camera.lookAt(0, 0, 0)
+    }
     camera.zoom = zoom
     camera.updateProjectionMatrix()
     camera.projectionMatrix.elements[8] = panX
-    camera.projectionMatrix.elements[9] = (offset * zoom) / tangent + panY
+    camera.projectionMatrix.elements[9] =
+      (inspect ? 0 : (offset * zoom) / tangent) +
+      panY +
+      (!product && host.closest('.editing') && h < 440 ? 0.115 : 0)
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
     paint()
   }
-  function dispose() {
+  function dispose(group = body) {
     const resources = new Set<{ dispose(): void }>()
-    body.traverse((obj) => {
+    group.traverse((obj) => {
       if (!(obj instanceof T.Mesh)) return
       resources.add(obj.geometry)
       if (obj instanceof T.InstancedMesh) resources.add(obj)
@@ -348,14 +443,19 @@ export function createScene(
       }
     })
     resources.forEach((item) => item.dispose())
-    body.clear()
-    keyMap.clear()
+    group.clear()
+    if (group === body) keyMap.clear()
   }
   function build(b: Build) {
     dispose()
+    dispose(specimen)
+    specimen.add(switchModel(b.switch))
     lastShadow = ''
     const geometries = new Map<string, T.BufferGeometry>()
-    const { board, w, d } = dimensions(b)
+    const { board, w, d, angle } = dimensions(b)
+    tilt = angle
+    floor = -0.118 - (d / 2) * Math.tan(tilt)
+    if (desk) desk.root.position.y = floor * Math.cos(tilt) - 0.004
     width = w
     height = d
     const paint = palette(b)
@@ -368,8 +468,8 @@ export function createScene(
         depthWrite: false,
       }),
     )
-    shadow.rotation.x = -Math.PI / 2 - 0.06
-    shadow.position.y = -0.053 - height * 0.03
+    shadow.rotation.x = -Math.PI / 2 - tilt
+    shadow.position.y = floor + 0.006
     body.add(shadow)
     layers = assembly(body, b, board, wood)
     for (const key of board.keys) {
@@ -421,10 +521,21 @@ export function createScene(
   observer.observe(host)
   return {
     build,
+    productShot(mode: string) {
+      inspect = mode === 'switch'
+      underside = mode === 'case'
+      exploded = mode === 'hardware'
+      yaw = inspect ? -0.64 : underside ? -0.085 : 0.105
+      elevation = inspect ? 0.58 : underside ? 1.18 : exploded ? 0.37 : 1.02
+      fit()
+      cancelAnimationFrame(frame)
+      render(performance.now())
+      return canvas.toDataURL('image/webp', 0.94)
+    },
     pick(x: number, y: number) {
       const box = canvas.getBoundingClientRect()
       point.set(((x - box.left) * 2) / box.width - 1, 1 - ((y - box.top) * 2) / box.height)
-      if (underside) return undefined
+      if (underside || inspect) return undefined
       ray.setFromCamera(point, camera)
       return ray.intersectObjects([...keyMap.values()], false)[0]?.object.userData.code as
         string | undefined
@@ -436,7 +547,7 @@ export function createScene(
     },
     rotate(dx: number, dy: number) {
       yaw -= dx * 0.005
-      elevation = T.MathUtils.clamp(elevation + dy * 0.005, 0.09, 1.57)
+      elevation = T.MathUtils.clamp(elevation + dy * 0.005, inspect ? -1.57 : 0.09, 1.57)
       fit()
     },
     pan(dx: number, dy: number) {
@@ -448,17 +559,28 @@ export function createScene(
       zoom = T.MathUtils.clamp(zoom + amount, 0.65, 3)
       fit()
     },
-    perspective(mode: 'reset' | 'top' | 'low' | 'bottom' | 'explode') {
+    perspective(mode: 'reset' | 'top' | 'low' | 'bottom' | 'explode' | 'switch') {
       panX = panY = 0
+      inspect = mode === 'switch'
       exploded = mode === 'explode'
       underside = mode === 'bottom'
       yaw = mode === 'reset' ? 0.12 : mode === 'low' ? -0.385 : exploded ? 0.135 : 0
       elevation = mode === 'top' || underside ? 1.57 : mode === 'low' ? 0.26 : exploded ? 0.32 : 0.83
+      if (inspect) {
+        yaw = -0.64
+        elevation = 0.58
+      }
       zoom = 1
       fit()
     },
     stop() {
       dispose()
+      dispose(specimen)
+      if (desk) dispose(desk.root)
+      blurBuffer.dispose()
+      blur.geometry.dispose()
+      blur.material.dispose()
+      defocus.dispose()
       env.dispose()
       sun.shadow.dispose()
       observer.disconnect()

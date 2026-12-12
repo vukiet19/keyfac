@@ -163,6 +163,27 @@ async function start() {
     sceneHost.querySelector('canvas')!.addEventListener('webglcontextlost', fallback)
     flat.hidden = true
     view.hidden = false
+    const inspectButton = document.createElement('button')
+    inspectButton.title = 'Inspect switch'
+    inspectButton.setAttribute('aria-label', 'Inspect switch')
+    inspectButton.append(createElement(Box))
+    view.prepend(inspectButton)
+    inspectButton.onclick = () => {
+      const next = inspectButton.getAttribute('aria-pressed') !== 'true'
+      for (const child of view.querySelectorAll('[aria-pressed]'))
+        child.setAttribute('aria-pressed', 'false')
+      inspectButton.setAttribute('aria-pressed', String(next))
+      scene?.perspective(next ? 'switch' : 'reset')
+    }
+    const route = () => {
+      inspectButton.hidden = location.hash !== '#/switch'
+      if (!inspectButton.hidden) {
+        inspectButton.setAttribute('aria-pressed', 'false')
+        inspectButton.click()
+      } else if (inspectButton.getAttribute('aria-pressed') === 'true') inspectButton.click()
+    }
+    window.addEventListener('hashchange', route)
+    route()
     for (const [name, icon, action] of [
       ['Zoom out', Minus, () => scene?.zoom(-0.1)],
       ['Zoom in', Plus, () => scene?.zoom(0.1)],

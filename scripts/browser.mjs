@@ -68,6 +68,7 @@ async function integration() {
     await page.waitForTimeout(100)
     assert.ok(!initial.equals(await page.locator('#scene canvas').screenshot()))
     await button('Reset view').click()
+    await pick('Case', 'Custom case')
     for (const [name, duration] of [
       ['MX Red', 47],
       ['MX Brown', 39.27],
@@ -264,6 +265,7 @@ async function touch() {
     await page.locator('a.browse').tap()
     await page.locator('.editor input[aria-label="Volume"]').waitFor()
     await page.locator('a[href="#/internals"]').tap()
+    await button('Use Custom case').tap()
     await button('Full').tap()
     await navigation(page).close()
     await button('Save build').tap()

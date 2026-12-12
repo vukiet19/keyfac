@@ -100,7 +100,7 @@
 .selection h2 {
   font-size: clamp(1.45rem, 2.2vw, 2.05rem);
 }
-#stage:not([data-background='studio']) .selection > div {
+#stage .selection > div {
   padding: 10px 15px;
   border-radius: 14px;
   background: var(--paper);

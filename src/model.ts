@@ -217,14 +217,14 @@ export const chassis: Record<
 > = {
   // width, depth, rear port center from case center (U), plate, mounting, typing angle
   rainy: [317.5 / 19.05, 139.7 / 19.05, 0, 'pp', 'gasket', 7],
-  wave: [16.95, 7.32, 0, 'fr4', 'gasket', 7],
+  wave: [319 / 19.05, 136 / 19.05, 0, 'fr4', 'gasket', 7],
   m1w: [17.45, 7.65, -5.9, 'pc', 'gasket', 5],
-  zoom: [17.05, 7.46, 0, 'pc', 'gasket', 5],
-  nut: [16.78, 5.87, 0, 'fr4', 'gasket', 6],
+  zoom: [323.6 / 19.05, 145.78 / 19.05, 0, 'pc', 'gasket', 5],
+  nut: [314 / 19.05, 113 / 19.05, 0, 'fr4', 'gasket', 6],
   tofu: [15.48, 5.43, -7, 'alu', 'tray', 7],
   tofu40: [237.17 / 19.05, 99.1 / 19.05, 0, 'alu', 'gasket', 9],
-  neo65: [16.48, 5.68, 0, 'alu', 'ring', 8],
-  neo80: [18.98, 7.17, 0, 'pc', 'gasket', 8],
+  neo65: [310.35 / 19.05, 107.8 / 19.05, 0, 'alu', 'ring', 8],
+  neo80: [359.5 / 19.05, 141.7 / 19.05, 0, 'pc', 'gasket', 6.5],
   lucky: [16.88, 7.2, 0, 'fr4', 'gasket', 6],
 }
 export const compatible = (sw: Build['switch']) => sw !== 'topre' && sw !== 'lekker'
@@ -248,7 +248,7 @@ export function enforce(input: Build): Build {
       foam: b.kit === 'tofu' ? 'none' : 'plate',
       lighting: 'off',
       light: defaults.light,
-      pcbGauge: 'standard',
+      pcbGauge: b.kit === 'nut' || b.kit === 'rainy' ? 'thin' : 'standard',
       pcbFinish: 'auto',
       film: 'none',
       lining: 'none',

@@ -694,24 +694,6 @@ form input {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#view,
-#stage .demo,
-.background-picker {
-  box-shadow: 0 3px 9px #2f180507;
-}
-.background-picker {
-  position: absolute;
-  left: calc(5% + 152px);
-  bottom: 12px;
-  height: 46px;
-  padding: 0 17px;
-  background: var(--paper);
-  border-radius: 13px;
-  border: 1px solid var(--line);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-.background-picker:hover,
 .inspect:hover {
   background: var(--soft);
 }
@@ -745,8 +727,7 @@ form input {
 }
 .part-control,
 .swatches,
-.inspect,
-.gallery {
+.inspect {
   font-weight: 650;
   font-size: 0.875rem;
 }
@@ -802,32 +783,6 @@ form input {
   border: 0;
   border-radius: 6px;
 }
-.gallery {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.scene-choice {
-  display: grid;
-  grid-template-columns: 1fr;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  padding: 6px 6px 9px;
-}
-.scene-choice[aria-pressed='true'] {
-  background: var(--peach);
-  border-color: var(--accent);
-}
-.gallery i {
-  display: block;
-  height: 78px;
-  border-radius: 7px;
-  background-size: cover;
-  background-position: center;
-}
-.gallery .studio {
-  background: radial-gradient(var(--dot) 1px, transparent 1px) center/12px 12px var(--bg);
-}
 .panel.switch .sample {
   flex-shrink: 0;
 }
@@ -853,17 +808,6 @@ form input {
   }
 }
 @media (max-width: 760px) {
-  .background-picker {
-    left: auto;
-    right: 5%;
-    bottom: 5px;
-    height: 42px;
-    padding: 0 12px;
-    font-size: 0.85rem;
-  }
-  #stage:not([data-background='studio'])::before {
-    inset: 0 2% -5px;
-  }
   .part-control select {
     width: 60%;
   }
@@ -1020,4 +964,100 @@ form input {
 }
 #dock .trigger {
   min-width: 0;
+}
+#stage #scene,
+.editing #stage #scene {
+  inset: 0 2%;
+  border-radius: 21px;
+  overflow: hidden;
+}
+#stage::before {
+  display: none;
+}
+#stage #hint {
+  bottom: 12px;
+}
+#stage #view,
+#stage .demo,
+#stage #hint {
+  box-shadow: 0 3px 14px #32180023;
+}
+@media (max-width: 760px) {
+  #stage #scene,
+  .editing #stage #scene {
+    inset: 0 2% 110px;
+  }
+  #stage #hint {
+    padding: 6px;
+    bottom: 8px;
+  }
+}
+#dock .part:has(.thumb) {
+  transform: none;
+  box-shadow: none;
+  background: transparent;
+  border: none;
+}
+#dock .part:has(.thumb)::after,
+#dock .part:has(.thumb)::before {
+  display: none;
+}
+#dock .part .thumb {
+  width: 115%;
+  object-fit: contain;
+  max-height: 44px;
+}
+#dock .part.switch .thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+img.product {
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px #331e131f);
+}
+#view button[hidden] {
+  display: none;
+}
+@media (max-width: 900px) {
+  .editing #stage #scene {
+    inset: 0 2% 63px;
+  }
+  .editing #stage .selection {
+    top: 6px;
+    left: 4%;
+    right: 4%;
+  }
+  .editing #stage .selection > div {
+    padding: 6px 10px;
+    border-radius: 10px;
+    min-width: 0;
+  }
+  .editing #stage .selection h2 {
+    font-size: 1rem;
+    line-height: 1.24;
+  }
+  .editing #stage .selection p {
+    font-size: 0.69rem;
+    margin-top: 2px;
+  }
+  .editing #stage #view button {
+    width: clamp(26px, 8vw, 36px);
+    min-width: 0;
+  }
+}
+@media (min-width: 901px) and (max-height: 700px) {
+  .editing #stage .selection {
+    top: 8px;
+  }
+  .editing #stage .selection h2 {
+    font-size: 1.05rem;
+  }
+  .editing #stage .selection > div {
+    padding: 7px 10px;
+  }
+  .editing #stage #view,
+  .editing #stage .demo {
+    bottom: 8px;
+  }
 }

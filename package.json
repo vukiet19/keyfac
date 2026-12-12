@@ -8,9 +8,11 @@
     "check": "tsc --noEmit && node --experimental-strip-types scripts/check.mjs",
     "build": "npm run check && vite build",
     "preview": "vite preview --host 127.0.0.1",
+    "render": "node scripts/render.mjs",
     "sounds": "node scripts/sounds.mjs",
     "test": "node scripts/browser.mjs",
     "test:workbench": "node scripts/workbench.mjs",
+    "test:fidelity": "node scripts/fidelity.mjs",
     "test:catalog": "node scripts/catalog.mjs",
     "test:compat": "node scripts/compat.mjs"
   },

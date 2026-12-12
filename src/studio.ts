@@ -144,7 +144,6 @@ export function studio(
     }
 
     current = undefined
-    panel.hidden = true
   }
   function persist() {
     const ok = store(b, saved)
@@ -238,7 +237,7 @@ export function studio(
       color.onchange = () => {
         update({
           [id]: color.value,
-          ...(id === 'backdrop' ? { background: 'solid' } : {}),
+
           ...(id === 'light' ? { lighting: 'glow' } : {}),
         })
 
@@ -396,18 +395,13 @@ export function studio(
     const name = partName(page, b)
     const k = b.kit === 'custom' ? null : kits[b.kit]
     const meta = {
-      switch: [
-        switchInfo(b.switch).brand,
-        switchInfo(b.switch).type,
-        voices[b.switch] ? 'Modeled' : 'Recorded',
-      ].join(' · '),
+      switch: [switchInfo(b.switch).type, voices[b.switch] ? 'Modeled' : 'Recorded'].join(' · '),
       theme: [
-        b.capMode === 'custom' ? 'Custom' : setInfo(b.theme).brand,
         profiles[b.profile],
         b.material.toUpperCase(),
         ...(b.capMode === 'fixed' && b.profile !== setInfo(b.theme).profile ? ['Adapted'] : []),
       ].join(' · '),
-      case: k ? k.brand + ' · ' + k.detail : cases[b.case][0] + ' · ' + parts.rim[b.rim],
+      case: k ? layouts[b.layout] + ' · ' + k.detail : cases[b.case][0] + ' · ' + parts.rim[b.rim],
       layout: dimensions(b).board.keys.length + ' keys · ' + (b.layout === 'mini' ? 'Compact' : 'ANSI'),
       hardware: parts.plate[b.plate] + ' · ' + parts.mount[b.mount] + ' · ' + pcb(b.switch),
       sound: 'Pitch ' + b.pitch + ' st · Depth ' + b.depth + ' dB · Gain ' + b.gain + ' dB',
@@ -702,6 +696,8 @@ export function studio(
       .querySelectorAll('a')
       .forEach((a) => a.setAttribute('aria-current', a.hash === location.hash ? 'page' : 'false'))
     if (!page) {
+      if (document.querySelector('#view [aria-pressed=true][title="Inspect switch"]'))
+        document.querySelector<HTMLButtonElement>('#view [title="Reset view"]')?.click()
       aside.replaceChildren()
       selection.replaceChildren()
       window.scrollTo(0, 0)
@@ -767,9 +763,12 @@ export function studio(
     panel.replaceChildren(title)
     panel.scrollTop = 0
     panel.scrollLeft = 0
-    if (locked(group)) panel.append(lockNote())
-    else quick(group)
-    if (focus) panel.querySelector<HTMLElement>('[aria-pressed=true], input')?.focus()
+    if (locked(group)) {
+      const link = element('a', 'browse', 'View ' + labels[group].toLowerCase())
+      link.href = '#/' + routes[group]
+      panel.append(link, lockNote())
+    } else quick(group)
+    if (focus) panel.querySelector<HTMLElement>('a.browse')?.focus({ preventScroll: true })
   }
   function locked(g: Section) {
     return b.kit !== 'custom' && (g === 'layout' || g === 'hardware')
@@ -869,7 +868,7 @@ export function studio(
       ],
       [
         'Change the finish',
-        'Open Parts to browse the full catalogs. Mark favorites with a heart. Hot picks reflect repeated selections here, with starter suggestions until then. Select Custom keycaps or Custom case for free editing. Background changes your workspace.',
+        'Open Parts to browse the full catalogs. Mark favorites with a heart. Hot picks reflect repeated selections here, with starter suggestions until then. Select Custom keycaps or Custom case for free editing. Drag to orbit the workspace. Open Switch to inspect a switch in 3D.',
       ],
       [
         'Keep a build',
@@ -948,7 +947,9 @@ export function studio(
         element(
           'small',
           '',
-          switches[item.build.switch][0] +
+          partName('case', item.build) +
+            ' / ' +
+            partName('switch', item.build) +
             ' / ' +
             layouts[item.build.layout] +
             ' / ' +
@@ -1010,7 +1011,7 @@ export function studio(
     true,
   )
   volume.append(mute, range('volume'))
-  const browse = button('Parts', LayoutGrid, () => (location.hash = '#/switch'), 'secondary parts-btn')
+  const browse = button('Parts', LayoutGrid, () => (location.hash = '#/case'), 'secondary parts-btn')
   browse.setAttribute('aria-label', 'Parts')
   nav.append(
     browse,
@@ -1111,6 +1112,18 @@ export function studio(
       const value = partName(key, b)
       trigger.querySelector('strong')!.textContent = value
       trigger.title = groups[key] + ' · ' + value
+      const item = catalog(key, b, b.edition).find((i) => i.id === activeId(key, b))
+      if (item && key !== 'sound') {
+        const part = trigger.querySelector<HTMLElement>('.part')!
+        if (part.dataset.preview !== item.id || item.id === 'custom') {
+          part.dataset.preview = item.id
+          part.replaceChildren(thumbnail(key, item, b))
+        }
+      } else if (key === 'hardware') {
+        const part = trigger.querySelector<HTMLElement>('.part')!
+        part.dataset.preview = 'stock'
+        part.replaceChildren(createElement(Layers))
+      }
     }
 
     const { alpha, mod, accent, shell } = palette(b)

@@ -1,3 +1,4 @@
+import { catalog } from '../src/catalog.ts'
 import { printing } from '../src/print.ts'
 import { kits, profiles, retail, switchInfo } from '../src/products.ts'
 import { strict as assert } from 'node:assert'
@@ -105,6 +106,16 @@ for (const invalid of [
 ]) {
   assert.throws(() => parseBuild({ ...defaults, ...invalid }))
 }
+const products = ['switch', 'theme', 'case', 'layout', 'hardware'].flatMap((group) =>
+  catalog(group, defaults)
+    .filter((i) => i.id !== 'custom')
+    .map((i) => group + '-' + i.id),
+)
+for (const name of products) {
+  const pic = readFileSync('public/previews/' + name + '.webp')
+  assert.ok(pic.length > 1200 && pic.toString('ascii', 8, 12) === 'WEBP', name)
+}
+console.log(products.length, 'local 3D renders verified')
 const packs = new Set()
 for (const sw of Object.keys(switches)) {
   for (const material of Object.keys(materials))

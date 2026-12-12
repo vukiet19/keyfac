@@ -6,16 +6,16 @@ The selected variant determines the model. Units are 19.05 mm key pitches. Use m
 
 | Variant | Evidence and modelling scope |
 | --- | --- |
-| WOBKEY Rainy75 Standard ANSI | [Dimensions and plate](https://wiki.wobkey.com/en/Products/Rainy-75/Specs), [gallery](https://www.wobkey.com/products/rainy75), [community VIA diagram](https://github.com/trkw/rainy75-v2-json). 317.5 × 139.7 mm, 81 positions, separated F groups, three navigation keys below Delete, centered port, cloud weight. Normalize approximate KLE widths to ANSI units. |
-| PMO WAVE75 | [Manual](https://wiki.wobkey.com/en/products/pmokey-wave-75/user-manual), [VIA](https://github.com/the-via/keyboards/blob/master/v3/yandrstudio/wave75/wave75.json). 80 keys, isolated arrow cluster and two 1.5u modifiers. |
-| MonsGeek M1W original | [Gallery and assembly](https://www.monsgeek.com/product/m1w-fully-assembled/). Black, two contrasting side inserts, 82 keys with upper right rotary encoder. |
-| Weikav NUT65 | [Kit photos](https://weikav.com/product/weikav-nut65/). Light finish, separated arrows, receiver pocket and acorn weight. |
+| WOBKEY Rainy75 Standard ANSI | [Dimensions and plate](https://wiki.wobkey.com/en/Products/Rainy-75/Specs), [gallery](https://www.wobkey.com/products/rainy75), [community VIA diagram](https://github.com/trkw/rainy75-v2-json). 317.5 × 139.7 mm, [1.2 mm PCB](https://manuals.plus/ae/1005006988467700), 81 positions, separated F groups, three navigation keys below Delete, centered port, cloud weight. Normalize approximate KLE widths to ANSI units. |
+| PMO WAVE75 | [Manual](https://wiki.wobkey.com/en/products/pmokey-wave-75/user-manual), [VIA](https://github.com/the-via/keyboards/blob/master/v3/yandrstudio/wave75/wave75.json). [319 × 136 mm](https://manuals.plus/ae/1005008018650845), 80 keys, isolated arrow cluster and two 1.5u modifiers. |
+| MonsGeek M1W original | [Gallery and assembly](https://www.monsgeek.com/product/m1w-fully-assembled/). Black, [left rear input on the SP variant](https://www.pcgamesn.com/monsgeek-m1w-sp-review) used as an estimate, two contrasting side inserts, 82 keys with upper right rotary encoder. |
+| Weikav NUT65 | [Kit photos](https://weikav.com/product/weikav-nut65/). 314 × 113 mm, 1.2 mm PCB, FR4, 66 keys, light finish, separated arrows, receiver pocket and acorn weight. |
 | KBDfans Tofu60 Redux | [Case gallery](https://kbdfans.com/products/tofu60-redux-kit-1). GH60 ANSI tray example. Offset USB, internal weight. Plate choice is a reference assembly. |
 | KBDfans Tofu40 | [Drawing, underside and layout](https://kbdfans.com/products/tofu40-diy-kit). 237.17 × 99.10 mm, staggered split space, center USB, copper colored radial back. |
 | BOYI Lucky75 | [Seller listing](https://item.gmarket.co.kr/Item/ItemDetailV2?goodscode=4583694405). Provisional 75% FR4 assembly. No reliable dimensional drawing or complete back view available. |
-| Neo65 WK | [Original kit](https://www.qwertykeys.com/products/neo65-1). 67 position ANSI, arrow blocker, rectangular weight with split medallion. |
-| Neo80 WK | [Build guide](https://qwertykeys.notion.site/Neo80-99a1e2a22bf54c29ba669289bd4bea68). Original TKL, 87 positions. Rear finish is indicative. |
-| Meletrix Zoom75 | [Configurator](https://meletrix.com/pages/zoom75-configurator), [VIA](https://github.com/the-via/keyboards/blob/master/v3/meletrix/zoom75/zoom75.json). 80 positions plus knob. Inset rear surround and center medallion. |
+| Neo65 WK | [Original kit](https://www.qwertykeys.com/products/neo65-1). [310.35 × 107.8 mm](https://www.rebultkeyboards.com/collections/neo-studio/products/in-stock-neo65), 67 position ANSI, arrow blocker, rectangular weight with split medallion. |
+| Neo80 WK | [Build guide](https://qwertykeys.notion.site/Neo80-99a1e2a22bf54c29ba669289bd4bea68). [359.5 × 141.7 mm at 6.5°](https://qwertyqop.com/products/instock-neo80-kit), original TKL, 87 positions. Rear finish is indicative. |
+| Meletrix Zoom75 | [Configurator](https://meletrix.com/pages/zoom75-configurator), [VIA](https://github.com/the-via/keyboards/blob/master/v3/meletrix/zoom75/zoom75.json). [323.6 × 145.78 mm at 5°](https://meletrix.com/products/2u-color-lcd-modular), 80 positions plus knob. Inset rear surround and center medallion. |
 
 Fixed builds use one representative mechanical stack per variant, including a simulated damping recipe where options vary. MX-compatible caps and switches can be swapped. The editor does not guarantee every nonstandard modifier is included in a retail box. Use Custom case for another PCB or mounting scheme.
 

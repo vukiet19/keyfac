@@ -122,7 +122,7 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     pipe.emissiveIntensity = 1.25
   }
   place(body, panel(w - 0.17, d - 0.16, 0.05, radius), pipe, 0.294)
-  const opening = () => [cutout(0, 0, board.width + 0.17, board.height + 0.17)]
+  const opening = () => [cutout(0, 0, board.width + 0.104, board.height + 0.104)]
   place(body, panel(w - 0.075, d - 0.075, 0.265, radius, opening(), 0.043), casing, 0.393)
   place(body, panel(w - 0.04, d - 0.04, 0.042, radius, opening(), 0.016), casing, 0.684)
   // Knob editions occupy the final key position on the function row.
@@ -200,26 +200,54 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     )
   const kit = b.kit
   if (kit === 'rainy') {
-    const plate = weight(w - 1.1, d * 0.45, -d * 0.14)
+    const plate = weight(w - 1.62, d * 0.43, -d * 0.126)
+    plate.material.dispose()
+    const p = plate.geometry.attributes.position
+    const hues: number[] = []
+    for (let i = 0; i < p.count; i++) {
+      const shade = T.MathUtils.clamp(0.5 + p.getX(i) / w + p.getZ(i) * 0.074, 0, 1)
+      const c = new T.Color('#55b7d9').lerp(new T.Color('#889bea'), shade)
+      c.lerp(new T.Color('#dd91d9'), Math.pow(shade, 3))
+      hues.push(c.r, c.g, c.b)
+    }
+    plate.geometry.setAttribute('color', new T.Float32BufferAttribute(hues, 3))
     plate.material = new T.MeshPhysicalMaterial({
-      color: b.weight,
+      vertexColors: true,
       metalness: 0.63,
       roughness: 0.2,
       iridescence: 1,
       iridescenceIOR: 1.65,
       iridescenceThicknessRange: [260, 600],
     })
-    const x = -w * 0.32
-    for (const [dx, dz, r] of [
-      [-0.35, 0, 0.24],
-      [0, -0.13, 0.37],
-      [0.35, 0, 0.25],
-    ])
-      disc(r, x + dx, dz, b.inlay)
-    box(back, 0.82, 0.045, 0.22, x, -0.042, 0.14, b.inlay)
+    const cloud = new T.Shape()
+    cloud.moveTo(-0.81, 0.25)
+    cloud.bezierCurveTo(-1.42, 0.25, -1.4, -0.51, -0.83, -0.47)
+    cloud.bezierCurveTo(-0.73, -1.03, 0.17, -1.07, 0.27, -0.62)
+    cloud.bezierCurveTo(0.72, -0.85, 1, -0.45, 0.91, -0.23)
+    cloud.bezierCurveTo(1.36, -0.11, 1.13, 0.25, 0.86, 0.25)
+    cloud.closePath()
+    const relief = new T.ExtrudeGeometry(cloud, {
+      depth: 0.038,
+      bevelSize: 0.025,
+      bevelThickness: 0.012,
+      bevelSegments: 3,
+    })
+    relief.rotateX(Math.PI / 2)
+    place(back, relief, finish('#343538', 0.6, 0.32), -0.035, w * 0.278, d * 0.132)
+    for (const a of [-0.43, 0, 0.43])
+      line(
+        [
+          [w * 0.278 + a, d * 0.132 + 0.38],
+          [w * 0.278 + a + 0.08, d * 0.132 + 0.54],
+          [w * 0.278 + a + 0.16, d * 0.132 + 0.69],
+        ],
+        '#17181b',
+        0.048,
+        -0.016,
+      )
   } else if (kit === 'neo65' || kit === 'neo80') {
-    const z = kit === 'neo65' ? -d * 0.11 : 0
-    weight(w - 1.5, d * (kit === 'neo65' ? 0.48 : 0.36), z)
+    const z = kit === 'neo65' ? -d * 0.144 : 0
+    weight(w - (kit === 'neo65' ? 0.92 : 1.5), d * (kit === 'neo65' ? 0.51 : 0.36), z)
     disc(0.59, 0, z, shell)
     disc(0.48, 0, z, b.weight, -0.06)
     box(back, 0.104, 0.03, 1.28, 0, -0.084, z, shell).rotation.y = -0.68
@@ -229,9 +257,23 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     disc(0.4, 0, z, b.inlay)
     box(back, 0.97, 0.052, 0.21, 0, -0.061, z - 0.29, b.inlay, 0.09, 0.52)
     box(back, 0.08, 0.05, 0.2, 0, -0.063, z - 0.46, b.inlay).rotation.y = 0.36
-    box(back, 1.09, 0.044, 0.72, -w * 0.34, -0.04, z, black)
-    box(back, 0.91, 0.05, 0.56, -w * 0.34, -0.055, z, '#adaeb4')
-    box(back, w * 0.8, 0.045, 0.071, 0, 0.01, d * 0.26, b.inlay)
+    box(back, 1.09, 0.044, 0.72, w * 0.34, -0.04, z, black)
+    box(back, 0.91, 0.05, 0.56, w * 0.34, -0.055, z, '#adaeb4')
+    box(back, 1.08, 0.053, 0.26, w * 0.34, -0.045, z + 0.59, '#932f28')
+    for (let i = 0; i < 40; i++) {
+      const col = new T.Color().setHSL(i / 40, 0.64, 0.61)
+      box(
+        back,
+        w * 0.024,
+        0.072,
+        0.11,
+        (i - 19.5) * w * 0.024,
+        -0.012,
+        d * 0.419,
+        '#' + col.getHexString(),
+        0.01,
+      )
+    }
   } else if (kit === 'tofu40') {
     weight(w - 1.2, d - 0.98, 0, '#c98562')
     for (const side of [-1, 1])
@@ -294,7 +336,7 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
         z = sz * (d / 2 - 0.42)
       box(
         back,
-        kit === 'tofu40' ? w * 0.36 : 0.93,
+        kit === 'tofu40' ? w * 0.36 : kit === 'neo65' ? 0.28 : 0.93,
         0.168,
         0.274,
         kit === 'tofu40' ? sx * w * 0.25 : x,

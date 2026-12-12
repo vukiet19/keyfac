@@ -1,9 +1,17 @@
-import { enforce, makeBoard, palette, switches, type Build } from './model.ts'
+import { enforce, dimensions, palette, type Build } from './model.ts'
 import { type Item, type Section } from './catalog.ts'
-import { kits } from './products.ts'
+import { printing } from './print.ts'
 
 // Small, deterministic previews avoid a separate WebGL context for every entry.
 export function thumbnail(section: Section, item: Item, build: Build) {
+  if (item.id !== 'custom' && section !== 'sound') {
+    const image = document.createElement('img')
+    image.className = 'thumb product'
+    image.alt = ''
+    image.loading = 'lazy'
+    image.src = '/previews/' + section + '-' + (item.patch.theme ?? item.id) + '.webp'
+    return image
+  }
   const b = enforce({ ...build, ...item.patch })
   const c = document.createElement('canvas')
   c.className = 'thumb'
@@ -11,28 +19,12 @@ export function thumbnail(section: Section, item: Item, build: Build) {
   c.width = 384
   c.height = 172
   const g = c.getContext('2d')!
-  const { alpha, accent, mod, shell } = palette(b)
+  const { shell } = palette(b)
   function rect(x: number, y: number, w: number, h: number, r: number, color: string) {
     g.fillStyle = color
     g.beginPath()
     g.roundRect(x, y, w, h, r)
     g.fill()
-  }
-  if (section === 'switch') {
-    const stem = switches[b.switch][2]
-    g.translate(193, 83)
-    g.rotate(-0.23)
-    g.transform(1, 0, 0.12, 0.87, 0, 0)
-    rect(-58, -28, 116, 115, 18, '#21222b')
-    rect(-64, -40, 128, 108, 12, '#565966')
-    rect(-58, -66, 116, 113, 17, '#aaaebb')
-    rect(-51, -64, 102, 102, 15, '#d8d9dc')
-    rect(-39, -53, 78, 78, 17, '#70717d')
-    for (const y of [-24, -35]) {
-      rect(-31, y + 1, 62, 20, 3, y === -24 ? '#403838' : stem)
-      rect(-10, y - 20, 20, 62, 3, y === -24 ? '#403838' : stem)
-    }
-    return c
   }
   if (section === 'sound') {
     for (let i = 0; i < 38; i++) {
@@ -68,7 +60,7 @@ export function thumbnail(section: Section, item: Item, build: Build) {
     }
     return c
   }
-  const board = makeBoard(b.layout)
+  const { board } = dimensions(b)
   const scale = Math.min(317 / (board.width + 0.6), 137 / (board.height + 0.6))
   const w = board.width * scale,
     d = board.height * scale
@@ -87,29 +79,14 @@ export function thumbnail(section: Section, item: Item, build: Build) {
     section === 'layout' ? '#5e646d' : shell,
   )
   rect(-w / 2, -d / 2, w, d, 3, '#28272a')
-  if (section !== 'case' || item.id === 'custom') {
-    for (const key of board.keys) {
-      const x = key.x * scale - w / 2,
-        y = key.y * scale - d / 2
-      const col =
-        section === 'layout'
-          ? key.kind === 'accent'
-            ? '#ff6636'
-            : '#faf7ee'
-          : key.kind === 'alpha'
-            ? alpha
-            : key.kind === 'accent'
-              ? accent
-              : mod
-      rect(x + 1, y + 1, key.w * scale - 2, key.h * scale - 2, 2, col)
-      rect(x + 3, y + 3, 3, 2, 1, '#05051942')
-    }
-  } else {
-    rect(-w * 0.47, -d * 0.42, w * 0.94, d * 0.84, 4, shell)
-    rect(-w * 0.32, -d * 0.235, w * 0.64, d * 0.47, 3, b.weight)
-    for (let i = -1; i <= 1; i++) rect(i * 10 - 4, -d * 0.14, 7, d * 0.28, 2, b.inlay)
-    if (b.kit !== 'custom' && kits[b.kit].detail.includes('dial'))
-      rect(w / 2 - 10, -d / 2 - 5, 17, 17, 9, b.inlay)
+  for (const key of board.keys) {
+    const x = key.x * scale - w / 2,
+      y = key.y * scale - d / 2
+    const face = printing(b, key)
+    rect(x + 1, y + 1, key.w * scale - 2, key.h * scale - 2, 2, face.color)
+    g.font = 'bold 6px Arial'
+    g.fillStyle = face.ink
+    g.fillText(face.label, x + 3, y + 8, key.w * scale - 6)
   }
   return c
 }

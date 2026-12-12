@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-12 · M14 complete · M15 underway
+Updated 2026-12-12 · M15 complete · M16 in progress
 
 ## Context
 
@@ -26,7 +26,7 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - [x] M13 · Reference study and visual acceptance.
 - [x] M14 · Fixed kit dimensions, compatibility and key printing.
-- [ ] M15 · Shared product renders, 3D desk and stable quick menus.
+- [x] M15 · Shared product renders, 3D desk and stable quick menus.
 - [ ] M16 · Regression, screenshots and publication.
 
 ## Work log
@@ -81,6 +81,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M14 · Kit first, fixed assemblies and sensor guards, brand names, calibrated layouts, per-key ink and colors, split spacebar, tapered cases, directional weight details, hardware and ports. Model checks passed for every variant. Quick options now occupy the dock.
 
+- M14 pushed as 48cff53. M15 · 68 local WebGL renders generated. Added a rotatable switch inspection mode, wooden desk, props, shared orbit, underside depth separation and desk blur. Production, Chrome integration, offline catalog, assembly and compatibility suites passed before the final blur refinement.
+
+- M15 · Compared all 18 WebGL frames across 1440, 1280 and 375 px with identical buffers and unchanged scene bounds. Fixed mobile switch label overlap and corrected underside orientation. Refined five chassis dimensions, PCB gauges, housing details and rear finishes. Regenerated and validated the 68 WebP renders.
+
 ## Remaining work
 
-Integrate the new desk and orbit camera. Render catalog previews and review desktop and mobile.
+Run the full regression suite on the final build. Publish visual evidence and note unverified physical details.
