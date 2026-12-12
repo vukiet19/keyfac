@@ -1,3 +1,4 @@
+import { MediaPlayer } from './media.ts'
 import { recording, voices, type Build } from './model.ts'
 
 type Sample = { buffer: AudioBuffer; slices: Record<string, [number, number][]> }
@@ -36,6 +37,7 @@ function tone(b: Build, code: string) {
 }
 
 export class Player {
+  private media?: MediaPlayer
   private ctx?: AudioContext
   private master?: GainNode
   private cache = new Map<string, Promise<Sample>>()
@@ -46,6 +48,7 @@ export class Player {
   private status: (message: string) => void
   constructor(status: (message: string) => void) {
     this.status = status
+    if (typeof AudioContext === 'undefined') this.media = new MediaPlayer(status)
   }
 
   private context() {
@@ -62,6 +65,7 @@ export class Player {
     return this.ctx
   }
   volume(percent: number) {
+    if (this.media) return this.media.volume(percent)
     this.level = percent / 100
     if (this.master && this.ctx)
       this.master.gain.setTargetAtTime(this.level, this.ctx.currentTime, 0.008)
@@ -89,6 +93,7 @@ export class Player {
     return pending
   }
   async select(b: Build) {
+    if (this.media) return this.media.select(b)
     const version = ++this.generation
     this.volume(b.volume)
     this.status('Loading sounds…')
@@ -100,6 +105,7 @@ export class Player {
     }
   }
   async down(token: string, code: string, build: Build) {
+    if (this.media) return this.media.down(token, code, build, tone(build, code))
     const strike: Strike = { released: false }
     this.strikes.set(token, strike)
     const b = { ...build }
@@ -129,6 +135,7 @@ export class Player {
     }
   }
   up(token: string) {
+    if (this.media) return this.media.up(token)
     const strike = this.strikes.get(token)
     if (!strike) return
     this.strikes.delete(token)

@@ -10,7 +10,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "sounds": "node scripts/sounds.mjs",
     "test": "node scripts/browser.mjs",
-    "test:workbench": "node scripts/workbench.mjs"
+    "test:workbench": "node scripts/workbench.mjs",
+    "test:compat": "node scripts/compat.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",

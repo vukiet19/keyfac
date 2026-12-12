@@ -147,6 +147,9 @@ function contact(w: number, h: number, glow: string) {
   return texture(1024, 512, (g) => {
     const scale = 1024 / (w + 5)
     g.scale(scale, 512 / (h + 5))
+    // Draw only the blurred projection. A filled rectangle is visible under the rear feet at low angles.
+    g.translate(-2048 / scale, 0)
+    g.shadowOffsetX = 2048
     if (glow) {
       g.shadowColor = glow
       g.shadowBlur = 42
@@ -158,12 +161,12 @@ function contact(w: number, h: number, glow: string) {
     for (const [blur, offset, alpha] of [
       [70, 0.48, 0.24],
       [24, 0.21, 0.36],
-      [8, 0.075, 0.5],
+      [14, 0.075, 0.47],
     ]) {
       g.shadowColor = 'rgba(41,32,24,' + alpha + ')'
       g.shadowBlur = blur
       g.shadowOffsetY = offset * scale
-      g.fillStyle = 'rgba(33,25,20,.55)'
+      g.fillStyle = '#201810'
       g.beginPath()
       g.roundRect(2.72, 2.72, w - 0.44, h - 0.44, 0.37)
       g.fill()
@@ -350,7 +353,7 @@ export function createScene(
       }),
     )
     shadow.rotation.x = -Math.PI / 2 - 0.06
-    shadow.position.y = -0.104 - height * 0.03
+    shadow.position.y = -0.053 - height * 0.03
     body.add(shadow)
     layers = assembly(body, b, board, wood)
     for (const key of board.keys) {

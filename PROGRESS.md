@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-12 · M7 complete · M8 underway
+Updated 2026-12-12 · M0–M8 complete · local verification passed
 
 ## Context
 
@@ -17,7 +17,7 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M5 · Parts research and implementation plan.
 - [x] M6 · Perspective renderer and assembly views.
 - [x] M7 · Parts configurator and backgrounds.
-- [ ] M8 · Compatibility, audio evidence and handoff.
+- [x] M8 · Compatibility, audio evidence and handoff.
 
 ## Work log
 
@@ -49,6 +49,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M7 · Assembly options, color pickers, profile geometry, scene gallery and local WebP files integrated. Production workbench tests passed, including the desktop panel width, phone panels, reload and custom JSON round trip. Rechecked the inspector image after the foam and light fixes.
 
+- M7 pushed as a9e7a86. Clean npm ci, production build and original browser suite passed. Firefox and Chrome delivered nonzero signal. Verified two media playback events and stops on Windows WebKit after correcting its initial seek timing. Queried the Windows shared output period without capturing audio.
+
+- M8 · Clean isolated build and both Chrome suites passed. Reviewed the final low, end-on, exploded, solid, alpine and desk captures. Chrome and Firefox reported nonzero post-compressor output. Windows WebKit passed paired media starts and stops in desktop and iPhone emulation. Queried shared endpoint periods. See [verification](VERIFICATION.md) for the evidence and limits.
+
 ## Remaining work
 
-Complete compatibility suite, audio fallback, clean installation, documentation and remote checks.
+Local software milestones are complete. Physical iOS and Android checks, Apple Safari, listening on actual speakers and headphones, and calibrated key-to-output timing are unverified. No physical phone, Safari installation or calibrated measurement path was available here. See [the hardware checklist](VERIFICATION.md#hardware-boundary).

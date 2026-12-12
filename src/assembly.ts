@@ -134,7 +134,18 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
   }
   for (const sx of [-1, 1])
     for (const sz of [-1, 1]) {
-      box(body, 1.46, 0.146, 0.27, sx * (w / 2 - 1.4), -0.013, sz * (d / 2 - 0.65), black, 0.072)
+      const rise = sz < 0 ? 0.06 * (d - 1.3) : 0
+      box(
+        body,
+        1.46,
+        0.146 + rise,
+        0.31,
+        sx * (w / 2 - 1.4),
+        -0.013 - rise / 2,
+        sz * (d / 2 - 0.65),
+        black,
+        0.072,
+      )
       const x = sx * (w / 2 - 0.64),
         z = sz * (d / 2 - 1.32)
       place(body, new T.CylinderGeometry(0.11, 0.11, 0.06, 20), finish('#87868a', 0.65), 0.007, x, z)

@@ -280,6 +280,14 @@ export function studio(
       panel.append(gallery)
       swatches({ backdrop: 'Choose a solid color' })
     } else if (group === 'sound') {
+      if (typeof AudioContext === 'undefined')
+        panel.append(
+          element(
+            'p',
+            'caption',
+            'Basic audio mode. Pitch and volume work here. Tone filters require Web Audio.',
+          ),
+        )
       const mobileVolume = range('volume')
       mobileVolume.classList.add('compact-volume')
       panel.append(mobileVolume)
