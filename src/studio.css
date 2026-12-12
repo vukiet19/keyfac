@@ -125,8 +125,8 @@ input[type='range']::-moz-range-track {
 }
 #dock {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  width: min(90%, 1300px);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  width: min(94%, 1480px);
   margin: 24px auto 4.2vh;
   background: var(--paper);
   box-shadow: var(--warm-shadow);
@@ -138,8 +138,8 @@ input[type='range']::-moz-range-track {
 .trigger {
   position: relative;
   justify-content: flex-start;
-  padding: 20px clamp(12px, 1.5vw, 28px);
-  gap: clamp(12px, 1.15vw, 20px);
+  padding: 18px clamp(8px, 0.92vw, 18px);
+  gap: clamp(7px, 0.8vw, 14px);
   border-radius: 14px;
   text-align: left;
 }
@@ -387,7 +387,7 @@ h2 {
   min-height: 44px;
 }
 .panel .range span,
-.segment span {
+.segment > span {
   width: 85px;
   flex-shrink: 0;
 }
@@ -601,17 +601,6 @@ form input {
     border-left: 1px solid var(--line);
     border-radius: 0 12px 12px 0;
   }
-  .trigger:last-child {
-    grid-column: 1/-1;
-    justify-content: center;
-    border-top: 1px solid var(--line);
-    border-radius: 0 0 12px 12px;
-  }
-  .trigger:last-child .part-label {
-    display: flex;
-    gap: 16px;
-    align-items: center;
-  }
   .part {
     display: grid;
     transform: scale(0.8);
@@ -680,4 +669,259 @@ form input {
   .trigger {
     padding-block: 12px;
   }
+}
+.part.hardware i {
+  width: 35px;
+  height: 22px;
+  transform: rotate(-12deg) skewX(18deg);
+  border-radius: 4px;
+  background: #215753;
+  box-shadow: 0 2px 0 #14242b;
+  top: 19px;
+}
+.part.hardware i:nth-child(2) {
+  top: 12px;
+  background: #c29c5f;
+}
+.part.hardware i:last-child {
+  top: 5px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, #777980 5px 8px),
+    repeating-linear-gradient(0deg, #85868a 0 3px, #33353b 3px 8px);
+  border: 2px solid #85868a;
+}
+.part-label strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#view,
+#stage .demo,
+.background-picker {
+  box-shadow: 0 3px 9px #2f180507;
+}
+.background-picker {
+  position: absolute;
+  left: calc(5% + 152px);
+  bottom: 12px;
+  height: 46px;
+  padding: 0 17px;
+  background: var(--paper);
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.background-picker:hover,
+.inspect:hover {
+  background: var(--soft);
+}
+#stage:not([data-background='studio'])::before {
+  mask: none;
+  inset: 0 2%;
+  border-radius: 22px;
+  background: var(--backdrop) center/cover no-repeat;
+}
+#stage[data-background='desk']::before,
+.gallery .desk {
+  background-image: url('/desk.webp');
+}
+#stage[data-background='alpine']::before,
+.gallery .alpine {
+  background-image: url('/alpine.webp');
+}
+#stage:not([data-background='studio']) #hint {
+  background: var(--paper);
+  padding: 10px 18px;
+  bottom: 14px;
+  border-radius: 12px;
+}
+#stage[data-inspect='left'] #scene {
+  left: calc(3vw + 384px);
+}
+#stage[data-inspect='right'] #scene {
+  right: calc(3vw + 384px);
+}
+#stage[data-inspect] #hint {
+  display: none;
+}
+#stage[data-inspect='left'] .demo,
+#stage[data-inspect='left'] .background-picker,
+#stage[data-inspect='right'] #view {
+  visibility: hidden;
+}
+.panel {
+  width: min(364px, calc(100% - 24px));
+}
+.panel-title {
+  position: sticky;
+  top: -12px;
+  z-index: 1;
+  background: var(--paper);
+  padding-block: 5px;
+}
+.panel.sound .panel-title {
+  top: -20px;
+}
+.panel .caption {
+  color: var(--muted);
+  font-size: 0.835rem;
+  margin: 4px 10px;
+}
+.subhead {
+  font: 700 0.94rem var(--display);
+  margin: 12px 10px 6px;
+}
+.part-control,
+.swatches,
+.inspect,
+.gallery {
+  font-weight: 650;
+  font-size: 0.875rem;
+}
+.part-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 4px;
+}
+.part-control select {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  width: 57%;
+  height: 40px;
+  padding: 0 9px;
+  cursor: pointer;
+}
+.inspect {
+  background: var(--soft);
+  padding: 0 12px;
+  height: 40px;
+  margin: 8px 4px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+}
+.inspect svg {
+  width: 16px;
+}
+.swatches {
+  display: flex;
+  gap: 6px;
+  margin: 14px 4px;
+}
+.swatches label {
+  flex: 1;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+.swatches input {
+  display: block;
+  width: 100%;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  padding: 1px;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+.swatches input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 6px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.scene-choice {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 6px 6px 9px;
+}
+.scene-choice[aria-pressed='true'] {
+  background: var(--peach);
+  border-color: var(--accent);
+}
+.gallery i {
+  display: block;
+  height: 78px;
+  border-radius: 7px;
+  background-size: cover;
+  background-position: center;
+}
+.gallery .studio {
+  background: radial-gradient(var(--dot) 1px, transparent 1px) center/12px 12px var(--bg);
+}
+.panel.switch .sample {
+  flex-shrink: 0;
+}
+.panel.switch .option {
+  gap: 8px;
+  height: auto;
+  min-height: 51px;
+  text-align: left;
+}
+.panel.switch .option small {
+  margin-left: auto;
+  max-width: 47%;
+  text-align: right;
+}
+@media (max-width: 1200px) {
+  #stage #hint {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 1110px) {
+  .part {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .background-picker {
+    left: auto;
+    right: 5%;
+    bottom: 5px;
+    height: 42px;
+    padding: 0 12px;
+    font-size: 0.85rem;
+  }
+  #stage:not([data-background='studio'])::before {
+    inset: 0 2% -5px;
+  }
+  .part-control select {
+    width: 60%;
+  }
+}
+@media (max-width: 400px) {
+  .inspect {
+    padding: 0 7px;
+    margin-inline: 2px;
+    gap: 3px;
+  }
+  .panel .segment > span {
+    width: 64px;
+  }
+  .panel .segment button {
+    padding: 8px 6px;
+  }
+  .panel.sound {
+    padding-inline: 12px;
+  }
+  .panel .range span {
+    width: 70px;
+  }
+}
+.panel input[type='range'] {
+  min-width: 0;
+}
+.panel .segment button {
+  min-width: 0;
+}
+#stage[data-inspect='left'] #scene,
+#stage[data-inspect='right'] #scene {
+  overflow: hidden;
 }

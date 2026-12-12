@@ -145,19 +145,16 @@ function legend(key: Key, base: string, ink: string, accent: string, mode: Build
 }
 function contact(w: number, h: number, glow: string) {
   return texture(1024, 512, (g) => {
-    if (glow) {
-      g.shadowColor = glow
-      g.shadowBlur = 58
-      g.fillStyle = glow
-      g.fillRect(
-        (1024 * 2.4) / (w + 5),
-        (512 * 2.4) / (h + 5),
-        (1024 * w) / (w + 5),
-        (512 * h) / (h + 5),
-      )
-    }
     const scale = 1024 / (w + 5)
     g.scale(scale, 512 / (h + 5))
+    if (glow) {
+      g.shadowColor = glow
+      g.shadowBlur = 42
+      g.fillStyle = glow
+      g.beginPath()
+      g.roundRect(2.72, 2.72, w - 0.44, h - 0.44, 0.38)
+      g.fill()
+    }
     for (const [blur, offset, alpha] of [
       [70, 0.48, 0.24],
       [24, 0.21, 0.36],
@@ -166,9 +163,9 @@ function contact(w: number, h: number, glow: string) {
       g.shadowColor = 'rgba(41,32,24,' + alpha + ')'
       g.shadowBlur = blur
       g.shadowOffsetY = offset * scale
-      g.fillStyle = '#39342d'
+      g.fillStyle = 'rgba(33,25,20,.55)'
       g.beginPath()
-      g.roundRect(2.6, 2.6, w - 0.2, h - 0.2, 0.35)
+      g.roundRect(2.72, 2.72, w - 0.44, h - 0.44, 0.37)
       g.fill()
     }
   })
@@ -239,6 +236,7 @@ export function createScene(
     underside = false
   let layers: ReturnType<typeof assembly> | undefined
   let shadow: T.Mesh
+  let lastShadow = ''
   let panX = 0,
     panY = 0
   let frame = 0,
@@ -267,9 +265,13 @@ export function createScene(
     const w = host.clientWidth,
       h = host.clientHeight
     if (!w || !h || !layers) return
-    const density = Math.min(2, Math.max(1.35, devicePixelRatio))
+    const density = Math.min(2, devicePixelRatio)
     if (renderer.getPixelRatio() !== density) renderer.setPixelRatio(density)
-    renderer.shadowMap.needsUpdate = true
+    const shadowState = [yaw, exploded, underside].join('/')
+    if (lastShadow !== shadowState) {
+      renderer.shadowMap.needsUpdate = true
+      lastShadow = shadowState
+    }
     if (
       canvas.width !== Math.floor(w * renderer.getPixelRatio()) ||
       canvas.height !== Math.floor(h * renderer.getPixelRatio())
@@ -332,6 +334,7 @@ export function createScene(
   }
   function build(b: Build) {
     dispose()
+    lastShadow = ''
     const geometries = new Map<string, T.BufferGeometry>()
     const board = makeBoard(b.layout)
     width = board.width + 0.69
@@ -399,6 +402,7 @@ export function createScene(
     pick(x: number, y: number) {
       const box = canvas.getBoundingClientRect()
       point.set(((x - box.left) * 2) / box.width - 1, 1 - ((y - box.top) * 2) / box.height)
+      if (underside) return undefined
       ray.setFromCamera(point, camera)
       return ray.intersectObjects([...keyMap.values()], false)[0]?.object.userData.code as
         string | undefined

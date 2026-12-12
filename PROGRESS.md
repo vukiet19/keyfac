@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-12 · M6 complete · M7 underway
+Updated 2026-12-12 · M7 complete · M8 underway
 
 ## Context
 
@@ -16,7 +16,7 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - [x] M5 · Parts research and implementation plan.
 - [x] M6 · Perspective renderer and assembly views.
-- [ ] M7 · Parts configurator and backgrounds.
+- [x] M7 · Parts configurator and backgrounds.
 - [ ] M8 · Compatibility, audio evidence and handoff.
 
 ## Work log
@@ -45,6 +45,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M6 · Perspective, low, top, exploded and rear views now render separate layers. Checked short-screen Chrome captures. Toned down bright caps and lowered the end-on sightline. Added migration defaults, sensor families and modeled voices. Build passes. The two lazy 3D chunks total about 150 kB gzip, up from 136 kB before the visual upgrades.
 
+- Read all four project documents. Remote main holds M5 at 60d97da and M6 at 6e4c615. Chrome passed the original suite and new workbench flows. Corrected a desktop foam control overflow and rectangular glow. Firefox passed the digital audio probe. Windows Playwright WebKit lacks AudioContext but can seek and play MP3.
+
+- M7 · Assembly options, color pickers, profile geometry, scene gallery and local WebP files integrated. Production workbench tests passed, including the desktop panel width, phone panels, reload and custom JSON round trip. Rechecked the inspector image after the foam and light fixes.
+
 ## Remaining work
 
-Expose component, finish and scene settings. Verify new and original workflows and real device availability.
+Complete compatibility suite, audio fallback, clean installation, documentation and remote checks.

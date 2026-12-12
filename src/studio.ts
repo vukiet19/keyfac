@@ -17,6 +17,9 @@ import {
   Keyboard,
   Mouse,
   RotateCcw,
+  Images,
+  Layers,
+  PanelBottom,
 } from 'lucide'
 import {
   cases,
@@ -27,6 +30,11 @@ import {
   limits,
   materials,
   foams,
+  parts,
+  colors,
+  pcb,
+  palette,
+  makeBoard,
   voices,
   type Build,
 } from './model.ts'
@@ -52,7 +60,15 @@ function button(name: string, glyph: Glyph | null, action: () => void, cls = '',
   btn.onclick = action
   return btn
 }
-const groups = { switch: 'Switch', theme: 'Keycaps', case: 'Case', layout: 'Layout', sound: 'Sound' }
+const groups = {
+  switch: 'Switch',
+  theme: 'Keycaps',
+  case: 'Case',
+  layout: 'Layout',
+  hardware: 'Internals',
+  sound: 'Sound',
+  background: 'Background',
+}
 type Group = keyof typeof groups
 const ranges = {
   pitch: 'Pitch',
@@ -97,6 +113,7 @@ export function studio(
       trigger.setAttribute('aria-expanded', 'false')
       if (focus) trigger.focus()
     }
+    stage.removeAttribute('data-inspect')
     current = undefined
     panel.hidden = true
   }
@@ -153,6 +170,61 @@ export function studio(
     }
     return block
   }
+  function selectPart(id: keyof typeof parts, title: string) {
+    const row = element('label', 'part-control', title)
+    const select = element('select')
+    select.setAttribute('aria-label', title)
+    for (const [value, text] of Object.entries(parts[id])) {
+      const option = element('option', '', text)
+      option.value = value
+      select.append(option)
+    }
+    select.value = b[id]
+    select.onchange = () => update({ [id]: select.value })
+    row.append(select)
+    panel.append(row)
+  }
+  function swatches(items: Partial<Record<keyof typeof colors, string>>) {
+    const row = element('div', 'swatches')
+    const finish = palette(b)
+    for (const [name, label] of Object.entries(items)) {
+      const id = name as keyof typeof colors
+      const color = element('input')
+      color.type = 'color'
+      color.value = b[id] || finish[id as 'alpha' | 'mod' | 'accent' | 'shell']
+      color.setAttribute('aria-label', label)
+      color.onchange = () => {
+        update({
+          [id]: color.value,
+          ...(id === 'backdrop' ? { background: 'solid' } : {}),
+          ...(id === 'light' ? { lighting: 'glow' } : {}),
+        })
+        if (id === 'backdrop' || id === 'light') openPanel(current!)
+      }
+      const control = element('label')
+      control.append(color, label)
+      row.append(control)
+    }
+    panel.append(row)
+  }
+  function inspect(action: 'Underside' | 'Exploded view' | 'Reset view') {
+    const view = document.querySelector<HTMLButtonElement>('#view button[title="' + action + '"]')
+    if (!view) return
+    panel.append(
+      button(
+        action === 'Reset view' ? 'Assemble' : action,
+        action === 'Reset view' ? RotateCcw : action === 'Underside' ? PanelBottom : Layers,
+        () => {
+          view.click()
+          if (innerWidth < 1000) closePanel()
+        },
+        'inspect',
+      ),
+    )
+  }
+  function subhead(text: string) {
+    panel.append(element('h3', 'subhead', text))
+  }
   function openPanel(group: Group, focus = false) {
     closePanel()
     current = group
@@ -166,7 +238,48 @@ export function studio(
       button('Close options', X, () => closePanel(true), 'icon', true),
     )
     panel.replaceChildren(title)
-    if (group === 'sound') {
+    panel.scrollTop = 0
+    if (group === 'hardware') {
+      panel.append(
+        element(
+          'p',
+          'caption',
+          layouts[b.layout] + ' ANSI · ' + makeBoard(b.layout).keys.length + ' keys',
+        ),
+      )
+      subhead(pcb(b.switch))
+      panel.append(
+        element('p', 'caption', 'PCB follows your switch. This is a visual and sound preview.'),
+      )
+      inspect('Exploded view')
+      inspect('Reset view')
+      selectPart('plate', 'Plate')
+      selectPart('mount', 'Mount')
+      selectPart('stabilizer', 'Stabilizers')
+      panel.append(segment('foam'))
+      selectPart('lighting', 'Lighting')
+      swatches({ light: 'Glow color' })
+    } else if (group === 'background') {
+      const gallery = element('div', 'gallery')
+      for (const [value, text] of Object.entries(parts.background)) {
+        const btn = button(
+          text,
+          null,
+          () => {
+            update({ background: value as Build['background'] })
+            closePanel(true)
+          },
+          'scene-choice',
+        )
+        const sample = element('i', value)
+        if (value === 'solid') sample.style.background = b.backdrop
+        btn.prepend(sample)
+        btn.setAttribute('aria-pressed', String(value === b.background))
+        gallery.append(btn)
+      }
+      panel.append(gallery)
+      swatches({ backdrop: 'Choose a solid color' })
+    } else if (group === 'sound') {
       const mobileVolume = range('volume')
       mobileVolume.classList.add('compact-volume')
       panel.append(mobileVolume)
@@ -185,14 +298,40 @@ export function studio(
         ),
       )
     } else {
+      if (group === 'theme') {
+        selectPart('profile', 'Profile')
+        selectPart('legends', 'Legends')
+        panel.append(segment('material'))
+        swatches({ alpha: 'Alphas', mod: 'Modifiers', accent: 'Accents' })
+        subhead('Color sets')
+      } else if (group === 'case') {
+        swatches({ shell: 'Shell', weight: 'Weight', inlay: 'Inlay 1', stripe: 'Inlay 2' })
+        inspect('Underside')
+        inspect('Reset view')
+        subhead('Case material')
+      } else if (group === 'switch') {
+        subhead(pcb(b.switch))
+        panel.append(
+          element('p', 'caption', 'Selecting a switch previews its sound and matches the sensor board.'),
+        )
+        subhead('Recorded switches')
+      }
       const catalog = { switch: switches, theme: themes, case: cases, layout: layouts }[group]
       for (const [value, item] of Object.entries(catalog)) {
+        if (group === 'switch' && value === 'yellow') subhead('Modeled from recordings')
         const label = typeof item === 'string' ? item : item[0]
         const option = button(
           label,
           null,
           () => {
-            update({ [group]: value })
+            update({
+              [group]: value,
+              ...(group === 'theme'
+                ? { alpha: '', mod: '', accent: '' }
+                : group === 'case'
+                  ? { shell: '' }
+                  : {}),
+            })
             closePanel(option.matches(':focus-visible'))
             if (group === 'switch') preview()
           },
@@ -229,15 +368,24 @@ export function studio(
   function placePanel() {
     if (!current) return
     const rect = triggers.get(current)!.getBoundingClientRect()
-    const left = Math.min(
-      innerWidth - panel.offsetWidth - 12,
-      Math.max(12, rect.left + rect.width / 2 - panel.offsetWidth / 2),
-    )
+    const wide = innerWidth >= 1000
+    const leftSide = rect.left + rect.width / 2 < innerWidth / 2
+    if (wide) stage.dataset.inspect = leftSide ? 'left' : 'right'
+    else stage.removeAttribute('data-inspect')
+    const left = wide
+      ? leftSide
+        ? innerWidth * 0.03
+        : innerWidth * 0.97 - panel.offsetWidth
+      : Math.min(
+          innerWidth - panel.offsetWidth - 12,
+          Math.max(12, rect.left + rect.width / 2 - panel.offsetWidth / 2),
+        )
     panel.style.left = left + 'px'
     const margin =
       innerWidth < 761 ? 12 : Math.max(12, innerHeight - dock.getBoundingClientRect().top + 14)
     panel.style.bottom = margin + 'px'
-    panel.style.maxHeight = Math.max(150, innerHeight - margin - 18) + 'px'
+    panel.style.maxHeight =
+      Math.max(150, innerHeight - margin - (innerWidth < 761 ? innerHeight * 0.21 : 18)) + 'px'
   }
   window.addEventListener('resize', placePanel)
   document.addEventListener('pointerdown', (e) => {
@@ -287,15 +435,23 @@ export function studio(
       ],
       [
         'Change your view',
-        'Drag the space around the keyboard to rotate. Use the view controls to zoom, look straight down or reset. On devices without WebGL, use the flat keyboard.',
+        'Drag to rotate or Shift-drag to pan. Use the view buttons for zoom, top, low, underside and exploded views. Reset to assemble. On devices without WebGL, use the flat keyboard.',
       ],
       [
         'Shape the sound',
-        'Switches select real recordings. Case and key size change pitch and tone. Foam and lube soften highs and shorten the tail. Keycap colors affect appearance only.',
+        'Six switches use recording banks. Seven modeled switches adapt those recordings with pitch and EQ. Case and key size change pitch and tone. Foam and lube soften highs and shorten the tail. Keycap colors affect appearance only.',
       ],
       [
         'Choose a material',
         'Black, Blue and Brown have separate ABS and PBT recordings. Red uses ABS and Topre uses PBT with EQ for the other material. Oreo uses one recording with a brighter ABS option.',
+      ],
+      [
+        'Build in layers',
+        'Internals lets you compare plates, mounts, stabilizers, foam and lighting. The PCB follows the switch family. Custom parts are illustrative. Check actual kit and stem compatibility before buying.',
+      ],
+      [
+        'Change the finish',
+        'Choose a profile and edit three colors under Keycaps. Choosing a color set resets those overrides. Case controls the shell, weight and two rear inlays. Background changes your workspace.',
       ],
       [
         'Keep a build',
@@ -512,6 +668,22 @@ export function studio(
     element('span', '', 'Drag to rotate'),
   )
   for (const key of Object.keys(groups) as Group[]) {
+    if (key === 'background') {
+      const picker = button(
+        'Background',
+        Images,
+        () => {
+          if (current === key) closePanel()
+          else openPanel(key)
+        },
+        'background-picker',
+      )
+      picker.setAttribute('aria-controls', 'options')
+      picker.setAttribute('aria-expanded', 'false')
+      triggers.set(key, picker)
+      stage.append(picker)
+      continue
+    }
     const trigger = element('button', 'trigger')
     const illustration = element('i', 'part ' + key)
     illustration.setAttribute('aria-hidden', 'true')
@@ -538,16 +710,24 @@ export function studio(
       case: cases[b.case][0],
       theme: themes[b.theme][0],
       layout: layouts[b.layout],
+      hardware: parts.plate[b.plate],
+      background: parts.background[b.background],
       sound: tuned ? 'Custom' : 'Default',
     }
-    for (const [key, trigger] of triggers) trigger.querySelector('strong')!.textContent = labels[key]
-    const [, alpha, mod, accent] = themes[b.theme]
+    for (const [key, trigger] of triggers) {
+      if (key === 'background') continue
+      trigger.querySelector('strong')!.textContent = labels[key]
+      trigger.title = groups[key] + ' · ' + labels[key]
+    }
+    stage.dataset.background = b.background
+    stage.style.setProperty('--backdrop', b.backdrop)
+    const { alpha, mod, accent, shell } = palette(b)
     for (const [key, value] of Object.entries({
       alpha,
       mod,
       accentKey: accent,
       stem: switches[b.switch][2],
-      shell: cases[b.case][1],
+      shell,
     }))
       dock.style.setProperty('--' + key, value)
     mute.replaceChildren(createElement(b.volume ? Volume2 : VolumeX))

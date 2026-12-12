@@ -4,6 +4,7 @@ export const switches = {
   brown: ['MX Brown', 'Soft tactile', '#885034'],
   blue: ['MX Blue', 'Clicky', '#3576c0'],
   topre: ['Topre Purple', 'Electrocapacitive', '#9377bf'],
+  oreo: ['EG Oreo', 'Creamy tactile', '#cdcbc1'],
   yellow: ['Milky Yellow', 'Gateron · Linear', '#edbc30'],
   oil: ['Oil King', 'Gateron · Linear', '#19191e'],
   panda: ['Holy Panda X', 'Drop · Tactile', '#ef825b'],
@@ -11,7 +12,6 @@ export const switches = {
   jade: ['BOX Jade', 'Kailh · Clicky', '#39b994'],
   navy: ['BOX Navy', 'Kailh · Clicky', '#345187'],
   lekker: ['Lekker L60', 'Wooting · Magnetic', '#6accc8'],
-  oreo: ['EG Oreo', 'Creamy tactile', '#cdcbc1'],
 }
 export const cases = {
   aluminum: ['Aluminum', '#52555a', 'Crisp and bright'],

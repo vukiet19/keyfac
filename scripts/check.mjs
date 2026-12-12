@@ -2,6 +2,10 @@ import { strict as assert } from 'node:assert'
 import { readFileSync, statSync } from 'node:fs'
 import {
   defaults,
+  parts,
+  colors,
+  pcb,
+  voices,
   layouts,
   makeBoard,
   materials,
@@ -10,7 +14,26 @@ import {
   switches,
 } from '../src/model.ts'
 assert.deepEqual(parseBuild(defaults), defaults)
+const legacy = Object.fromEntries(
+  Object.entries(defaults).filter(([id]) => !(id in parts || id in colors)),
+)
+assert.deepEqual(parseBuild(legacy), defaults)
+for (const [id, options] of Object.entries(parts))
+  for (const opt of Object.keys(options)) {
+    assert.equal(parseBuild({ ...legacy, [id]: opt })[id], opt)
+  }
+assert.equal(Object.keys(voices).length, 7)
+assert.match(pcb('topre'), /Capacitive/)
+assert.match(pcb('lekker'), /Hall/)
+assert.match(pcb('jade'), /MX/)
 for (const invalid of [
+  { shell: 'red' },
+  { weight: '' },
+  { backdrop: '#22334' },
+  { light: null },
+  { profile: '__proto__' },
+  { mount: [] },
+  { plate: null },
   { volume: NaN },
   { gain: 7 },
   { case: '__proto__' },
@@ -25,6 +48,8 @@ for (const sw of Object.keys(switches)) {
   for (const material of Object.keys(materials))
     packs.add(recording({ ...defaults, switch: sw, material }))
 }
+assert.equal(packs.size, 9)
+for (const bg of ['alpine', 'desk']) assert.ok(statSync('public/' + bg + '.webp').size > 10000)
 for (const id of Object.keys(layouts)) {
   const board = makeBoard(id)
   const codes = new Set()
