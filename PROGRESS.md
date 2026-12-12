@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-12 · M9 complete · M10 underway
+Updated 2026-12-12 · M10 complete · M11 underway
 
 ## Context
 
@@ -20,7 +20,7 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M8 · Compatibility, audio evidence and handoff.
 
 - [x] M9 · Catalog research and navigation plan.
-- [ ] M10 · Typed parts and simulation.
+- [x] M10 · Typed parts and simulation.
 - [ ] M11 · Six pages and quick picks.
 - [ ] M12 · Regression, visual review and delivery.
 
@@ -62,6 +62,8 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M9 · Reviewed catalog sources, confirmed M1W, specified local ranking and separated product editions from custom edits. See MASTERPLAN.md and PARTS.md.
 
+- M10 · 30 switch choices, 10 retail colorways, seven cap shapes, ten case references, six layouts and expanded parts. Confirmed all ten external image URLs returned image headers. Checked fixed colors and kit parameters during parsing, legacy edits, key placement and recording coverage.
+
 ## Remaining work
 
-Build catalog and model changes, six pages, local quick picks and tests. Hardware checklist remains in VERIFICATION.md.
+Wire the six pages, quick menus, reference viewer, favorites and presets. Rework browser coverage for the new navigation.

@@ -1,3 +1,4 @@
+import { kits, profiles, retail, switchInfo } from '../src/products.ts'
 import { strict as assert } from 'node:assert'
 import { readFileSync, statSync } from 'node:fs'
 import {
@@ -20,9 +21,24 @@ const legacy = Object.fromEntries(
 assert.deepEqual(parseBuild(legacy), defaults)
 for (const [id, options] of Object.entries(parts))
   for (const opt of Object.keys(options)) {
-    assert.equal(parseBuild({ ...legacy, [id]: opt })[id], opt)
+    assert.equal(parseBuild({ ...legacy, capMode: 'custom', [id]: opt })[id], opt)
   }
-assert.equal(Object.keys(voices).length, 7)
+for (const id of Object.keys(switches)) assert.ok(switchInfo(id).brand)
+for (const kit of Object.keys(kits)) {
+  const item = parseBuild({ ...defaults, kit, shell: '#123456', case: 'wood' })
+  assert.equal(item.shell, kits[kit].shell)
+  assert.equal(item.rim, kits[kit].rim)
+  assert.equal(item.case, 'aluminum')
+}
+for (const theme of Object.keys(retail))
+  for (const edition of Object.keys(profiles)) {
+    const item = parseBuild({ ...defaults, theme, edition, alpha: '#000000' })
+    assert.equal(item.profile, edition)
+    assert.equal(item.alpha, '')
+  }
+assert.equal(parseBuild({ ...legacy, profile: 'sa' }).capMode, 'custom')
+assert.equal(parseBuild({ ...defaults, capMode: 'custom', alpha: '#123456' }).alpha, '#123456')
+assert.equal(Object.keys(voices).length, 24)
 assert.match(pcb('topre'), /Capacitive/)
 assert.match(pcb('lekker'), /Hall/)
 assert.match(pcb('jade'), /MX/)

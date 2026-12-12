@@ -1,16 +1,17 @@
+import { profileHeights } from './products.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { assembly, stack, type Layer } from './assembly.ts'
-import { makeBoard, palette, type Build, type Key } from './model.ts'
+import { dimensions, palette, type Build, type Key } from './model.ts'
 
 // The cap surface is lofted between rounded rings. The inner rings form a shallow dish.
 function capGeometry(w: number, h: number, space: boolean, profile: Build['profile'], row: number) {
   const vertices: number[] = [],
     uv: number[] = [],
     faces: number[] = []
-  const spherical = profile === 'dsa' || profile === 'sa'
-  const sculpt = profile === 'dsa' ? 0 : row - 2
-  const height = { cherry: 0.438, oem: 0.525, sa: 0.637, dsa: 0.407 }[profile] + Math.abs(sculpt) * 0.028
+  const spherical = !['cherry', 'oem'].includes(profile)
+  const sculpt = ['dsa', 'xda'].includes(profile) ? 0 : row - 2
+  const height = profileHeights[profile] + Math.abs(sculpt) * 0.028
   const steps = 8,
     count = 4 * steps
   const rings = [
@@ -99,7 +100,14 @@ const shiftMarks: Record<string, string> = {
   '/': '?',
   '`': '~',
 }
-function legend(key: Key, base: string, ink: string, accent: string, mode: Build['legends']) {
+function legend(
+  key: Key,
+  base: string,
+  ink: string,
+  accent: string,
+  mode: Build['legends'],
+  theme: string,
+) {
   const w = 192 * key.w,
     h = 192 * key.h
   return texture(w, h, (g) => {
@@ -113,7 +121,19 @@ function legend(key: Key, base: string, ink: string, accent: string, mode: Build
       g.font = 'bold ' + size + 'px Arial, sans-serif'
       g.fillText(text, x, y, w - 66)
     }
-    if (key.code === 'Space') {
+    if (theme.endsWith('samurai') && key.code.startsWith('Key')) {
+      const i = 'QWERTYUIOPASDFGHJKLZXCVBNM'.indexOf(key.label)
+      if (i >= 0) print('たていすかんなにらせちとしはきくまのりつさそひこみも'[i], 107, 113, 35)
+    }
+    if (key.code === 'Space' && ['botanical', 'yeeti', 'laser', 'olivia'].includes(theme)) {
+      g.textAlign = 'center'
+      print(
+        ({ botanical: '❧', yeeti: '❄', laser: '≋', olivia: '♥' } as Record<string, string>)[theme],
+        w * 0.87,
+        h / 2,
+        67,
+      )
+    } else if (key.code === 'Space') {
       g.fillStyle = accent
       for (let i = 0; i < 3; i++) {
         g.beginPath()
@@ -339,9 +359,9 @@ export function createScene(
     dispose()
     lastShadow = ''
     const geometries = new Map<string, T.BufferGeometry>()
-    const board = makeBoard(b.layout)
-    width = board.width + 0.69
-    height = board.height + 0.69
+    const { board, w, d } = dimensions(b)
+    width = w
+    height = d
     const paint = palette(b)
     const { accent } = paint
     shadow = new T.Mesh(
@@ -364,7 +384,13 @@ export function createScene(
           id,
           capGeometry(key.w - 0.057, key.h - 0.057, key.code === 'Space', b.profile, row),
         )
-      const color = paint[key.kind]
+      let color = paint[key.kind]
+      if (b.capMode === 'fixed') {
+        if (b.theme === 'nine' && key.code === 'Enter') color = '#98ac94'
+        if (b.theme === 'retro' && key.kind === 'mod')
+          color = ['#954035', '#b75236', '#da7330', '#da953e', '#5d929b'][Math.min(4, row)]
+        if (b.theme === 'laser' && key.code.startsWith('Digit')) color = '#30234e'
+      }
       const text = paint[`${key.kind}Ink`]
       const side = new T.MeshStandardMaterial({
         color: new T.Color(color).multiplyScalar(0.83),
@@ -372,7 +398,7 @@ export function createScene(
         vertexColors: true,
       })
       const top = new T.MeshStandardMaterial({
-        map: legend(key, color, text, accent, b.legends),
+        map: legend(key, color, text, accent, b.legends, b.capMode === 'fixed' ? b.theme : ''),
         roughness: b.material === 'pbt' ? 0.84 : 0.27,
         emissive: accent,
         emissiveIntensity: 0,
@@ -387,7 +413,7 @@ export function createScene(
           new RoundedBoxGeometry(0.19, 0.024, 0.033, 2, 0.01),
           new T.MeshStandardMaterial({ color }),
         )
-        bar.position.set(0, { cherry: 0.407, oem: 0.494, sa: 0.61, dsa: 0.378 }[b.profile], 0.216)
+        bar.position.set(0, profileHeights[b.profile] - 0.031, 0.216)
         cap.add(bar)
       }
       cap.userData = { code: key.code, rest }

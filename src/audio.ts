@@ -1,3 +1,4 @@
+import { switchInfo } from './products.ts'
 import { MediaPlayer } from './media.ts'
 import { recording, voices, type Build } from './model.ts'
 
@@ -14,10 +15,29 @@ function tone(b: Build, code: string) {
   const foam = { none: 0, plate: 0.5, full: 1 }[b.foam]
   const size = code === 'Space' ? 0.89 : /Enter|Shift|Backspace/.test(code) ? 0.94 : 1
   const [bank, pitch, low, high] = voices[b.switch] ?? [b.switch, 0, 0, 0]
-  const plate = { alu: 0, pc: -1.8, fr4: -0.9, carbon: 1.3, brass: 2.1 }[b.plate]
-  const mount = { ring: 0, gasket: -0.8, tray: 1.2 }[b.mount]
-  const profile = { cherry: 0, sa: -0.9, dsa: 0.6, oem: -0.35 }[b.profile]
-  const damp = size < 1 && b.stabilizer === 'tuned' ? 1 : 0
+  const plate = {
+    alu: 0,
+    pc: -1.8,
+    fr4: -0.9,
+    carbon: 1.3,
+    steel: 2.5,
+    pp: -2.2,
+    pom: -1.4,
+    copper: 1.9,
+    brass: 2.1,
+  }[b.plate]
+  const mount = { ring: 0, gasket: -0.8, tray: 1.2, top: 1.6, leaf: -0.62, sandwich: 1.1 }[b.mount]
+  const profile = { cherry: 0, sa: -0.9, dsa: 0.6, oem: -0.35, asa: -0.65, asalow: 0.18, xda: 0.77 }[
+    b.profile
+  ]
+  const damp =
+    size < 1 ? { stock: 0, tuned: 1, durock: 0.82, tx: 0.95, cherry: 0.4, owl: 0.7 }[b.stabilizer] : 0
+  const lining = { none: 0, felt: 0.45, silicone: 0.66, cork: 0.36, sorbo: 0.94 }[b.lining]
+  const tape = { none: 0, single: 0.4, double: 0.85, triple: 1.2 }[b.tape]
+  const film = { none: 0, pe: 0.85, ixpe: 0.6, poron: -0.7 }[b.film]
+  const flex = { thin: -0.35, standard: 0, thick: 0.5 }[b.pcbGauge]
+  const spring = { medium: 0, light: 0.52, heavy: -0.55, dual: 0.25 }[b.spring]
+  const quiet = switchInfo(b.switch).tone === 'Silent'
   const model =
     bank === 'red' && b.material === 'pbt'
       ? -1
@@ -26,13 +46,28 @@ function tone(b: Build, code: string) {
         : 0
   const travel = 1 + (Math.random() - 0.5) * 0.032
   return {
-    rate: base * size * (1 + 0.035 * model) * travel * 2 ** ((b.pitch + pitch + profile) / 12),
-    low: bass + b.depth + foam + low - mount * 0.5 - plate * 0.35,
+    rate:
+      base *
+      size *
+      (1 + 0.035 * model) *
+      travel *
+      2 ** ((b.pitch + pitch + profile + flex + spring) / 12),
+    low: bass + tape + lining + b.depth + foam + low - mount * 0.5 - plate * 0.35,
     high:
-      treble + b.brightness + high + plate + mount - 2 * damp + 2 * model - 3.5 * foam - 0.8 * b.lube,
-    cutoff: 19000 - 9400 * foam,
-    decay: 0.08 + damp * 0.17 + 0.65 * foam + 0.055 * b.lube,
-    level: 0.82 * 10 ** ((b.gain - foam - 0.25 * b.lube) / 20),
+      treble +
+      film -
+      lining * 2.5 +
+      b.brightness +
+      high +
+      plate +
+      mount -
+      2 * damp +
+      2 * model -
+      3.5 * foam -
+      0.8 * b.lube,
+    cutoff: (quiet ? 5700 : 19000) - (quiet ? 2100 : 9400) * foam,
+    decay: 0.08 + lining * 0.22 + (quiet ? 0.56 : 0) + damp * 0.17 + 0.65 * foam + 0.055 * b.lube,
+    level: (quiet ? 0.29 : 0.82) * 10 ** ((b.gain - foam - 0.25 * b.lube) / 20),
   }
 }
 

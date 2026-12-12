@@ -1,4 +1,15 @@
+import {
+  profiles,
+  rims,
+  kits,
+  kitNames,
+  retail,
+  extraSwitches,
+  extraVoices,
+  setInfo,
+} from './products.ts'
 export const switches = {
+  ...extraSwitches,
   black: ['MX Black', 'Heavy linear', '#373639'],
   red: ['MX Red', 'Light linear', '#e74332'],
   brown: ['MX Brown', 'Soft tactile', '#885034'],
@@ -20,6 +31,7 @@ export const cases = {
   acrylic: ['Acrylic', '#b5d4dc', 'Clear and bright'],
 }
 export const themes = {
+  ...retail,
   rally: ['Rally', '#f7f3e9', '#414650', '#ff5729', '#242932', '#fffdf5'],
   matcha: ['Matcha', '#f4edda', '#72836b', '#e6a44b', '#384938', '#fffdf5'],
   tide: ['Deep sea', '#313f52', '#182431', '#64d2c5', '#e6f5f5', '#f4fbff'],
@@ -28,6 +40,7 @@ export const themes = {
   dusk: ['After dark', '#33333a', '#24242b', '#ecc74e', '#f8f3e2', '#fdf6e0'],
 }
 export const layouts = {
+  mini: '40%',
   compact: '60%',
   arrow: '65%',
   function: '75%',
@@ -45,11 +58,54 @@ export const limits = {
   volume: [0, 100],
 }
 export const parts = {
-  profile: { cherry: 'Cherry', oem: 'OEM', sa: 'SA', dsa: 'DSA' },
+  profile: profiles,
+  edition: { original: 'Original', ...profiles },
+  capMode: { fixed: 'Collection', custom: 'Custom' },
+  kit: kitNames,
+  rim: rims,
+  pcbGauge: { thin: '1.2 mm', standard: '1.6 mm', thick: '2.0 mm' },
+  pcbFinish: {
+    auto: 'By sensor',
+    black: 'Graphite',
+    red: 'Scarlet',
+    white: 'Ivory',
+    purple: 'Violet',
+    blue: 'Ocean',
+  },
+  film: { none: 'None', pe: 'PE', poron: 'Poron', ixpe: 'IXPE' },
+  lining: { none: 'None', felt: 'Felt', silicone: 'Silicone', sorbo: 'Sorbothane', cork: 'Cork' },
+  tape: { none: 'None', single: 'One layer', double: 'Two layers', triple: 'Three layers' },
+  spring: { light: 'Light', medium: 'Medium', heavy: 'Heavy', dual: 'Two-stage' },
+  wire: { steel: 'Steel', gold: 'Gold', black: 'Black' },
+
   legends: { classic: 'Classic', center: 'Center', blank: 'Blank' },
-  plate: { alu: 'Aluminum', fr4: 'FR4', pc: 'Polycarbonate', brass: 'Brass', carbon: 'Carbon' },
-  mount: { ring: 'O-ring', gasket: 'Gasket', tray: 'Tray' },
-  stabilizer: { stock: 'Stock', tuned: 'Lubed' },
+  plate: {
+    alu: 'Aluminum',
+    fr4: 'FR4',
+    pc: 'Polycarbonate',
+    brass: 'Brass',
+    carbon: 'Carbon',
+    pom: 'POM',
+    copper: 'Copper',
+    steel: 'Steel',
+    pp: 'Polypropylene',
+  },
+  mount: {
+    ring: 'O-ring',
+    gasket: 'Gasket',
+    tray: 'Tray',
+    top: 'Top',
+    leaf: 'Leaf spring',
+    sandwich: 'Sandwich',
+  },
+  stabilizer: {
+    stock: 'Stock',
+    tuned: 'Lubed',
+    durock: 'Durock V2',
+    tx: 'TX AP',
+    cherry: 'Cherry clip-in',
+    owl: 'Owlstab',
+  },
   background: { studio: 'Studio', desk: 'Oak desk', alpine: 'Alpine', solid: 'Solid color' },
   lighting: { off: 'Off', glow: 'Underglow' },
 }
@@ -79,6 +135,17 @@ export type Build = typeof colors & { [K in keyof typeof enums]: keyof (typeof e
   >
 export const defaults: Build = {
   ...colors,
+  kit: 'custom',
+  rim: 'classic',
+  capMode: 'fixed',
+  edition: 'original',
+  pcbGauge: 'standard',
+  pcbFinish: 'auto',
+  film: 'none',
+  lining: 'none',
+  tape: 'none',
+  spring: 'medium',
+  wire: 'steel',
   profile: 'cherry',
   legends: 'classic',
   plate: 'alu',
@@ -131,7 +198,48 @@ export function parseBuild(value: unknown): Build {
       throw Error('Invalid ' + key)
     Object.assign(build, { [key]: field })
   }
-  return build
+  if (
+    !Object.hasOwn(fields, 'capMode') &&
+    (build.alpha ||
+      build.mod ||
+      build.accent ||
+      build.profile !== 'cherry' ||
+      build.legends !== 'classic' ||
+      build.material !== 'pbt')
+  )
+    build.capMode = 'custom'
+  return enforce(build)
+}
+export function enforce(input: Build): Build {
+  const b = { ...input }
+  if (b.capMode === 'fixed') {
+    const info = setInfo(b.theme)
+    b.material = info.material
+    b.profile = b.edition === 'original' ? info.profile : b.edition
+    b.legends = info.brand === 'SP' || info.brand === 'Akko' ? 'center' : 'classic'
+    b.alpha = b.mod = b.accent = ''
+  }
+  if (b.kit !== 'custom') {
+    const k = kits[b.kit]
+    b.case = 'aluminum'
+    b.rim = k.rim
+    b.shell = k.shell
+    b.weight = k.weight
+    b.inlay = k.accent
+    b.stripe = k.shell
+  }
+  return b
+}
+export function dimensions(b: Build) {
+  const board = makeBoard(b.layout)
+  const gap = { slim: 0.44, classic: 0.68, block: 0.81, wide: 1.1, round: 0.74 }[b.rim]
+  return {
+    board,
+    w: board.width + gap,
+    d: board.height + gap,
+    gap,
+    radius: { slim: 0.16, classic: 0.24, block: 0.095, wide: 0.34, round: 0.43 }[b.rim],
+  }
 }
 export function palette(b: Build) {
   const [, alpha, mod, accent, ink, modInk] = themes[b.theme]
@@ -153,6 +261,7 @@ export function palette(b: Build) {
   }
 }
 export const voices: Partial<Record<Build['switch'], [string, number, number, number]>> = {
+  ...extraVoices,
   yellow: ['red', -0.65, 1.8, -1.3],
   oil: ['black', -1.15, 2.3, -2.4],
   panda: ['brown', 0.65, 1.5, 0.85],
@@ -169,7 +278,7 @@ export const pcb = (sw: Build['switch']) =>
       : 'MX · hot-swap sockets'
 export function recording(b: Build) {
   const source = voices[b.switch]?.[0] ?? b.switch
-  if (b.switch === 'topre' || b.switch === 'oreo') return b.switch
+  if (source === 'topre' || source === 'oreo') return source
   return source + '-' + (source === 'red' ? 'abs' : b.material)
 }
 export type Key = {
@@ -250,6 +359,17 @@ export function makeBoard(id: Build['layout']) {
       })
       x += w
     }
+  }
+  if (id === 'mini') {
+    row(0, 0, 'Escape KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP Backspace:1.5')
+    row(0, 1, 'Tab:1.25 KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Quote Enter:1.25')
+    row(0, 2, 'ShiftLeft:1.5 KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period ArrowUp ShiftRight')
+    row(
+      0,
+      3,
+      'ControlLeft:1.25 MetaLeft:1.25 AltLeft Space:4.75 AltRight:1.25 ArrowLeft ArrowDown ArrowRight',
+    )
+    return { keys, width: 12.5, height: 4 }
   }
   const letters = (line: string) => [...line].map((c) => 'Key' + c).join(' ')
   row(
