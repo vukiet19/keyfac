@@ -1,7 +1,10 @@
 import '@fontsource-variable/manrope'
 import '@fontsource-variable/space-grotesk'
 import './style.css'
-import { defaults, makeBoard, themes, type Build } from './model.ts'
+import { makeBoard, themes, recording, type Build } from './model.ts'
+import { readState } from './storage.ts'
+import { studio } from './studio.ts'
+import './studio.css'
 import { Player } from './audio.ts'
 import { createElement, Minus, Plus, RotateCcw, Scan } from 'lucide'
 
@@ -10,7 +13,8 @@ const flat=document.querySelector<HTMLElement>('#flat')!
 const view=document.querySelector<HTMLElement>('#view')!
 const status=document.querySelector<HTMLElement>('#audio')!
 const player=new Player(message=>{status.textContent=message})
-let build: Build={...defaults}
+const state=readState()
+let build: Build=state.current
 let scene: ReturnType<typeof import('./scene.ts').createScene> | undefined
 const active=new Map<string,string>()
 const held=new Map<string,number>()
@@ -71,9 +75,14 @@ window.addEventListener('keydown',event=>{
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.isComposing ||
     event.code==='Tab' || !keys.has(event.code) || document.querySelector('dialog[open]')) return
   const target=event.target as HTMLElement
-  if(target.closest('input,select,textarea,[contenteditable=true]')) return
+  if(target.closest('input:not([type=range]),select,textarea,[contenteditable=true]')) return
+  if(target.matches('input[type=range]') && !/^(Key|Digit)/.test(event.code)) return
   if(target.closest('button,a') && ['Space','Enter','NumpadEnter'].includes(event.code)) return
-  if(event.code==='Escape' || /^F\d/.test(event.code)) return
+  if(event.code==='Escape' && !event.defaultPrevented) {
+    if(!document.querySelector('#options:not([hidden])')) press(event.code,event.code)
+    return
+  }
+  if (/^F\d/.test(event.code)) return
   event.preventDefault()
   if(!event.repeat) press(event.code,event.code)
 })
@@ -136,4 +145,16 @@ async function start() {
     }
   } catch { fallback() }
 }
+const tell=studio(build,state.saved,next=>{
+  const previous=build
+  if(next.layout!==previous.layout) clearInput()
+  build=next
+  if (recording(next)!==recording(previous)) void player.select(next)
+  else player.volume(next.volume)
+  if(next.theme!==previous.theme || next.layout!==previous.layout || next.case!==previous.case || next.material!==previous.material) redraw()
+},clearInput,(code,down)=>{
+  if (down) press('demo'+code,code)
+  else release('demo'+code)
+})
+if(state.error) tell(state.error)
 void start()

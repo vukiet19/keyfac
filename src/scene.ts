@@ -31,6 +31,12 @@ function capGeometry(w: number,h: number,space: boolean) {
   geo.addGroup(0,4*count*6,0)
   geo.addGroup(4*count*6,faces.length-4*count*6,1)
   geo.computeVertexNormals()
+  const colors=[]
+  for(let i=0;i<rings.length;i++) {
+    const shade=[.38,.54,.84,.93,.98,1,.98,.96,.945,.945][i]
+    for(let j=0;j<count;j++) colors.push(shade,shade,shade)
+  }
+  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
   return geo
 }
 function texture(w: number,h: number,draw: (ctx:CanvasRenderingContext2D)=>void) {
@@ -127,11 +133,11 @@ export function createScene(host:HTMLElement) {
   const body=new T.Group()
   world.add(body)
   const camera=new T.OrthographicCamera(-10,10,6,-6,.1,100)
-  const sun=new T.DirectionalLight(0xfff6e6,2.05)
+  const sun=new T.DirectionalLight(0xfff6e6,1.86)
   sun.position.set(-5,12,-4)
   const fill=new T.DirectionalLight(0xffffff,.62)
   fill.position.set(8,5,4)
-  world.add(new T.HemisphereLight(0xfffaff,0xe3dcd8,1.75),sun,fill)
+  world.add(new T.HemisphereLight(0xfffaff,0xe3dcd8,1.56),sun,fill)
   const keyMap=new Map<string,T.Mesh<T.BufferGeometry,T.MeshStandardMaterial[]>>()
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const pressed=new Set<string>()
@@ -206,14 +212,29 @@ export function createScene(host:HTMLElement) {
       transparent:b.case==='acrylic',opacity:b.case==='acrylic'?.78:1
     })
     slab(width-.5,.11,height-.5,.548,.055,{color:0x1a1c20})
+    if (b.layout==='arrow' || b.layout==='function') {
+      const badge=new T.Mesh(new RoundedBoxGeometry(.78,.08,.78,3,.04),
+        new T.MeshStandardMaterial({color:base,metalness:.34,roughness:.44}))
+      badge.position.set(4.5,.63,board.height/2-.5)
+      body.add(badge)
+      for(let i=0;i<3;i++) {
+        const stripe=new T.Mesh(new RoundedBoxGeometry(.066,.02,.29,2,.01),
+          new T.MeshStandardMaterial({color:i===0?accent:alpha}))
+        stripe.position.copy(badge.position)
+        stripe.position.x+=(i-1)*.124
+        stripe.position.y+=.05
+        stripe.rotation.y=-.36
+        body.add(stripe)
+      }
+    }
     for(const key of board.keys) {
       const id=key.w+'x'+key.h
       if(!geometries.has(id)) geometries.set(id,capGeometry(key.w-.056,key.h-.056,key.code==='Space'))
       const color=key.kind==='alpha'?alpha:key.kind==='accent'?accent:mod
       const text=key.kind==='alpha'?ink:key.kind==='mod'?modInk:
         ['matcha','dusk','tide'].includes(b.theme)?'#28261e':'#fffaf4'
-      const side=new T.MeshStandardMaterial({color:new T.Color(color).multiplyScalar(.75),roughness:.65})
-      const top=new T.MeshStandardMaterial({map:legend(key,color,text,accent),roughness:b.material==='pbt'?.84:.27,emissive:accent,emissiveIntensity:0})
+      const side=new T.MeshStandardMaterial({color:new T.Color(color).multiplyScalar(.83),roughness:.65,vertexColors:true})
+      const top=new T.MeshStandardMaterial({map:legend(key,color,text,accent),roughness:b.material==='pbt'?.84:.27,emissive:accent,emissiveIntensity:0,vertexColors:true})
       const cap=new T.Mesh(geometries.get(id)!,[side,top])
       const rest=.625+Math.abs(key.y-2.8)*.027
       cap.position.set(key.x+key.w/2-board.width/2,rest,key.y+key.h/2-board.height/2)
