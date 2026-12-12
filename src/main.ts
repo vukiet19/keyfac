@@ -1,0 +1,139 @@
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/space-grotesk'
+import './style.css'
+import { defaults, makeBoard, themes, type Build } from './model.ts'
+import { Player } from './audio.ts'
+import { createElement, Minus, Plus, RotateCcw, Scan } from 'lucide'
+
+const sceneHost=document.querySelector<HTMLElement>('#scene')!
+const flat=document.querySelector<HTMLElement>('#flat')!
+const view=document.querySelector<HTMLElement>('#view')!
+const status=document.querySelector<HTMLElement>('#audio')!
+const player=new Player(message=>{status.textContent=message})
+let build: Build={...defaults}
+let scene: ReturnType<typeof import('./scene.ts').createScene> | undefined
+const active=new Map<string,string>()
+const held=new Map<string,number>()
+let keys=new Set<string>()
+const flatKeys=new Map<string,HTMLElement>()
+function redraw() {
+  const board=makeBoard(build.layout)
+  keys=new Set(board.keys.map(k=>k.code))
+  if (scene) { scene.build(build); return }
+  flat.replaceChildren()
+  flatKeys.clear()
+  flat.style.aspectRatio=board.width+'/'+board.height
+  const [,alpha,mod,accent,ink,modInk]=themes[build.theme]
+  for(const key of board.keys) {
+    const button=document.createElement('button')
+    button.type='button'
+    button.dataset.code=key.code
+    button.textContent=key.label
+    button.tabIndex=-1
+    button.setAttribute('aria-label',key.code)
+    Object.assign(button.style,{
+      left:key.x/board.width*100+'%',top:key.y/board.height*100+'%',
+      width:key.w/board.width*100+'%',height:key.h/board.height*100+'%',
+      background:key.kind==='alpha'?alpha:key.kind==='mod'?mod:accent,
+      color:key.kind==='mod'?modInk:ink
+    })
+    flatKeys.set(key.code,button)
+    flat.append(button)
+  }
+}
+function press(source:string,code:string) {
+  if (active.has(source)||!keys.has(code)) return
+  active.set(source,code)
+  held.set(code,(held.get(code)??0)+1)
+  scene?.press(code,true)
+  flatKeys.get(code)?.classList.add('pressed')
+  void player.down(source,code,build)
+}
+function release(source:string) {
+  const code=active.get(source)
+  if (!code) return
+  active.delete(source)
+  player.up(source)
+  const count=held.get(code)!-1
+  if (count) { held.set(code,count); return }
+  held.delete(code)
+  scene?.press(code,false)
+  flatKeys.get(code)?.classList.remove('pressed')
+}
+let orbit: {id:number,x:number,y:number}|undefined
+function clearInput() {
+  for(const source of active.keys()) release(source)
+  orbit=undefined
+}
+window.addEventListener('blur',clearInput)
+document.addEventListener('visibilitychange',()=>{if(document.hidden) clearInput()})
+window.addEventListener('keydown',event=>{
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.isComposing ||
+    event.code==='Tab' || !keys.has(event.code) || document.querySelector('dialog[open]')) return
+  const target=event.target as HTMLElement
+  if(target.closest('input,select,textarea,[contenteditable=true]')) return
+  if(target.closest('button,a') && ['Space','Enter','NumpadEnter'].includes(event.code)) return
+  if(event.code==='Escape' || /^F\d/.test(event.code)) return
+  event.preventDefault()
+  if(!event.repeat) press(event.code,event.code)
+})
+window.addEventListener('keyup',event=>release(event.code))
+for (const host of [flat,sceneHost]) {
+  host.addEventListener('pointerdown',event=>{
+    if (event.button!==0) return
+    event.preventDefault()
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+    const code=scene?.pick(event.clientX,event.clientY) ?? (event.target as HTMLElement).dataset.code
+    host.setPointerCapture(event.pointerId)
+    if (code) press('p'+event.pointerId,code)
+    else if (scene) orbit={id:event.pointerId,x:event.clientX,y:event.clientY}
+  })
+  host.addEventListener('pointermove',event=>{
+    if(orbit?.id!==event.pointerId) return
+    scene?.rotate(event.clientX-orbit.x,event.clientY-orbit.y)
+    orbit.x=event.clientX
+    orbit.y=event.clientY
+  })
+  const end=(event:PointerEvent)=>{
+    release('p'+event.pointerId)
+    if (orbit?.id===event.pointerId) orbit=undefined
+  }
+  host.addEventListener('pointerup',end)
+  host.addEventListener('pointercancel',end)
+  host.addEventListener('lostpointercapture',end)
+}
+function fallback() {
+  clearInput()
+  scene?.stop()
+  scene=undefined
+  sceneHost.hidden=true
+  flat.hidden=false
+  view.hidden=true
+  redraw()
+}
+async function start() {
+  void player.select(build)
+  fallback()
+  if(!document.createElement('canvas').getContext('webgl2')) return
+  try {
+    const {createScene}=await import('./scene.ts')
+    sceneHost.hidden=false
+    scene=createScene(sceneHost)
+    scene.build(build)
+    sceneHost.querySelector('canvas')!.addEventListener('webglcontextlost',fallback)
+    flat.hidden=true
+    view.hidden=false
+    for(const [name,icon,action] of [
+      ['Zoom out',Minus,()=>scene?.zoom(-.1)],['Zoom in',Plus,()=>scene?.zoom(.1)],
+      ['Top view',Scan,()=>scene?.top()],['Reset view',RotateCcw,()=>scene?.reset()]
+    ] as const) {
+      const button=document.createElement('button')
+      button.title=name
+      button.setAttribute('aria-label',name)
+      button.append(createElement(icon))
+      button.onclick=action
+      view.append(button)
+    }
+  } catch { fallback() }
+}
+void start()
