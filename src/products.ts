@@ -1,3 +1,4 @@
+import { newSwitches } from './expansion.ts'
 // Retail photos load only after an explicit request. Source pages remain accessible if a host changes.
 export const photos: Record<string, { page: string; photo: string }> = {
   yeeti: {
@@ -159,6 +160,7 @@ export const more = {
   boxred: ['BOX Red', 'Linear', '#ca394a', 'Kailh', 'Bright', 'red', 0.42, -0.4, 1.4],
   boxbrown: ['BOX Brown', 'Tactile', '#805337', 'Kailh', 'Crisp', 'brown', 0.3, 1, 1.24],
   boxblack: ['BOX Black', 'Linear', '#313035', 'Kailh', 'Deep', 'black', -0.38, 1.3, -0.7],
+  ...newSwitches,
 } as const
 export const extraSwitches = Object.fromEntries(
   Object.entries(more).map(([id, a]) => [id, a.slice(0, 3)]),

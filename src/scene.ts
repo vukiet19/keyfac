@@ -1,3 +1,4 @@
+import { study } from './expansion.ts'
 import { finishSurface } from './surface.ts'
 import { loaded, moldedCap, part, pitch } from './library.ts'
 import { switchModel } from './switchModel.ts'
@@ -403,9 +404,10 @@ export function createScene(
     frame = 0
     const delta = Math.min(0.055, (time - previous) / 1000)
     previous = time
+    const pressDepth = (study(activeBuild?.switch)?.travel ?? 3.048) / 19.05
     for (const [code, mesh] of keyMap) {
       const active = pressed.has(code)
-      const target = mesh.userData.rest - (active ? 0.16 : 0)
+      const target = mesh.userData.rest - (active ? pressDepth : 0)
       const gap = target - mesh.position.y
       mesh.material[1].emissiveIntensity = active ? 0.45 : 0
       if (reduced.matches || Math.abs(gap) < 0.001) mesh.position.y = target
@@ -513,7 +515,9 @@ export function createScene(
       deskView.zoom = 1
       deskView.updateProjectionMatrix()
       const dist =
-        ((product ? 63 : h < 440 ? 94 : 83) / Math.min(camera.aspect, 1)) * (capView ? 1.12 : 1)
+        ((product ? (study(activeBuild.switch) ? 55 : 63) : h < 440 ? 94 : 83) /
+          Math.min(camera.aspect, 1)) *
+        (capView ? 1.12 : 1)
       camera.position.set(
         -Math.sin(yaw) * dist * Math.cos(elevation),
         dist * Math.sin(elevation),
@@ -719,7 +723,15 @@ export function createScene(
       underside = mode === 'case'
       exploded = mode === 'hardware'
       yaw = inspect ? -0.64 : underside ? -0.085 : 0.105
-      elevation = inspect ? 0.58 : underside ? 1.18 : exploded ? 0.37 : 1.02
+      elevation = inspect
+        ? study(activeBuild.switch)
+          ? 0.44
+          : 0.58
+        : underside
+          ? 1.18
+          : exploded
+            ? 0.37
+            : 1.02
       fit()
       cancelAnimationFrame(frame)
       render(performance.now())

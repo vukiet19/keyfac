@@ -1,3 +1,4 @@
+import './review.mjs'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { writeFileSync, mkdirSync } from 'node:fs'
@@ -47,7 +48,8 @@ try {
   })
   for (const [group, item] of jobs) {
     const name = group + '-' + item.id
-    if (process.argv[2] && !name.startsWith(process.argv[2])) continue
+    const targets = process.argv.slice(2)
+    if (targets.length && !targets.some((t) => t === name || t === group)) continue
     const src = await p.evaluate(([group, item]) => window.draw(group, item), [group, item])
     writeFileSync('public/previews/' + name + '.webp', Buffer.from(src.split(',')[1], 'base64'))
     console.log(name)

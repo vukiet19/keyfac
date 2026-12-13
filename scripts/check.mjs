@@ -1,3 +1,4 @@
+import './review.mjs'
 import { catalog } from '../src/catalog.ts'
 import { printing } from '../src/print.ts'
 import { kits, profiles, retail, switchInfo } from '../src/products.ts'
@@ -85,7 +86,7 @@ for (const theme of Object.keys(retail))
   }
 assert.equal(parseBuild({ ...legacy, profile: 'sa' }).capMode, 'custom')
 assert.equal(parseBuild({ ...defaults, capMode: 'custom', alpha: '#123456' }).alpha, '#123456')
-assert.equal(Object.keys(voices).length, 24)
+assert.equal(Object.keys(voices).length, Object.keys(switches).length - 6)
 assert.match(pcb('topre'), /Capacitive/)
 assert.match(pcb('lekker'), /Hall/)
 assert.match(pcb('jade'), /MX/)

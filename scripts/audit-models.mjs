@@ -1,3 +1,4 @@
+import './review.mjs'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { validateBytes } from 'gltf-validator'

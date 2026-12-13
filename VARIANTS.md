@@ -74,3 +74,40 @@ The housing envelope is shared across multiple manufacturers. Guards, stem color
 | switch/navy | [Kailh BOX Navy](https://www.kailh.net/products/kailh-box-thick-clicky-switch-set) | Thick Click family. Check dark blue guard, spring and bar clearance against the Navy option. |
 | switch/topre | [Topre Purple](https://hhkb.io/modding/sliders/) | Silent Realforce slider comparison. Check foam ring and dome. Purple alone cannot identify a NovaTouch or Realforce revision. Separate procedural model. |
 | switch/lekker | [Wooting Lekker L60](https://wooting.io/product/lekker-switch-l60-v2) | V2 comparison. Contactless Hall effect, transparent PC top and nylon base. Locate magnet and verify actual generation and pole depth. |
+
+## M23 switch studies
+
+See the [angle register](SOURCING.md) for the six views per product. Review tolerances and contact placement against physical samples.
+
+| ID | Reference | Next comparison |
+| --- | --- | --- |
+| switch/amiya | [Wingtree Amiya](https://divinikey.com/products/wingtree-amiya-tactile-switches-1) | Check slider clearance and pin spacing at 3.3 mm travel. |
+| switch/hollowtip | [BSUN Hollow Tip](https://divinikey.com/products/bsun-hollow-tip-tactile-switches) | Check slider clearance and pin spacing at 3.1 mm travel. |
+| switch/sakuralinear | [Huano Sakura V2](https://divinikey.com/products/huano-sakura-v2-linear-switches) | Check slider clearance and pin spacing at 3.6 mm travel. |
+| switch/orange | [Lichicx Orange Silent](https://divinikey.com/products/lichicx-orange-silent-light-tactile-switches) | Check slider clearance and pin spacing at 3.6 mm travel. |
+| switch/sakuratac | [Huano Sakura Tactile](https://divinikey.com/products/huano-sakura-tactile-switches) | Check slider clearance and pin spacing at 3.1 mm travel. |
+| switch/snowflake | [HMX Snowflake](https://divinikey.com/products/hmx-snowflake-linear-switches) | Check slider clearance and pin spacing at 3.6 mm travel. |
+| switch/mochi | [HMX Mochi](https://divinikey.com/products/hmx-mochi-linear-switches) | Check slider clearance and pin spacing at 4 mm travel. |
+| switch/taro | [Lichicx Taro Puree Silent](https://divinikey.com/products/lichicx-taro-puree-silent-tactile-switches) | Check slider clearance and pin spacing at 3.8 mm travel. |
+| switch/golden | [Keygeek Golden 45g](https://divinikey.com/products/keygeek-golden-linear-switches) | Check slider clearance and pin spacing at 3.6 mm travel. |
+| switch/waverider | [HMX Waverider V2](https://divinikey.com/products/hmx-waverider-v2-tactile-switches) | Check slider clearance and pin spacing at 3.8 mm travel. |
+| switch/peach | [Outemu Silent Peach V3](https://divinikey.com/products/outemu-silent-peach-v3-linear-switches) | Check slider clearance and pin spacing at 3.3 mm travel. |
+| switch/bluecheese | [Keygeek Blue Cheese V2 42g](https://divinikey.com/products/keygeek-blue-cheese-v2-linear-switches) | Check slider clearance and pin spacing at 3.7 mm travel. |
+| switch/pudding | [HMX Caramel Pudding V2 45g](https://divinikey.com/products/hmx-caramel-pudding-v2-linear-switches) | Check slider clearance and pin spacing at 3.7 mm travel. |
+| switch/londonfog | [Owlab London Fog V2](https://divinikey.com/products/owlab-london-fog-v2-switches) | Check slider clearance and pin spacing at 3.5 mm travel. |
+| switch/goldenapple | [Wingtree Golden Apple V2](https://divinikey.com/products/wingtree-golden-apple-v2-tactile-switches) | Check slider clearance and pin spacing at 3.3 mm travel. |
+| switch/oilheavy | [Gateron Oil King Heavy Tactile](https://divinikey.com/products/gateron-oil-king-heavy-tactile-switches) | Check slider clearance and pin spacing at 3.4 mm travel. |
+| switch/macchiato | [HMX Macchiato V2 50g](https://divinikey.com/products/hmx-macchiato-v2-linear-switches) | Check slider clearance and pin spacing at 3.8 mm travel. |
+| switch/strawberry | [Gateron Strawberry Smoothie](https://divinikey.com/products/gateron-strawberry-smoothie-linear-switches) | Check slider clearance and pin spacing at 4 mm travel. |
+| switch/petal | [Cherry MX2A Petal](https://divinikey.com/products/cherry-mx2a-petal-light-tactile-switches) | Check slider clearance and pin spacing at 4 mm travel. |
+| switch/mozzarella | [BSUN Mozzarella Cheese](https://divinikey.com/products/bsun-mozzarella-tactile-switches) | Check slider clearance and pin spacing at 3.3 mm travel. |
+| switch/harmonic | [Gateron Harmonic](https://divinikey.com/products/gateron-harmonic-clicky-switches) | Check slider clearance and pin spacing at 4 mm travel. |
+| switch/calligraphy | [Kailh Calligraphy](https://divinikey.com/products/kailh-calligraphy-linear-switches) | Check slider clearance and pin spacing at 3.8 mm travel. |
+| switch/jingwan | [Lichicx Jingwan V2 Silent](https://divinikey.com/products/lichicx-jingwan-v2-silent-linear-switches) | Check slider clearance and pin spacing at 3.8 mm travel. |
+| switch/yamatake | [Lichicx Yamatake Silent](https://divinikey.com/products/lichicx-yamatake-silent-light-tactile-switches) | Check slider clearance and pin spacing at 3.8 mm travel. |
+| switch/cilantro | [Akko Cilantro](https://akkogear.eu/products/akko-cilantro-switch-tactile-45pcs) | Check slider clearance and pin spacing at 3.5 mm travel. |
+| switch/bittersweet | [Akko Bittersweet](https://akkogear.eu/products/akko-bittersweet-tactile-switch) | Check slider clearance and pin spacing at 3.8 mm travel. |
+| switch/pianopro | [Akko V3 Piano Pro](https://akkogear.eu/products/v3-piano-pro-switch-45pcs) | Check slider clearance and pin spacing at 3.5 mm travel. |
+| switch/mirror | [Akko Mirror](https://akkogear.eu/products/akko-mirror-switch-45pcs) | Check slider clearance and pin spacing at 3.5 mm travel. |
+| switch/stellarrose | [Akko Stellar Rose](https://akkogear.eu/products/akko-stellar-rose-switch-45pcs) | Check slider clearance and pin spacing at 3.8 mm travel. |
+| switch/lotus | [Kailh BOX Lotus](https://www.kailh.net/products/kailh-box-lotus-light-tactile-switch-set) | Check slider clearance and pin spacing at 3.6 mm travel. |

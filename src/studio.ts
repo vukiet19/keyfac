@@ -1,3 +1,4 @@
+import { study } from './expansion.ts'
 import {
   take,
   tuning,
@@ -394,8 +395,13 @@ export function studio(
     if (!page) return
     const name = partName(page, b)
     const k = b.kit === 'custom' ? null : kits[b.kit]
+    const sw = study(b.switch)
     const meta = {
-      switch: [switchInfo(b.switch).type, voices[b.switch] ? 'Modeled' : 'Recorded'].join(' · '),
+      switch: [
+        switchInfo(b.switch).type,
+        ...(sw ? [sw.travel + ' mm', ...(sw.force ? [sw.force + ' gf'] : [])] : []),
+        voices[b.switch] ? 'Modeled' : 'Recorded',
+      ].join(' · '),
       theme: [
         profiles[b.profile],
         b.material.toUpperCase(),

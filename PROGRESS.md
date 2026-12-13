@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-13 · M22 first survey complete · M23 underway
+Updated 2026-12-13 · M23 · switches integrated
 
 ## Context
 
@@ -111,8 +111,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - Plan pushed as fb644bb. M22 · [Source register](SOURCING.md) now covers 15 additional kits, 20 sets, 52 switch candidates and all ten existing kit identities. Three additional kits, three existing finish groups and 30 additional switches have multi-angle coverage. No new models generated during review.
 
+- M22 pushed as 03fdbb8. Added 30 switch studies with nominal travel and modeled audio. Compared the oblique references to all 30 rendered thumbnails and revised color, latch relief and framing. Production build passed with 98 thumbnails and 80 catalog records. These share MX templates and estimated mold details.
+
 ## Remaining work
 
-- M23 · Integrate approved studies. Find missing views for 12 additional kits, 20 sets and remaining finish groups.
+- M23 · Add three WK kits and scoped finish persistence. Continue gathering blocked views.
 - M21 and M23 · Complete [source holds](SOURCING.md) and [physical comparisons](VARIANTS.md). Obtain Lucky75 identification. Test rear and underside scale, exact tooling revisions, lettering outlines and calibrated colors. No physical sign-offs yet.
 - M24 · Compare faint numpad edge streaks in software and hardware WebGL. Test acrylic occlusion and plate transitions. Measure frame times on a physical mobile GPU. Keep [recording validation](VERIFICATION.md) separate.

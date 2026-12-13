@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { kits, retail, switchInfo } from '../src/products.ts'
+import { switches } from '../src/model.ts'
+import { study } from '../src/expansion.ts'
+const review = JSON.parse(readFileSync('evidence/review.json', 'utf8'))
+const url = (s) => assert.equal(new URL(s).protocol, 'https:')
+const check = (item, id) => {
+  assert.ok(item?.views, 'Missing reviewed surfaces for ' + id)
+  url(item.source)
+  const links = ['top', 'front', 'rear', 'side', 'bottom', 'oblique'].map((k) => item.views[k])
+  links.forEach(url)
+  assert.ok(new Set(links).size >= 4, id + ' needs distinct surfaces')
+}
+for (const [kind, list] of Object.entries({ kit: kits, caps: retail, switch: switches })) {
+  for (const id of Object.keys(list)) {
+    if (review.baseline.includes(kind + '/' + id)) continue
+    if (kind === 'switch') {
+      const row = review.switches.find((x) => x.id === id)
+      check(row, id)
+      assert.deepEqual(
+        [switchInfo(id).brand, list[id][0], study(id)?.travel, study(id)?.force],
+        [row.brand, row.name, row.travel, row.force],
+      )
+    } else {
+      const item = (kind === 'kit' ? review.kits : review.caps)[id]
+      check(item, id)
+      if (kind === 'kit') assert.ok(Object.keys(item.finishes).length > 1)
+    }
+  }
+}
+console.log('Catalog evidence checked against the M21 baseline')

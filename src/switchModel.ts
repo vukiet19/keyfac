@@ -1,3 +1,4 @@
+import { study } from './expansion.ts'
 import { finishSurface } from './surface.ts'
 import { loaded, part } from './library.ts'
 import * as T from 'three'
@@ -9,7 +10,8 @@ import { switches, type Build } from './model.ts'
 export function switchModel(id: Build['switch']) {
   const g = new T.Group()
   const { brand } = switchInfo(id)
-  const boxType = brand === 'Kailh',
+  const spec = study(id)
+  const boxType = spec ? spec.slider === 'box' : brand === 'Kailh',
     mx = brand === 'Cherry'
   const stem = switches[id][2]
   const housing: Partial<Record<Build['switch'], [string, string, number]>> = {
@@ -30,7 +32,7 @@ export function switchModel(id: Build['switch']) {
     aliaz: ['#eac8cd', '#eeeaf1', 0.48],
   }
   const [bottom, top, opacity] =
-    housing[id] ?? (mx ? ['#242428', '#323237', 1] : ['#eeeae3', '#d9e8ed', 0.56])
+    spec?.housing ?? housing[id] ?? (mx ? ['#242428', '#323237', 1] : ['#eeeae3', '#d9e8ed', 0.56])
   const paint = (color: string, metalness = 0, opacity = 1) =>
     new T.MeshStandardMaterial({
       color,
@@ -41,7 +43,7 @@ export function switchModel(id: Build['switch']) {
       depthWrite: opacity === 1,
     })
   const upper = paint(top, 0, opacity),
-    lower = paint(bottom),
+    lower = paint(bottom, 0, id === 'goldenapple' ? 0.7 : 1),
     plastic = paint(stem),
     brass = paint('#d7a058', 0.67),
     dark = paint('#191822')
@@ -85,7 +87,7 @@ export function switchModel(id: Build['switch']) {
     })
     add(
       new T.TubeGeometry(new T.CatmullRomCurve3(coil), 200, 0.127, 7, false),
-      paint(id === 'lekker' ? '#b8bdc2' : '#dfc792', 0.87),
+      paint(id === 'oilheavy' ? '#323136' : id === 'lekker' ? '#b8bdc2' : '#dfc792', 0.87),
       0,
       0,
       0,
@@ -127,7 +129,7 @@ export function switchModel(id: Build['switch']) {
   if (id !== 'lekker')
     for (const sign of [-1, 1]) {
       box(0.48, 4.28, 0.96, sign * 3.45, -6.22, sign * 1.9, brass, 0.07)
-      if (!boxType) cyl(0.82, 3.35, sign * 5, -5.98, 0, lower)
+      if (!boxType || id === 'lotus') cyl(0.82, 3.35, sign * 5, -5.98, 0, lower)
     }
   if (!modeled)
     for (const s of [-1, 1]) {
@@ -144,29 +146,45 @@ export function switchModel(id: Build['switch']) {
       if (id !== 'lekker') box(1.13, 3.69, 5.1, s * 3.59, 2.12, 0, brass)
     }
   // Imprinted manufacturer's word on the upper rail.
-  const stamp = document.createElement('canvas')
-  stamp.width = 512
-  stamp.height = 96
-  const ctx = stamp.getContext('2d')!
-  ctx.font = 'bold 80px Arial'
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  const word = brand === 'Cherry' ? 'CHERRY' : brand
-  ctx.fillStyle = '#ffffff'
-  ctx.fillText(word, 256, 48, 488)
-  ctx.fillStyle = '#101013'
-  ctx.fillText(word, 255, 44, 488)
-  const label = new T.CanvasTexture(stamp)
-  label.colorSpace = T.SRGBColorSpace
-  label.anisotropy = 4
-  const emboss = new T.MeshStandardMaterial({
-    map: label,
-    transparent: true,
-    opacity: 0.56,
-    depthWrite: false,
-  })
-  add(new T.PlaneGeometry(6.2, 1.16), emboss, 0, modeled ? 5.161 : 5.006, -4.35).rotation.x =
-    -Math.PI / 2
+  if (!spec || mx) {
+    const stamp = document.createElement('canvas')
+    stamp.width = 512
+    stamp.height = 96
+    const ctx = stamp.getContext('2d')!
+    ctx.font = 'bold 80px Arial'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    const word = brand === 'Cherry' ? 'CHERRY' : brand
+    ctx.fillStyle = '#ffffff'
+    ctx.fillText(word, 256, 48, 488)
+    ctx.fillStyle = '#101013'
+    ctx.fillText(word, 255, 44, 488)
+    const label = new T.CanvasTexture(stamp)
+    label.colorSpace = T.SRGBColorSpace
+    label.anisotropy = 4
+    const emboss = new T.MeshStandardMaterial({
+      map: label,
+      transparent: true,
+      opacity: 0.56,
+      depthWrite: false,
+    })
+    add(new T.PlaneGeometry(6.2, 1.16), emboss, 0, modeled ? 5.161 : 5.006, -4.35).rotation.x =
+      -Math.PI / 2
+  }
+  if (spec && ['snowflake', 'strawberry', 'waverider', 'pianopro'].includes(id)) {
+    const lens = paint('#f3fcff', 0.06, 0.82)
+    box(5.43, 2.65, 1.25, 0, 3.5, 5.94, lens, 0.35)
+    for (let i = -3; i <= 3; i++) box(0.34, 1.58, 0.46, i * 0.65, 3.55, 6.53, lens, 0.15)
+  }
+  if (spec && !mx) {
+    for (const s of [-1, 1]) {
+      box(1.32, 3.45, 3.87, s * 5.86, 2.78, 0.15, upper, 0.19).rotation.z = s * 0.32
+      box(1.18, 1.34, 4.43, s * 6.78, -1.86, 0, lower, 0.13)
+      for (const sign of [-1, 1])
+        box(1.08, 3.54, 1.41, s * 6.04, 2.74, sign * 4.37, upper, 0.19).rotation.z = s * 0.33
+    }
+  }
+  if (id === 'harmonic') box(0.28, 4.06, 3.45, -3.55, 1.46, 0, brass).rotation.z = 0.19
   if (!modeled) {
     const rim = paint(top, 0.19, Math.max(0.68, opacity))
     for (const s of [-1, 1]) {
@@ -216,7 +234,7 @@ export function switchModel(id: Build['switch']) {
     })
     collar.rotateX(-Math.PI / 2)
     add(collar, plastic, 0, 5.03, 0)
-  } else if (brand === 'Akko' || id === 'kangaroo' || id === 'raccoon') {
+  } else if (spec ? spec.slider === 'wing' : brand === 'Akko' || id === 'kangaroo' || id === 'raccoon') {
     for (const s of [-1, 1]) {
       box(0.6, 3.24, 4.76, s * 2.57, 6.62, 0, plastic)
       for (const t of [-1, 1]) box(1.55, 3.24, 0.61, s * 2.09, 6.62, t * 2.1, plastic)
