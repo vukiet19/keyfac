@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-13 · M19 complete · M20 underway
+Updated 2026-12-13 · M20 complete · M21 underway
 
 ## Context
 
@@ -32,7 +32,7 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M17 · Product audit protocol and toolchain check.
 - [x] M18 · Blender source, GLB export and validation.
 - [x] M19 · Studio integration and previews.
-- [ ] M20 · Visual acceptance and regression.
+- [x] M20 · Visual acceptance and regression.
 - [ ] M21 · Per-variant physical matching and evidence.
 
 ## Work log
@@ -99,6 +99,8 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M18 pushed as 1e98e30. M19 · Integrated the library, revised the cap lip, added a per-key inspection view and rebuilt 68 previews. Corrected Holy Panda X colors from the teardown and removed simulated metal contacts from Lekker. Verified one GLB load per page, fallback, cap selection and phone width in Chrome.
 
+- M19 pushed as 51426cd. M20 · Catalog coverage is now checked against 50 dated review rows. Passed build and all six suites. Captured the top, rear, studio, underside, switch, assembly and cap views. Compared the Yeeti base photo in the product viewer and flagged its numpad and modifier art.
+
 ## Remaining work
 
-Publish the variant matrix, regression results and representative captures. Independent physical matching remains open.
+M21 · Correct the Yeeti numpad and modifier artwork and add repeatable measurements. Continue physical comparisons by exact revision in VARIANTS.md.

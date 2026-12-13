@@ -1,0 +1,76 @@
+# Variant review queue · 13 December 2026
+
+Each link is a starting point for one product. No physical sign-offs. Use the [measurement protocol](DESIGN-AUDIT.md) and [additional photos, drawings, dimensions and firmware](REFERENCES.md). The build checks the IDs against the live catalog. Generic custom themes and editable stacks have no corresponding commercial SKU.
+
+Record each revision in a dated file under `evidence/<category>/<id>/`. Include the exact order code and finish, source URL and drawing page, view, orientation, datum, scale, measured and modeled values in mm or degrees, uncertainty, contour deviations, unresolved discrepancies, approved image rights, reviewer and decision. Reopen the record when geometry, mapping, materials or variant change.
+
+## Kits
+
+Two meshes per kit follow the current model inputs. Every port position and rear decoration remains an estimate pending calibration. See the reference register for the full source chain.
+
+| ID | Target and starting reference | Next comparison |
+| --- | --- | --- |
+| kit/rainy | WOBKEY Rainy75 Standard ANSI · [Dimensions and plate](https://wiki.wobkey.com/en/Products/Rainy-75/Specs) | Register rear centerline and cloud outline to a perpendicular back photo. Check USB cutout height independently. |
+| kit/wave | PMO WAVE75 · [Manual](https://wiki.wobkey.com/en/products/pmokey-wave-75/user-manual) | Compare function-row breaks and two 1.5u modifiers to VIA. Locate seam, USB pocket and feet. |
+| kit/m1w | MonsGeek M1W original · [Gallery and assembly](https://www.monsgeek.com/product/m1w-fully-assembled/) | Identify original wireless revision. Verify the left input on this board independently of SP. Measure encoder protrusion. |
+| kit/nut | Weikav NUT65 · [Kit photos](https://weikav.com/product/weikav-nut65/) | Check receiver door hinge and acorn relief, then the four corners of the arrow cluster. |
+| kit/tofu | KBDfans Tofu60 Redux · [Case gallery](https://kbdfans.com/products/tofu60-redux-kit-1) | Select tray and PCB together. Confirm horizontal and vertical USB slot range and screw pattern. |
+| kit/tofu40 | KBDfans Tofu40 · [Drawing, underside and layout](https://kbdfans.com/products/tofu40-diy-kit) | Check split spacebar sizes, radial motif and edge profile against the drawing. |
+| kit/lucky | BOYI Lucky75 · [Seller listing](https://item.gmarket.co.kr/Item/ItemDetailV2?goodscode=4583694405) | Identity unresolved. Block exact release until a revision, matrix, port photo and measured base exist. |
+| kit/neo65 | Neo65 WK · [Original kit](https://www.qwertykeys.com/products/neo65-1) | Distinguish WK from WKL. Check medallion split and blocker width on a measured rear and top pair. |
+| kit/neo80 | Neo80 WK · [Build guide](https://qwertykeys.notion.site/Neo80-99a1e2a22bf54c29ba669289bd4bea68) | Identify rear weight finish, actual foot pattern and gasket seam of the original WK. |
+| kit/zoom | Meletrix Zoom75 · [Configurator](https://meletrix.com/pages/zoom75-configurator) | Lock the knob module. Check dial position, rim recess and back inlay. Exclude the LCD variant. |
+
+## Keycaps
+
+The studio derives the surface and row from a profile family. Use the original edition for evaluation. The other profiles are adaptations. Normalize each legend to its own key top and compare the full retail inventory before judging alternate layouts.
+
+| ID | Target and starting reference | Next comparison |
+| --- | --- | --- |
+| caps/yeeti | [GMK Yeeti](https://matrixzj.github.io/docs/gmk-keycaps/Yeeti/) | Check every cyan band transition against the base sheet. Record 1u legend margins, homing bars and spacebar color. |
+| caps/olivia | [GMK Olivia Nº3](https://novelkeys.com/products/gmk-olivia-no3) | Lock light base with blush accents. Match modifier ink and contrast with standard space. |
+| caps/botanical | [GMK Botanical 2](https://omnitype.com/collections/gmk/products/gmk-botanical-2-keycap-set) | Identify base versus novelty Enter, overlay leaf silhouette and measure sage ink on both surfaces. |
+| caps/laser | [GMK Laser R2 Cyberdeck](https://matrixzj.github.io/docs/gmk-keycaps/Laser-R2/) | Confirm Latin Cyberdeck punctuation pairs and blue versus magenta ink by key. |
+| caps/redsamurai | [GMK Red Samurai R2](https://matrixzj.github.io/docs/gmk-keycaps/Red-Samurai-R2/) | Compare Latin base with paired modifier legends. Check gold tone, red number row and optional accent keys. |
+| caps/bluesamurai | [GMK Blue Samurai](https://matrixzj.github.io/docs/gmk-keycaps/Blue-Samurai/) | Verify blue alphas and graphite modifiers separately from the red kit. Check gold navigation legends. |
+| caps/dolch | [Signature Plastics DSA Dolch](https://spkeyboards.com/products/dsa-dolch) | Verify uniform dish and center alignment, then red accent inventory and wide modifier labels. |
+| caps/retro | [Signature Plastics SA 1976](https://spkeyboards.com/products/sa-1976-keycaps) | Trace diagonal bands across each matrix. Check actual SA row assignment before adopting sculpted rows. |
+| caps/nine | [ePBT 9009](https://stackskb.com/store/epbt-9009-keycap-set/) | Identify run and material. Compare two gray values and pink versus green accents on the bottom row. |
+| caps/pink | [Akko Black & Pink 154](https://en.akkogear.com/product/black-pink-keycap-set-154-key/) | Check ASA Low row heights, top curvature, pink modifiers and right Shift support in this box. |
+
+## Switches
+
+The housing envelope is shared across multiple manufacturers. Guards, stem colors, optical properties and pins are visual studies. The source may describe a related revision. Resolve those differences before promoting a family reference to a verified part.
+
+| ID | Target and starting reference | Evidence limits and next comparison |
+| --- | --- | --- |
+| switch/rosewood | [Akko Rosewood](https://en.akkogear.com/product/akko-rosewood-switch/) | Five pins, PA12 upper, PA6 lower, nylon stem. Check top-wing shape and warm tint from a calibrated sample. |
+| switch/cream | [Akko Cream Yellow Pro](https://en.akkogear.com/product/akko-v3-cream-yellow-pro-switch-45pcs/) | V3 Pro reference. Confirm two retaining wings, yellow slider and translucent top. Exclude the earlier V3. |
+| switch/creamblue | [Akko Cream Blue Pro](https://en.akkogear.com/product/akko-v3-cream-blue-pro-switch-45pcs/) | V3 Pro reference. Check tactile stem geometry, housing tint and LED passage against an underside photo. |
+| switch/penguin | [Akko Penguin](https://en.akkogear.com/product/akko-v3-pro-penguin-switch-silent/) | Five-pin silent. Check yellow stem pads, base color break and upper window. |
+| switch/fairy | [Akko Fairy](https://en.akkogear.com/product/akko-v3-fairy-switch-silent45pcs/) | Five-pin silent. Check pale green stem, silencing pads and diffuser volume. |
+| switch/silentred | [Cherry MX Silent Red](https://www.cherry.de/en-us/product/mx2a-silent-red) | Check MX2A damper pads, stop position and pink stem. Isolate transparent housing variants. |
+| switch/speed | [Cherry Speed Silver](https://www.cherry.de/fileadmin/media/Industrial/Switch/MX_SPEED_SILVER/Data_sheet_MX2A_Speed_Silver.pdf#page=2) | Check MX2A drawing for shorter stroke, post height and silver stem shoulder. Keep the dated drawing revision. |
+| switch/clear | [Cherry MX Clear](https://www.cherry.de/fileadmin/media/Industrial/Switch/MX_CLEAR/EN_CHERRY_MX_CLEAR.pdf#page=1) | MX1A Clear sheet. Confirm mounting posts, milky stem translucency and pocket depth for the selected code. |
+| switch/green | [Cherry MX Green](https://www.cherry.de/en-us/product/mx-green) | Verify jacket visibility and green stem shade on the black housing. Exclude RGB photos. |
+| switch/black | [Cherry MX Black](https://www.cherry.de/fileadmin/media/Industrial/Switch/MX_BLACK/Data_sheet_MX2A_Black.pdf#page=1) | MX2A sheet and legacy MX envelope. Resolve the exact part suffix, upper window and centering ribs. |
+| switch/red | [Cherry MX Red](https://www.cherry.de/fileadmin/media/Industrial/Switch/MX_RED/Data_sheet_MX2A_Red.pdf#page=3) | Compare MX2A panel and PCB footprints. Check red slider crown and LED relief on an opaque sample. |
+| switch/brown | [Cherry MX Brown](https://www.cherry.de/en-us/product/mx2a-brown) | Inspect the tactile stem legs, top mold and flange lettering on a matching MX2A Black Housing sample. |
+| switch/blue | [Cherry MX Blue](https://www.cherry.de/fileadmin/media/Industrial/Switch/MX_BLUE/Data_sheet_MX2A_Blue.pdf#page=1) | Check MX2A click jacket, white lower slider and retaining tabs, not yet represented separately. |
+| switch/panda | [Drop Holy Panda X](https://www.theremingoat.com/blog/holy-panda-x-switch-review) | Original X five-pin study. Smoke top, dark base and gold stem from teardown. Check Gateron marks and spring. Exclude Clear and original Holy Panda. |
+| switch/oreo | [Everglide EG Oreo](https://thockfactory.com/us/products/everglide-oreo-switch) | Retail reference only. Confirm five-pin base, clear top haze and stem outline with a second source. |
+| switch/ink | [Gateron Black Ink V2](https://www.gateron.com/products/gateron-ink-v2-switch-features) | Use the black V2 option. Compare smoke density, spring visibility and stem rails under diffuse light. |
+| switch/kangaroo | [Gateron Baby Kangaroo](https://www.gateron.com/products/gateron-baby-kangaroo-20-tactile-switch-set) | 2.0 reference. Check diffuser, dual side guards and leaf position against a sample of the selected revision. |
+| switch/aliaz | [Gateron Aliaz Silent](https://www.gateron.com/products/gateron-aliaz-silent-tactile-switch-features) | KS-6 reference. Identify spring weight and check pink slider damping pads and clear shell. |
+| switch/raccoon | [Gateron Baby Raccoon](https://www.gateron.com/products/gateron-baby-racoon-20-linear-switch-set-1) | Baby Racoon 2.0 comparison. Confirm revision, long pole and diffuser face. Vendor spelling differs. |
+| switch/melodic | [Gateron Melodic](https://www.gateron.com/products/gateron-melodic-switch-set) | Verify click leaf, light guide, body translucency and travel. The click mechanism is simplified. |
+| switch/yellow | [Gateron Milky Yellow](https://www.gateron.com/products/gateron-ks-3-milky-pro-switch-set) | KS-3X1 Pro comparison only. Identify Pro versus original before matching the milky lower housing. |
+| switch/oil | [Gateron Oil King](https://gateron.com/u_file/2311/10/file/GATERONOilkingswitch-KS-8A10B055NW-D53.pdf#page=6) | KS-8 drawing. Register bottom and side views to post centers. Check latch relief and dark resin. |
+| switch/boxred | [Kailh BOX Red](https://www.kailh.net/blogs/news/kailh-box-switches-buying-guide) | Original BOX family. Measure red perimeter guard, front window and contact compartment. |
+| switch/boxbrown | [Kailh BOX Brown](https://www.kailh.net/products/kailh-box-switch-set) | Select Brown on family page. Check tactile arm cover and three-pin base against an underside view. |
+| switch/boxblack | [Kailh BOX Black](https://www.kailh.net/products/kailh-box-switch-set) | Select Black on family page. Confirm top latch and black stem wall thickness separately from Red. |
+| switch/white | [Kailh BOX White](https://www.kailh.net/blogs/news/kailh-box-switches-buying-guide) | Separate White V1 from V2. Confirm collar form, click bar and spring cavity. |
+| switch/jade | [Kailh BOX Jade](https://www.kailh.net/products/kailh-box-thick-clicky-switch-set) | Thick Click family. Check jade stem hue, bar support and pin axis against the Jade option. |
+| switch/navy | [Kailh BOX Navy](https://www.kailh.net/products/kailh-box-thick-clicky-switch-set) | Thick Click family. Check dark blue guard, spring and bar clearance against the Navy option. |
+| switch/topre | [Topre Purple](https://hhkb.io/modding/sliders/) | Silent Realforce slider comparison. Check foam ring and dome. Purple alone cannot identify a NovaTouch or Realforce revision. Separate procedural model. |
+| switch/lekker | [Wooting Lekker L60](https://wooting.io/product/lekker-switch-l60-v2) | V2 comparison. Contactless Hall effect, transparent PC top and nylon base. Locate magnet and verify actual generation and pole depth. |

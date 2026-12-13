@@ -27,4 +27,4 @@ One record per variant. No row is physically signed off yet. Store original URLs
 
 ## Review queue
 
-First review the three anchors, followed by the nine other enclosures and nine remaining retail cap sets in [the variant register](REFERENCES.md). Prioritize the provisional Lucky75 for identity checks before any detailed tooling. Audit switches by exact name and brand, starting with PCB pin count and top shell. Use the generated inventory to track all variants and unresolved fields.
+First review the three anchors, followed by the nine other enclosures and nine remaining retail cap sets in [the variant register](REFERENCES.md). Prioritize the provisional Lucky75 for identity checks before any detailed tooling. Audit switches by exact name and brand, starting with PCB pin count and top shell. Use the [catalog-checked inventory](VARIANTS.md) to track all variants and unresolved fields.

@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-For a production build use `npm run build` and `npm run preview`. The app uses a local HTTP server. All runtime sounds, fonts, scripts and procedural previews are served locally. Only the optional original photo viewer and gallery contact third-party image hosts. Dependencies need a network connection during initial installation.
+For a production build use `npm run build` and `npm run preview`. The app uses a local HTTP server. All runtime sounds, fonts, scripts, the Blender geometry library and product previews are served locally. Only the optional original photo viewer and gallery contact third-party image hosts. Dependencies need a network connection during initial installation.
 
 ## Play and configure
 
@@ -36,6 +36,12 @@ Open **Parts** or choose **Browse all** in a quick menu. The six pages share a l
 
 **Product photo** shows a source image for a selected retail set. **Show original photos online** loads those images in the grid for the current visit. External images require a connection. Local thumbnails remain available offline. Adapted editions share their original set's reference photo. Profiles, case details and sound curves are visual or acoustic approximations.
 
+In [Keycaps](http://127.0.0.1:5173/#/keycaps), click a key on the board and select **Inspect keycap**. Use the key list or type a letter to change the sample. Drag it vertically to examine the socket. Choose **View keyboard** to return. The close-up requires WebGL 2 and the local GLB. If the file is unavailable the studio uses procedural parts.
+
+![Close-up of GMK Yeeti](keycap-detail.png)
+
+[Socket and ribs](socket.png) · [Rainy75 rear view](rear.png) · [Rainy75 with Yeeti from above](top-view.png)
+
 ![Keycaps catalog with live preview](keycaps.png)
 
 ![Kailh BOX Jade inspection](switch.png)
@@ -53,6 +59,8 @@ The studio models hardware for comparison. These are illustrative shapes and sou
 The studio handles events in the active page. Browser storage holds settings and up to 32 snapshots per origin. Use the same hostname and port to reopen them. Export JSON before clearing browser data. Keystrokes are never persisted.
 
 ## Verify or extend
+
+The [Blender build guide](scripts/blender/README.md) explains how to edit and regenerate the geometry with `npm run models`. Run `npm run models:check` to validate the GLB and [variant register](VARIANTS.md) without Blender. After a production build run `npm run test:inspection` on port 4185 for close-ups, input, asset reuse and fallback. Follow the [design audit](DESIGN-AUDIT.md) for physical comparison.
 
 `npm run render` regenerates 68 local WebP thumbnails in Chrome from the Three.js models. `npm run render -- case` refreshes only the enclosure renders. Adapted keycap cards use the base edition image. The interactive board shows the selected profile. `npm run test:fidelity` checks the WebGL buffer and placement across 18 dock openings on port 4181.
 

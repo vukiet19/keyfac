@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { validateBytes } from 'gltf-validator'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { Box3, Vector3, Raycaster, DoubleSide } from 'three'
-import { dimensions, defaults, enforce } from '../src/model.ts'
-import { kits, profiles } from '../src/products.ts'
+import { dimensions, defaults, enforce, switches } from '../src/model.ts'
+import { kits, profiles, retail } from '../src/products.ts'
 const bytes = new Uint8Array(readFileSync('public/models/library.glb'))
 const report = await validateBytes(bytes)
 assert.equal(
@@ -82,3 +82,17 @@ console.log(
   report.info.totalTriangleCount,
   bytes.length,
 )
+const variants = readFileSync('VARIANTS.md', 'utf8')
+const expected = Object.entries({ kit: kits, caps: retail, switch: switches })
+  .flatMap(([group, rows]) => Object.keys(rows).map((id) => group + '/' + id))
+  .sort()
+const tracked = Array.from(
+  variants.matchAll(/^\| (\w+\/\w+) \| [^|]+\]\(https:\/\/[^|]+\) \| [^|\r\n]+ \|\r?$/gm),
+  (row) => row[1],
+).sort()
+assert.deepEqual(
+  tracked,
+  expected,
+  'Each retail item needs one ID, reference and review note in VARIANTS.md',
+)
+console.log('%d product review records accounted for.', tracked.length)

@@ -1,4 +1,12 @@
-# Workbench verification · 12 December 2026
+# Workbench verification · 13 December 2026
+
+## Blender and Three.js · M17 to M20
+
+- Blender 5.2.3 LTS generated 61 reusable templates. The M19 GLB contained 115,148 triangles in 2,247,216 bytes. Khronos Validator reported zero errors and zero warnings. Loader checks cover size, names, normals, openings and cavities. A socket obstruction found during development was corrected before publication.
+- The [variant register](VARIANTS.md) covers 10 kits, 10 keycap sets and 30 switches. The build checks unique coverage and link presence. The register records evidence limits for each part. No physical units were measured.
+- Chrome on Windows loaded the local file once across changes of kit, keycaps, inspection target and switch. Blocking the GLB and reloading produced the procedural board. The separate WebGL-disabled suite exercised the flat board. See [keyboard](studio.png), [top](top-view.png), [rear](rear.png), [underside](underside.png), [cap](keycap-detail.png), [socket](socket.png), [switch](switch.png) and [assembly](assembly.png).
+- All 68 WebP previews regenerated. Chrome integration, touch, workbench, offline catalog and 18 stable-buffer checks passed at M19. The compatibility suite passed on Chrome 158, Firefox 162 and WebKit 27.2, plus iPhone 13 and Pixel 5 emulation. These checks do not measure hardware frame rates or color accuracy.
+- After building, run `npm run test:inspection` for the capture sequence and blocked-file check. Repeat the checks below after any geometry change.
 
 ## Local reproduction
 
