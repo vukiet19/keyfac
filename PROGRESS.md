@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-13 · M23 · Timeline integrated
+Updated 2026-12-13 · M23 · NUT65 evidence ready
 
 ## Context
 
@@ -119,8 +119,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - ACA evidence pushed as fa1be0d. Added Akko Timeline, eight profile choices including ACA, a 104-key color check, six independent Blender row heights and a convex spacebar. Build passed with 74 GLB parts and 102 previews. Inspected the full-size screenshot. Workbench timed out once on Full, then passed in isolation. Browser, inspection and compatibility runs passed on the WK batch.
 
+- Found a matching [NUT65 rear and underside](https://www.hlplanet.com/weikav-nut65-in-depth-review/). The port is in the bottom casting. The Weikav page shows six colors and lists nine in the selector. Release only the six pictured pairings. M1W barebone rear now available. Original underside still needed.
+
 ## Remaining work
 
-- M23 · 3 of 15 new kits, 1 of 20 new sets and 30 of 30 new switches integrated. Continue unresolved sources and kit finishes.
+- M23 · Correct the NUT65 connector and add six finishes. Continue [outstanding sources](SOURCING.md).
 - M21 and M23 · Complete [source holds](SOURCING.md) and [physical comparisons](VARIANTS.md). Obtain Lucky75 identification. Test rear and underside scale, exact tooling revisions, lettering outlines and calibrated colors. No physical sign-offs yet.
 - M24 · Compare faint numpad edge streaks in software and hardware WebGL. Test acrylic occlusion and plate transitions. Measure frame times on a physical mobile GPU. Keep [recording validation](VERIFICATION.md) separate.

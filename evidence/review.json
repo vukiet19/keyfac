@@ -669,7 +669,27 @@
         "Slate Blue",
         "Champagne Gold",
         "Teal"
-      ]
+      ],
+      "review": "https://www.hlplanet.com/weikav-nut65-in-depth-review/",
+      "views": {
+        "top": "https://www.hlplanet.com/wp-content/uploads/2026/03/3-1.jpg",
+        "front": "https://weikav.com/wp-content/uploads/2025/08/main-3-600x600.jpg",
+        "side": "https://www.hlplanet.com/wp-content/uploads/2026/03/6-1.jpg",
+        "rear": "https://www.hlplanet.com/wp-content/uploads/2026/03/7-1.jpg",
+        "bottom": "https://www.hlplanet.com/wp-content/uploads/2026/03/8-1.jpg",
+        "oblique": "https://www.hlplanet.com/wp-content/uploads/2026/03/5-1.jpg",
+        "detail1": "https://weikav.com/wp-content/uploads/2025/08/back-plate.jpg",
+        "detail2": "https://weikav.com/wp-content/uploads/2025/08/multiple-os.jpg"
+      },
+      "finishes": {
+        "Electrophoresis White": "https://weikav.com/wp-content/uploads/2025/08/CWE-L.jpg",
+        "Electrophoresis Creamy White": "https://weikav.com/wp-content/uploads/2025/08/WWE-L.jpg",
+        "Electrophoresis Pink": "https://weikav.com/wp-content/uploads/2025/08/PIK-L.jpg",
+        "Anodized Black": "https://weikav.com/wp-content/uploads/2025/08/BLK-L.jpg",
+        "Anodized Silver": "https://weikav.com/wp-content/uploads/2025/08/SIR-L.jpg",
+        "Anodized Red": "https://weikav.com/wp-content/uploads/2025/08/RED-L.jpg"
+      },
+      "next": "The product selector adds Slate Blue, Champagne Gold and Teal beyond the six pictured colors. Hold those three. Confirm the 7 degree angle and USB height on hardware."
     },
     "m1w": {
       "source": "https://www.monsgeek.com/product/m1w-fully-assembled/",
@@ -677,7 +697,10 @@
         "Black",
         "Silver",
         "Purple"
-      ]
+      ],
+      "barebone": "https://www.monsgeek.com/product/m1w-barebone/",
+      "rear": "https://www.monsgeek.com/wp-content/uploads/2023/07/M1W-Barebone-071116-3.jpg",
+      "next": "Still missing a straight, fully assembled underside for the original M1W."
     },
     "neo65": {
       "source": "https://www.qwertykeys.com/products/neo65-1",
