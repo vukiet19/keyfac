@@ -118,9 +118,9 @@ def enclosure(kit, cfg):
     a,b = cfg['inside']
     top = block('rim_'+kit,w,d,7.8,z=10.13,r=r)
     cut(top,block('pocket',a,b,14,z=10,r=min(1.8,r*.68)))
-    low_port = kit.endswith('cu') or kit == 'nut'
+    low_port = kit.endswith('cu') or kit in ('nut','zen65','neo60core','sk71','aurora')
     if not low_port:
-        cut(top,port('slot',12.5,5.15,34,2.42,cfg['port'],d/2,9.65))
+        cut(top,port('slot',12.5,5.15,54,2.42,cfg['port'],d/2,9.65))
     finish(top,.42 if kit not in ('tofu','neo65') else .21)
     # A shallow chamfer above the lower case seam. The rear is thicker.
     lower = loft('base_'+kit,[
@@ -131,25 +131,45 @@ def enclosure(kit, cfg):
     if low_port:
         # Rear connector sits in the lower wedge below the case seam.
         cut(lower,port('slot',11.4,5,48,2.35,cfg['port'],d/2,.2))
+    if kit == 'hollow':
+        # Open truss with alternating joints along the spine. Leave the perimeter
+        # continuous at both ends where the wall meets the base.
+        for sign in (-1, 1):
+            for i in range(5):
+                x = (i-2)*53
+                dx = 12 if i%2 == 0 else -12
+                polygon = [(x-24,sign*43),(x+24,sign*43),
+                           (x+24+dx,sign*2.5),(x-24-dx,sign*2.5)]
+                if sign>0:
+                    polygon.reverse()
+                cut(lower,loft('bay',[[(a,b,z) for a,b in polygon] for z in (-25,10)]))
+            for i in range(4):
+                x = (i-1.5)*53
+                cut(lower,block('slot',35,10,4,x,sign*(d/2-2),2,1))
     finish(lower,.28)
 
 
 def cap(profile, row, height, space=False):
     # A rounded skirt, rolled rim, continuous dish and hollow underside.
     spherical = profile not in ('cherry','oem','aca')
-    uniform = profile in ('dsa','xda')
+    uniform = profile in ('dsa','xda','mog','mao')
     shoulder = {'cherry':2.35,'oem':2.48,'sa':2.24,'dsa':2.13,'xda':1.51,
-                'aca':2.22,'asa':2.28,'asalow':1.91}[profile]
+                'aca':2.22,'asa':2.28,'asalow':1.91,'gk7':2.57,'mog':2.42,'mao':1.89,'mda':1.83}[profile]
     angles = [6,4,6,-3,-8,-8] if profile == 'aca' else [7,3,-1,-6,-6]
     slope = 0 if uniform or space else angles[row] * pi/180
-    radius = (2.55 if spherical else 1.36)
+    radius = {'mog':5.65,'mao':3.65,'gk7':1.22}.get(profile,2.55 if spherical else 1.36)
     def surf(x,y):
+        if profile=='mog':
+            return height-.84*((x/7)**2+(y/7)**2)
+        if profile=='mao' and not space:
+            ears=max(0,(abs(x)-2.7)/4)*max(0,y/6)
+            return height+1.55*ears+.45*((x/7)**2+(y/7)**2-1)
         if space:
             return height-.63*(y/7)**2
         return height+y*tan(slope)+(.74 if spherical else .89)*((x/7)**2+((y/7)**2 if spherical else 0)-1)
     def rr(inset, rad, z, t=0):
         span = 18.05-inset*2
-        return [(x,y,z+t*surf(x,y)) for x,y in outline(span,span,rad,5,10)]
+        return [(x,y,z+t*surf(x,y)) for x,y in outline(span,span,rad,5,6)]
     rings = [rr(shoulder+1.11,radius*.68,-1.55,1),
              rr(shoulder+.84,radius*.72,-1.84,1),
              rr(1.44,1.1,.24),rr(1.26,1.14,.04),
@@ -157,10 +177,13 @@ def cap(profile, row, height, space=False):
              rr(shoulder*.67,radius*.86,0,.74),rr(shoulder-.46,radius,-.59,1),
              rr(shoulder-.24,radius,-.21,1),rr(shoulder,radius,-.045,1),
              rr(shoulder+.23,radius,0,1)]
+    if profile=='mog':
+        rings[2:9]=[rr(1.6,5,.24),rr(1.3,5.2,.04),rr(.24,5.6,.01),rr(.03,5.8,.21),
+                    rr(0,5.9,1),rr(.26,6,.0,.54),rr(1.15,6,-1,1)]
     # Close the crown with a regular fan to avoid a dense, near-zero-radius
     # ring at the center of each cap.
-    for i in range(1,9):
-        rings.append(rr(shoulder+.23+(8.94-shoulder-.23)*i/9,radius*(1-i/10),0,1))
+    for i in range(1,6):
+        rings.append(rr(shoulder+.23+(8.94-shoulder-.23)*i/6,radius*(1-i/7),0,1))
     name = 'cap_'+profile+'_'+('space' if space else str(row))
     obj = loft(name,rings,True)
     bm=bmesh.new()
@@ -227,7 +250,7 @@ for key,cfg in DATA['cases'].items():
     enclosure(key,cfg)
 for key,v in DATA['profileHeights'].items():
     collection('Profile '+key)
-    for row in ([2] if key in ('dsa','xda') else range(5)):
+    for row in ([2] if key in ('dsa','xda','mog','mao') else range(5)):
         cap(key,row,DATA['acaHeights'][row] if key=='aca' else v*19.05+[1.08,.36,0,.29,.29][row])
     if key == 'aca':
         cap(key,5,DATA['acaHeights'][5])

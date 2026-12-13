@@ -1,3 +1,4 @@
+import { collectionPrint } from './collection.ts'
 import { timeline } from './timeline.ts'
 import { palette, type Build, type Key } from './model.ts'
 import { retail } from './products.ts'
@@ -81,6 +82,7 @@ export function printing(b: Build, k: Key, p = palette(b)) {
     ink = alpha ? p.alphaInk : p.modInk
     label = legends[code] ?? label.slice(0, 1).toUpperCase() + label.slice(1)
     if (code === 'ControlRight' && k.w === 1.25 && b.layout !== 'function') label = 'Ctrl'
+    ;({ color, ink } = collectionPrint(b, k, p, alpha, color, ink))
     if (b.theme === 'nine') label = icons[code] ?? label
     if (b.theme === 'olivia' && (code === 'Escape' || code.startsWith('Space'))) {
       color = p.accent
@@ -108,6 +110,7 @@ export function printing(b: Build, k: Key, p = palette(b)) {
     if (b.theme === 'retro' || b.theme === 'dolch') label = label.toUpperCase()
   }
   return {
+    theme: original ? b.theme : '',
     timeline: original && b.theme === 'timeline',
     yeeti: original && b.theme === 'yeeti',
     ink,

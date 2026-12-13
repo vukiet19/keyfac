@@ -47,7 +47,7 @@ for (const kit of Object.keys(kits)) {
   const item = parseBuild({ ...defaults, kit, shell: '#123456', case: 'wood' })
   assert.equal(item.shell, kits[kit].shell)
   assert.equal(item.rim, kits[kit].rim)
-  assert.equal(item.case, 'aluminum')
+  assert.equal(item.case, kit === 'wd75' ? 'wood' : kit === 'd0110' ? 'plastic' : 'aluminum')
   const { board, w, d } = dimensions(item)
   assert.equal(item.layout, kits[kit].layout)
   assert.deepEqual(
@@ -71,6 +71,18 @@ for (const kit of Object.keys(kits)) {
       zoom: 80,
       tofu40: 42,
       tofu: 61,
+      neo60core: 61,
+      neo75cu: 80,
+      impact: 87,
+      aurora: 87,
+      m1v5: 82,
+      wd75: 84,
+      al75: 80,
+      sk71: 80,
+      v1tray: 61,
+      hollow: 61,
+      d0110: 58,
+      zen65: 66,
       neo60cu: 61,
       neo65cu: 67,
       neo80cu: 87,

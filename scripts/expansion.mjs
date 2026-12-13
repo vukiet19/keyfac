@@ -25,6 +25,19 @@ try {
   await page.goto(url + '#/case')
   await page.waitForSelector('#scene[data-geometry=glb] canvas')
   for (const [kit, count] of Object.entries({
+    neo60core: 4,
+    neo75cu: 8,
+    impact: 4,
+    aurora: 5,
+    m1v5: 2,
+    wd75: 1,
+    al75: 2,
+    sk71: 4,
+    v1tray: 6,
+    hollow: 4,
+    d0110: 2,
+    zen65: 6,
+    tofu40: 3,
     nut: 6,
     rainy: 5,
     tofu: 10,
@@ -51,7 +64,8 @@ try {
         ')',
     )
     await row.last().click()
-    assert.notEqual((await state()).shell, first)
+    if (count > 1) assert.notEqual((await state()).shell, first)
+    else assert.equal((await state()).shell, first)
     assert.equal(await page.locator('[data-finish][aria-pressed=true]').count(), 1)
     await row.first().click()
     assert.equal((await state()).shell, first)
@@ -106,7 +120,7 @@ try {
   await page.waitForSelector('#scene[data-inspected=ShiftRight]')
   await shot('timeline-shift')
   assert.deepEqual(errors, [])
-  console.log('Passed seven finish groups, reload, mobile, switch travel and GLB views')
+  console.log('Passed fixed finish groups, reload, mobile, switch travel and GLB views')
 } finally {
   await browser.close()
   await server.close()

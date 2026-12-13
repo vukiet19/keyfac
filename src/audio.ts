@@ -36,6 +36,10 @@ function tone(b: Build, code: string) {
     asa: -0.65,
     asalow: 0.18,
     xda: 0.77,
+    gk7: 0.53,
+    mog: 0.24,
+    mao: 0.39,
+    mda: 0.47,
   }[b.profile]
   const damp =
     size < 1 ? { stock: 0, tuned: 1, durock: 0.82, tx: 0.95, cherry: 0.4, owl: 0.7 }[b.stabilizer] : 0

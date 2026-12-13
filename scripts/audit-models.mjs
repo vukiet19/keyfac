@@ -46,10 +46,15 @@ for (const kit of Object.keys(kits)) {
   const { w, d, port } = dimensions(enforce({ ...defaults, kit }))
   const rim = part('rim_' + kit, w * 19.05, 7.8, d * 19.05)
   const lower = part('base_' + kit, w * 19.05 - 1.8, null, d * 19.05 - 1.8)
-  const lowPort = kit.endsWith('cu') || kit === 'nut'
+  const lowPort = kit.endsWith('cu') || ['nut', 'zen65', 'neo60core', 'sk71', 'aurora'].includes(kit)
   if (lowPort) {
     const target = {
       nut: [314, 113],
+      neo75cu: [318.3, 138.8],
+      neo60core: [292.9, 108.8],
+      zen65: [318, 113],
+      sk71: [316, 134],
+      aurora: [364, 139],
       neo60cu: [292.3, 108.8],
       neo65cu: [311.35, 108.8],
       neo80cu: [355.5, 134],
@@ -78,7 +83,11 @@ for (const kit of Object.keys(kits)) {
 }
 for (const p of Object.keys(profiles)) {
   for (const r of [
-    ...(['dsa', 'xda'].includes(p) ? [2] : p === 'aca' ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4]),
+    ...(['dsa', 'xda', 'mog', 'mao'].includes(p)
+      ? [2]
+      : p === 'aca'
+        ? [0, 1, 2, 3, 4, 5]
+        : [0, 1, 2, 3, 4]),
     'space',
   ]) {
     const target = p === 'aca' ? [12.31, 10.2, 8.43, 7.5, 8.71, 8.71][r === 'space' ? 5 : r] : null

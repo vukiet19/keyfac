@@ -220,6 +220,18 @@ export const chassis: Record<
 > = {
   // width, depth, rear port center from case center (U), plate, mounting, typing angle
   rainy: [317.5 / 19.05, 139.7 / 19.05, 0, 'pp', 'gasket', 7],
+  neo60core: [292.9 / 19.05, 108.8 / 19.05, 0, 'alu', 'ring', 8],
+  neo75cu: [318.3 / 19.05, 138.8 / 19.05, 0, 'alu', 'gasket', 7],
+  impact: [363 / 19.05, 140 / 19.05, 0, 'pc', 'gasket', 6],
+  aurora: [364 / 19.05, 139 / 19.05, 0, 'pc', 'gasket', 6],
+  m1v5: [335 / 19.05, 146 / 19.05, 0, 'pc', 'gasket', 5],
+  wd75: [330 / 19.05, 135 / 19.05, 0, 'pc', 'gasket', 6],
+  al75: [314.5 / 19.05, 137.7 / 19.05, 0, 'pc', 'gasket', 6],
+  sk71: [316 / 19.05, 134 / 19.05, 0, 'pc', 'gasket', 6],
+  v1tray: [305 / 19.05, 108 / 19.05, -7, 'alu', 'tray', 7],
+  hollow: [296 / 19.05, 107 / 19.05, -7, 'alu', 'tray', 7],
+  d0110: [334 / 19.05, 136 / 19.05, -5.9, 'fr4', 'gasket', 6],
+  zen65: [318 / 19.05, 113 / 19.05, 0, 'fr4', 'gasket', 6],
   wave: [319 / 19.05, 136 / 19.05, 0, 'fr4', 'gasket', 7],
   m1w: [17.45, 7.65, -5.9, 'pc', 'gasket', 5],
   zoom: [323.6 / 19.05, 145.78 / 19.05, 0, 'pc', 'gasket', 5],
@@ -263,7 +275,7 @@ export function enforce(input: Build): Build {
       wire: 'steel',
     })
     if (!compatible(b.switch)) b.switch = 'black'
-    b.case = 'aluminum'
+    b.case = b.kit === 'wd75' ? 'wood' : b.kit === 'd0110' ? 'plastic' : 'aluminum'
     b.rim = k.rim
     const f = selectedFinish(b.kit, b.finish)
     b.finish = f?.id ?? 'default'
@@ -387,7 +399,19 @@ export function makeBoard(id: Build['layout'], kit: Build['kit'] = 'custom') {
   const wave = kit === 'wave',
     zoom = kit === 'zoom',
     rainy = kit === 'rainy'
-  const start = wave || rainy ? 1.25 : zoom || wide ? 1.5 : id === 'function' ? 1.3 : 0
+  const packed = kit === 'wd75'
+  const grouped = kit === 'neo75cu' || kit === 'sk71' || kit === 'm1v5' || kit === 'al75'
+  const start = packed
+    ? 1
+    : grouped
+      ? 1.25
+      : wave || rainy
+        ? 1.25
+        : zoom || wide
+          ? 1.5
+          : id === 'function'
+            ? 1.3
+            : 0
   function row(x: number, y: number, text: string) {
     for (const part of text.split(' ')) {
       const [code, width, height] = part.split(':')
@@ -450,36 +474,62 @@ export function makeBoard(id: Build['layout'], kit: Build['kit'] = 'custom') {
       ' Comma Period Slash ShiftRight:' +
       (arrows ? '1.75 ArrowUp' : '2.75'),
   )
-  row(
-    0,
-    start + 4,
-    'ControlLeft:1.25 MetaLeft:1.25 AltLeft:1.25 Space:6.25 ' +
-      (arrows
-        ? wave
-          ? 'AltRight:1.5 ControlRight:1.5'
-          : zoom || rainy || kit === 'neo65cu' || kit === 'm1w'
-            ? 'AltRight:1.25 ControlRight:1.25'
-            : 'AltRight ControlRight'
-        : 'AltRight:1.25 MetaRight:1.25 ContextMenu:1.25 ControlRight:1.25'),
-  )
+  if (kit === 'd0110') {
+    row(1, start + 4, 'AltLeft ControlLeft:1.5 Space:7 ControlRight:1.5 MetaRight')
+  } else
+    row(
+      0,
+      start + 4,
+      'ControlLeft:1.25 MetaLeft:1.25 AltLeft:1.25 Space:6.25 ' +
+        (arrows
+          ? packed || kit === 'm1v5' || kit === 'sk71'
+            ? 'AltRight MetaRight ControlRight'
+            : wave
+              ? 'AltRight:1.5 ControlRight:1.5'
+              : grouped || kit === 'zen65' || zoom || rainy || kit === 'neo65cu' || kit === 'm1w'
+                ? 'AltRight:1.25 ControlRight:1.25'
+                : 'AltRight ControlRight'
+          : 'AltRight:1.25 MetaRight:1.25 ContextMenu:1.25 ControlRight:1.25'),
+    )
   if (arrows) {
-    if (wave) {
+    if (wave || kit === 'm1v5') {
       const up = keys.find((k) => k.code === 'ArrowUp')!
       up.x += 0.25
       up.y += 0.25
     }
-    row(wave ? 13.25 : 13, start + 4 + (wave ? 0.25 : 0), 'ArrowLeft ArrowDown ArrowRight')
-    const nav = wave
-      ? ['PageUp', 'PageDown']
-      : zoom || rainy
-        ? ['Home', 'PageUp', 'PageDown']
-        : kit === 'nut'
-          ? ['Delete', 'PageUp', 'PageDown']
-          : ['Delete', 'PageUp', 'PageDown', 'End']
-    nav.forEach((code, i) => row(wave ? 15.25 : 15, start + i, code))
+    row(
+      wave || kit === 'm1v5' ? 13.25 : 13,
+      start + 4 + (wave || kit === 'm1v5' ? 0.25 : 0),
+      'ArrowLeft ArrowDown ArrowRight',
+    )
+    const nav =
+      kit === 'zen65'
+        ? ['Delete', 'End', 'PageUp']
+        : kit === 'al75'
+          ? ['Insert', 'PageUp', 'PageDown']
+          : kit === 'sk71'
+            ? ['Delete', 'End', 'PageDown']
+            : packed || kit === 'm1v5' || kit === 'neo75cu'
+              ? ['Home', 'PageUp', 'PageDown', 'End']
+              : wave
+                ? ['PageUp', 'PageDown']
+                : zoom || rainy
+                  ? ['Home', 'PageUp', 'PageDown']
+                  : kit === 'nut'
+                    ? ['Delete', 'PageUp', 'PageDown']
+                    : ['Delete', 'PageUp', 'PageDown', 'End']
+    nav.forEach((code, i) => row(wave || kit === 'm1v5' ? 15.25 : 15, start + i, code))
   }
   if (id === 'function') {
-    if (wave || rainy || zoom) {
+    if (packed) row(0, 0, 'Escape F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 PrintScreen Pause Delete')
+    else if (grouped) {
+      row(0, 0, 'Escape')
+      const gap = kit === 'al75' || kit === 'neo75cu' ? 0.5 : 0.25
+      row(1 + gap, 0, 'F1 F2 F3 F4')
+      row(5 + 2 * gap, 0, 'F5 F6 F7 F8')
+      row(9 + 3 * gap, 0, 'F9 F10 F11 F12')
+      if (kit === 'm1v5' || kit === 'al75') row(kit === 'al75' ? 15 : 14, 0, 'Delete')
+    } else if (wave || rainy || zoom) {
       row(0, 0, 'Escape')
       row(1.25, 0, 'F1 F2 F3 F4')
       row(5.5, 0, 'F5 F6 F7 F8')
@@ -512,5 +562,9 @@ export function makeBoard(id: Build['layout'], kit: Build['kit'] = 'custom') {
     row(18.7, start + 3, 'Numpad1 Numpad2 Numpad3 NumpadEnter:1:2')
     row(18.7, start + 4, 'Numpad0:2 NumpadDecimal')
   }
-  return { keys, width: Math.max(...keys.map((k) => k.x + k.w)), height: start + 5 + (wave ? 0.25 : 0) }
+  return {
+    keys,
+    width: Math.max(...keys.map((k) => k.x + k.w)),
+    height: start + 5 + (wave || kit === 'm1v5' ? 0.25 : 0),
+  }
 }

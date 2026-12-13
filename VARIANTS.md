@@ -125,3 +125,39 @@ See the [angle register](SOURCING.md) for the six views per product. Review tole
 | ID | Reference | Next comparison |
 | --- | --- | --- |
 | caps/timeline | [Akko × MonsGeek Timeline ACA](https://akkogear.eu/products/timeline-keycap-set-151-key) | Check the six published heights, year lettering, short Shift and numpad geometry. ANSI selection from the 151-key set. |
+
+## M25 · Reference studies
+
+| ID | Source | Comparison still needed |
+| --- | --- | --- |
+| kit/neo60core | [Neo Studio Neo60 Core](https://www.qwertykeys.com/products/neo60) | Inset rectangular weight, corner arcs, circular split emblem. |
+| kit/neo75cu | [Neo Studio Neo75 Cu](https://www.qwertykeys.com/products/neo75cu) | Copper lower, stepped counterweight, top right compass and centered rear socket. |
+| kit/zen65 | [WOBKEY Zen65 Ultra](https://www.wobkey.com/products/wobkey-zen-65-quick-release-tri-mode-mechanical-keyboard) | Ultra only. Single low centered port, curved weight and center tag with switch underneath. |
+| kit/impact | [PMOKEY Impact 80](https://www.wobkey.com/products/impact-80-keyboard) | ANSI TKL, twin sliders, perimeter light, right status bar and folding feet. |
+| kit/aurora | [PMOKEY Aurora 80](https://www.wobkey.com/products/pmo-aurora-80-cnc-aluminum-keyboard) | Side wedge, waist USB, round indicator, polished rear bar and red plaque. |
+| kit/m1v5 | [MonsGeek M1 V5 VIA](https://monsgeek.eu/products/monsgeek-m1-v5-via-custom-mechanical-keyboard-us-series) | US VIA gallery, centered rear port, four strip feet, del key and rotary knob. Exclude HE, ISO and original M1W. |
+| kit/wd75 | [Womier WD75 V2](https://www.womierkeyboard.com/products/womier-wd75-75-via-support-wireless-wooden-keyboard) | One walnut case. Edition names refer to keycaps. Centered selector pocket and four rubber pads. |
+| kit/al75 | [YUNZII AL75](https://www.yunzii.com/products/yunzii-al75-cnc-aluminum-wireless-mechanical-keyboard) | Original 80-key, three interface controls, gold blocker over right arrow, long feet. Exclude Pro photos. |
+| kit/sk71 | [Womier SK71 Pro](https://www.womierkeyboard.com/products/womier-sk71-pro) | Screen instead of last two function positions, diffused belt, rear USB below it and wide weight. |
+| kit/v1tray | [YMDK 60% V1](https://ymdkey.com/products/ymdk-60-v1-aluminum-alloy-case-compatible-with-wooting-60v2-keyboard-hm66-gh60) | 61-key GH60 study, left USB, side slots, continuous rubber rails. Brass is internal. |
+| kit/hollow | [YMDK Hollow60 V3](https://ymdkey.com/products/gh60-aluminum-hollow-case) | Open V3 ribs, diffuser plate and left GH60 cable. Exclude engraved Pro. |
+| kit/d0110 | [YMDK M0110 D0110](https://ymdkey.com/products/m0110-d0110-bluetooth-wired-hot-swappable-gasket-retro-mechanical-keyboard-kit-support-via-vial) | Normal ANSI diagram, 7u space and 1u corner blockers, badge, hinged feet, recessed USB module and ID label. |
+| caps/psittacus | [Akko Psittacus](https://akkogear.eu/products/psittacus-keycap-set) | 157 keys, Latin Cherry sheet, dark alphas, red alternate space and Enter. Exclude the ASA gallery. |
+| caps/bowmda | [Akko Black on White](https://akkogear.eu/products/black-on-white-mda-keycap-set-227-key) | 227 keys. Inverted monochrome pile, alternate black modifiers. |
+| caps/tangerine | [Akko Lucky Tangerine](https://akkogear.eu/products/lucky-tangerine-keycap-set-137-key) | 137 keys. Rounded red end caps, citrus legends and warm cream center. |
+| caps/festive | [Akko Christmas Fantasy](https://akkogear.eu/products/christmas-fantasy-keycap-set-137-key) | 137 keys. Two cutaways, green modifiers, red and white hoods. |
+| caps/siamese | [Akko Siamese Cat](https://akkogear.eu/products/siamese-cat-keycap-set-142-key) | 142 keys. Twin ear shoulders and brown masks. |
+| caps/buns | [Akko Steamed Buns](https://akkogear.eu/products/steamed-buns-keycap-set-144-key) | 144 keys. White shell and ochre outlined buns. |
+| caps/melon | [Akko Watermelon](https://akkogear.eu/products/watermelon-keycap-set-138-key) | 138 keys. Green rinds, pink discs and striped sides. |
+| caps/canned | [Akko Canned Black](https://akkogear.eu/products/akko-canned-pbt-keycaps-108-key) | Full size black PBT. Loose Enter and inverted white inserts. |
+| caps/bluecyr | [Akko Blue on White Cyrillic](https://akkogear.eu/products/blue-on-white-cyrillic-keycap-set-88-key) | 88 keys. Blue insert under white double shot shell. |
+| caps/goldcyr | [Akko Black & Gold Cyrillic](https://akkogear.eu/products/black-gold-cyrillic-keycap-set-98-key) | 98 keys. Gold insert, dark shells, dual legends. |
+| caps/shinecyr | [Akko Shine-Through Black Cyrillic](https://akkogear.eu/products/shine-through-black-keycap-set-61-key) | 61 keys. Clear insert, black exterior and Russian legends. |
+| caps/pinkbow | [YUNZII Pink Rainbow](https://www.yunzii.com/products/yunzii-pink-rainbow-keycap-set) | Lavender to coral diagonal and green pad. |
+| caps/bluefade | [YUNZII Gradient Blue](https://www.yunzii.com/products/yunzii-gradient-blue-keycap-set) | Cyan function row to charcoal bottom row. |
+| caps/enchant | [YUNZII Blue Enchantress](https://www.yunzii.com/products/yunzii-blue-enchantress-keycap-set) | Pink left edge, blue field and blue pad. |
+| caps/neon | [YUNZII Neon](https://www.yunzii.com/products/yunzii-neon-keycap-set) | Spectrum across the number row, darker toward the spacebar. |
+| caps/jellyfish | [YUNZII Jellyfish](https://www.yunzii.com/products/yunzii-jellyfish-keycap-set) | Dark frame and turquoise islands. |
+| caps/fox | [YUNZII Nine-Tailed Fox](https://www.yunzii.com/products/yunzii-nine-tailed-fox-keycap-set) | Red alphas, dark modifiers and warm print. |
+| caps/canvas | [YMDK Comics Canvas](https://ymdkey.com/products/ymdk-comic-style-complete-full-set-keycaps-mixed-light-keycap-creative-interesting-pbt-cherry-profile-dye-sub-for-mx-mechanical-keyboard) | 141 keys. Drawn outlines, primary modifiers and illustrated spacebar. |
+| caps/commodore | [YMDK C64 R2](https://ymdkey.com/products/ymdk-c64-commodore-theme-153-keycaps-cherry-profile-dye-sub) | 147 keys. Cream tops, black legends and colored front bars. |

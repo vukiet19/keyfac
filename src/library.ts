@@ -31,7 +31,7 @@ export function prepareLibrary() {
       ]
       for (const name of Object.keys(kits)) required.push('rim_' + name, 'base_' + name)
       for (const key of Object.keys(profiles)) {
-        for (const row of ['dsa', 'xda'].includes(key)
+        for (const row of ['dsa', 'xda', 'mog', 'mao'].includes(key)
           ? [2]
           : key === 'aca'
             ? [0, 1, 2, 3, 4, 5]
@@ -59,7 +59,7 @@ export function moldedCap(key: Key, profile: Build['profile'], row: number) {
   const space = key.code.startsWith('Space')
   const index = space
     ? 'space'
-    : profile === 'dsa' || profile === 'xda'
+    : ['dsa', 'xda', 'mog', 'mao'].includes(profile)
       ? 2
       : Math.min(profile === 'aca' ? 5 : 4, row)
   const g = part('cap_' + profile + '_' + index, 1)

@@ -30,7 +30,12 @@ for (const [kind, list] of Object.entries({ kit: kits, caps: retail, switch: swi
         url(item.profile)
         if (id === 'timeline') assert.deepEqual(acaHeights, item.rows)
       }
-      if (kind === 'kit') assert.ok(Object.keys(item.finishes).length > 1 && finishes[id]?.length > 1)
+      if (kind === 'kit') {
+        const minimum = id === 'wd75' ? 1 : 2
+        assert.ok(Object.keys(item.finishes).length >= minimum && finishes[id]?.length >= minimum)
+        assert.equal(finishes[id][0].shell, kits[id].shell)
+        if (id === 'wd75') assert.deepEqual(Object.keys(item.finishes), ['Walnut'])
+      }
     }
   }
 }

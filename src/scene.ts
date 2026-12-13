@@ -4,6 +4,7 @@ import { loaded, moldedCap, part, pitch } from './library.ts'
 import { switchModel } from './switchModel.ts'
 import { workspace } from './workspace.ts'
 import { printing } from './print.ts'
+import { drawCollection } from './collection.ts'
 import { drawTimeline } from './timeline.ts'
 import { acaHeights, profileHeights } from './products.ts'
 import * as T from 'three'
@@ -17,7 +18,7 @@ function capGeometry(w: number, h: number, space: boolean, profile: Build['profi
     uv: number[] = [],
     faces: number[] = []
   const spherical = !['cherry', 'oem', 'aca'].includes(profile)
-  const sculpt = ['dsa', 'xda'].includes(profile) ? 0 : row - 2
+  const sculpt = ['dsa', 'xda', 'mog', 'mao'].includes(profile) ? 0 : row - 2
   const height =
     profile === 'aca' ? acaHeights[row] / pitch : profileHeights[profile] + Math.abs(sculpt) * 0.028
   const steps = 8,
@@ -129,6 +130,7 @@ function legend(key: Key, face: ReturnType<typeof printing>, mode: Build['legend
         'Arial, sans-serif'
       g.fillText(text, x, y, w - 66)
     }
+    if (face.theme && drawCollection(g, key, face.theme, label, ink, w, h)) return
     if (face.timeline) return drawTimeline(g, key, label, w, h, shiftMarks[label])
     if (face.yeeti) {
       // Draw symbols at the scale of the cap instead of relying on platform arrow fonts.
@@ -601,7 +603,9 @@ export function createScene(
       const face = printing(b, key, paint)
       const { color } = face
       const side = new T.MeshStandardMaterial({
-        color: new T.Color(color).multiplyScalar(0.98),
+        color: new T.Color(b.profile === 'gk7' ? '#4b5865' : color).multiplyScalar(0.98),
+        transparent: b.profile === 'gk7',
+        opacity: b.profile === 'gk7' ? 0.64 : 1,
         // Avoid near-edge-on inner skirts winning individual MSAA samples over
         // the crown. Slope-scaled depth bias leaves the printed face untouched.
         polygonOffset: loaded(),

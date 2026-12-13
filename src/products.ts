@@ -1,6 +1,96 @@
 import { newSwitches } from './expansion.ts'
 // Retail photos load only after an explicit request. Source pages remain accessible if a host changes.
 export const photos: Record<string, { page: string; photo: string }> = {
+  psittacus: {
+    page: 'https://akkogear.eu/products/psittacus-keycap-set',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0609/5428/0135/files/PsittacusKeycapSet-3.jpg?v=1700121757',
+  },
+  bowmda: {
+    page: 'https://akkogear.eu/products/black-on-white-mda-keycap-set-227-key',
+    photo: 'https://cdn.shopify.com/s/files/1/0609/5428/0135/files/MDA-BOW-Keycap-Set.png?v=1691999985',
+  },
+  tangerine: {
+    page: 'https://akkogear.eu/products/lucky-tangerine-keycap-set-137-key',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Lucky-Tangerine-Keycap-Set.png?v=1743664189',
+  },
+  festive: {
+    page: 'https://akkogear.eu/products/christmas-fantasy-keycap-set-137-key',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Christmas-Fantasy-KeycapSet.png?v=1733891123',
+  },
+  siamese: {
+    page: 'https://akkogear.eu/products/siamese-cat-keycap-set-142-key',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-siamese-cat-keycap-set-142-key.png?v=1730367181',
+  },
+  buns: {
+    page: 'https://akkogear.eu/products/steamed-buns-keycap-set-144-key',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Steamed-Buns-Keycap-Set-144-key_44dafbdc-8d74-465a-ae17-b45bd0dbe555.png?v=1727689135',
+  },
+  melon: {
+    page: 'https://akkogear.eu/products/watermelon-keycap-set-138-key',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Watermelon-Keycap-Set.png?v=1724829630',
+  },
+  canned: {
+    page: 'https://akkogear.eu/products/akko-canned-pbt-keycaps-108-key',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Canned-PBT-Keycaps-108keys-0.jpg?v=1725447679',
+  },
+  bluecyr: {
+    page: 'https://akkogear.eu/products/blue-on-white-cyrillic-keycap-set-88-key',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Blue-on-White-Keycap-Set-_88-key_1.png?v=1769566328',
+  },
+  goldcyr: {
+    page: 'https://akkogear.eu/products/black-gold-cyrillic-keycap-set-98-key',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Black_Gold-Keycap-Set-_98-key_1.png?v=1769503892',
+  },
+  shinecyr: {
+    page: 'https://akkogear.eu/products/shine-through-black-keycap-set-61-key',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Shine-Through-Black-Keycap-Set-_61-key_1.png?v=1769571793',
+  },
+  pinkbow: {
+    page: 'https://www.yunzii.com/products/yunzii-pink-rainbow-keycap-set',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0509/3713/5273/files/GK7-_-_-_1_7579185d-7987-4e82-a0dc-b37dc3966f13.jpg?v=1692342186',
+  },
+  bluefade: {
+    page: 'https://www.yunzii.com/products/yunzii-gradient-blue-keycap-set',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0509/3713/5273/files/GK7-_-_-_1_e381e558-2e9e-4012-b7ca-7623d7743093.jpg?v=1692343016',
+  },
+  enchant: {
+    page: 'https://www.yunzii.com/products/yunzii-blue-enchantress-keycap-set',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0509/3713/5273/files/GK7-_-_-_1_a91d484b-0738-4ddb-8f0b-456cc453ac3e.jpg?v=1692342805',
+  },
+  neon: {
+    page: 'https://www.yunzii.com/products/yunzii-neon-keycap-set',
+    photo: 'https://cdn.shopify.com/s/files/1/0509/3713/5273/files/GK7-_-_1.jpg?v=1692342447',
+  },
+  jellyfish: {
+    page: 'https://www.yunzii.com/products/yunzii-jellyfish-keycap-set',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0509/3713/5273/files/GK7-_-_-_1_f6b50943-66cd-4a5a-96b2-f7c8ab19b599.jpg?v=1692245078',
+  },
+  fox: {
+    page: 'https://www.yunzii.com/products/yunzii-nine-tailed-fox-keycap-set',
+    photo: 'https://cdn.shopify.com/s/files/1/0509/3713/5273/files/GK7-_-_-_1.jpg?v=1692243858',
+  },
+  canvas: {
+    page: 'https://ymdkey.com/products/ymdk-comic-style-complete-full-set-keycaps-mixed-light-keycap-creative-interesting-pbt-cherry-profile-dye-sub-for-mx-mechanical-keyboard',
+    photo: 'https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_0878.jpg?v=1746583624',
+  },
+  commodore: {
+    page: 'https://ymdkey.com/products/ymdk-c64-commodore-theme-153-keycaps-cherry-profile-dye-sub',
+    photo: 'https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_9304.jpg?v=1729073812',
+  },
   timeline: {
     page: 'https://akkogear.eu/products/timeline-keycap-set-151-key',
     photo:
@@ -49,6 +139,25 @@ export const photos: Record<string, { page: string; photo: string }> = {
   },
 }
 export const retail = {
+  psittacus: ['Psittacus', '#313033', '#202022', '#b42a38', '#f2ebdc', '#f7ece3'],
+  bowmda: ['Black on White', '#f3f1ed', '#f7f6f4', '#252629', '#232526', '#292b2e'],
+  tangerine: ['Lucky Tangerine', '#ffdfaa', '#e7a776', '#bc3320', '#aa381d', '#fff5cf'],
+  festive: ['Christmas Fantasy', '#fdf5ed', '#138577', '#b52c28', '#a13126', '#fff4db'],
+  siamese: ['Siamese Cat', '#faf1e7', '#ac9587', '#876c61', '#775546', '#fff9e8'],
+  buns: ['Steamed Buns', '#fff9ef', '#f9f1e6', '#f7e5d4', '#bd8549', '#b07b49'],
+  melon: ['Watermelon', '#a3cf66', '#46a640', '#ec6464', '#fffae5', '#ffffff'],
+  canned: ['Canned Black', '#27282d', '#24252a', '#36373e', '#d1d2d5', '#c8c8d0'],
+  bluecyr: ['Blue on White Cyrillic', '#faf8f5', '#eeeef1', '#fdfdfb', '#27458a', '#244594'],
+  goldcyr: ['Black & Gold Cyrillic', '#333137', '#25252b', '#202126', '#f5bc49', '#f4bb4b'],
+  shinecyr: ['Shine-Through Black Cyrillic', '#292b31', '#22232a', '#25262c', '#e7edfa', '#e7edfa'],
+  pinkbow: ['Pink Rainbow', '#eebca9', '#9284b4', '#97c6ae', '#ffffff', '#ffffff'],
+  bluefade: ['Gradient Blue', '#4e899c', '#303746', '#75c3cb', '#f9fbff', '#ffffff'],
+  enchant: ['Blue Enchantress', '#829dc9', '#e2b1c8', '#73b3d3', '#ffffff', '#ffffff'],
+  neon: ['Neon', '#45887d', '#303440', '#cd5140', '#ffffff', '#ffffff'],
+  jellyfish: ['Jellyfish', '#1686a7', '#273442', '#0ba2cb', '#ffffff', '#ffffff'],
+  fox: ['Nine-Tailed Fox', '#b92d39', '#282737', '#d34036', '#f5c370', '#eec584'],
+  canvas: ['Comics Canvas', '#f7f4ed', '#efefee', '#d53733', '#282532', '#262735'],
+  commodore: ['C64 R2', '#ebe1d2', '#d6cbbf', '#c6b5a3', '#2d2729', '#332e2b'],
   yeeti: ['Yeeti', '#dbe2e7', '#728ea8', '#acc8da', '#384d70', '#fbffff'],
   olivia: ['Olivia', '#f5eee7', '#333039', '#eeb6ab', '#3b343a', '#efb2a8'],
   botanical: ['Botanical', '#e1e5de', '#305450', '#8bad99', '#38605b', '#bcd6c9'],
@@ -70,6 +179,10 @@ export const profiles = {
   asa: 'ASA',
   asalow: 'ASA Low',
   xda: 'XDA',
+  mda: 'MDA',
+  mog: 'MOG',
+  mao: 'MAO',
+  gk7: 'GK7',
 }
 export type Profile = keyof typeof profiles
 export const profileHeights: Record<Profile, number> = {
@@ -81,9 +194,23 @@ export const profileHeights: Record<Profile, number> = {
   asa: 0.554,
   asalow: 0.43,
   xda: 0.38,
+  mda: 9.4 / 19.05,
+  mog: 10.85 / 19.05,
+  mao: 9.8 / 19.05,
+  gk7: 9 / 19.05,
 }
 export const acaHeights = [12.31, 10.2, 8.43, 7.5, 8.71, 8.71]
 export function setInfo(id: string): { brand: string; profile: Profile; material: 'pbt' | 'abs' } {
+  if (['psittacus', 'canned'].includes(id)) return { brand: 'Akko', profile: 'cherry', material: 'pbt' }
+  if (['canvas', 'commodore'].includes(id)) return { brand: 'YMDK', profile: 'cherry', material: 'pbt' }
+  if (['tangerine', 'festive', 'buns', 'melon'].includes(id))
+    return { brand: 'Akko', profile: 'mog', material: 'pbt' }
+  if (['siamese'].includes(id)) return { brand: 'Akko', profile: 'mao', material: 'pbt' }
+  if (['bowmda'].includes(id)) return { brand: 'Akko', profile: 'mda', material: 'pbt' }
+  if (['bluecyr', 'goldcyr'].includes(id)) return { brand: 'Akko', profile: 'asa', material: 'pbt' }
+  if (['shinecyr'].includes(id)) return { brand: 'Akko', profile: 'oem', material: 'pbt' }
+  if (['pinkbow', 'bluefade', 'enchant', 'neon', 'jellyfish', 'fox'].includes(id))
+    return { brand: 'YUNZII', profile: 'gk7', material: 'pbt' }
   if (id === 'timeline') return { brand: 'Akko', profile: 'aca', material: 'pbt' }
   if (id === 'pink') return { brand: 'Akko', profile: 'asalow', material: 'pbt' }
   if (id === 'nine') return { brand: 'ePBT', profile: 'cherry', material: 'pbt' }
@@ -106,6 +233,72 @@ function kit(
   return { name, brand, layout, rim, shell, weight, accent, detail }
 }
 export const kits = {
+  neo60core: kit(
+    'Neo60 Core',
+    'Neo Studio',
+    'compact',
+    'slim',
+    '#00666a',
+    '#bc8050',
+    '#c39c57',
+    'Core · O-ring',
+  ),
+  neo75cu: kit(
+    'Neo75 Cu',
+    'Neo Studio',
+    'function',
+    'slim',
+    '#c3c5c7',
+    '#b6b5b4',
+    '#c68561',
+    'Cu · Compass',
+  ),
+  impact: kit(
+    'Impact 80',
+    'PMOKEY',
+    'tenkeyless',
+    'round',
+    '#20212a',
+    '#222431',
+    '#c39c57',
+    'Light strip',
+  ),
+  aurora: kit(
+    'Aurora 80',
+    'PMOKEY',
+    'tenkeyless',
+    'round',
+    '#92cdea',
+    '#bbc5cf',
+    '#c39c57',
+    'Mirror rail',
+  ),
+  m1v5: kit(
+    'M1 V5 VIA',
+    'MonsGeek',
+    'function',
+    'classic',
+    '#f4f3f2',
+    '#f4f3f2',
+    '#c39c57',
+    'US · Knob',
+  ),
+  wd75: kit('WD75 V2', 'Womier', 'function', 'round', '#865339', '#714832', '#c39c57', 'Solid walnut'),
+  al75: kit('AL75', 'YUNZII', 'function', 'block', '#c8c9cd', '#bebfc3', '#c39c57', 'Gold badge'),
+  sk71: kit('SK71 Pro', 'Womier', 'function', 'block', '#24232b', '#d9dce2', '#c39c57', 'Display'),
+  v1tray: kit('60% V1', 'YMDK', 'compact', 'block', '#202127', '#24242a', '#c39c57', 'GH60 · Tray'),
+  hollow: kit('Hollow60 V3', 'YMDK', 'compact', 'slim', '#f2f3f4', '#ecebee', '#c39c57', 'GH60 · Truss'),
+  d0110: kit('M0110 D0110', 'YMDK', 'compact', 'wide', '#ded3b4', '#decfb2', '#c39c57', 'Retro · 7u'),
+  zen65: kit(
+    'Zen65 Ultra',
+    'WOBKEY',
+    'arrow',
+    'block',
+    '#f4eedd',
+    '#e4dbbd',
+    '#c39c57',
+    'Ultra · Nameplate',
+  ),
   rainy: kit(
     'Rainy75',
     'WOBKEY',

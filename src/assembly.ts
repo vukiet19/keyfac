@@ -95,6 +95,16 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     casing.transparent = true
   }
   function place(group: T.Group, geometry: T.BufferGeometry, mat: T.Material, y: number, x = 0, z = 0) {
+    if (mat === casing && b.case === 'wood' && !geometry.hasAttribute('uv')) {
+      const { position: p, normal: n } = geometry.attributes,
+        uv = []
+      for (let i = 0; i < p.count; i++)
+        uv.push(
+          (Math.abs(n.getX(i)) > 0.65 ? p.getZ(i) : p.getX(i)) / 12,
+          (Math.abs(n.getY(i)) > 0.65 ? p.getZ(i) : p.getY(i)) / 3,
+        )
+      geometry.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
+    }
     const obj = new T.Mesh(geometry, mat)
     obj.position.set(x, y, z)
     obj.castShadow = obj.receiveShadow = true
@@ -155,24 +165,34 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
   back.matrixAutoUpdate = false
   back.matrix.set(1, 0, 0, 0, 0, 1, slope, (-d / 2) * slope, 0, 0, 1, 0, 0, 0, 0, 1)
   body.add(back)
-  const pipe = finish(b.lighting === 'glow' ? b.light : black)
+  const lit = ['sk71', 'impact', 'aurora'].includes(b.kit)
+  const pipe = finish(lit ? '#82cee8' : b.lighting === 'glow' ? b.light : black)
+  if (lit) {
+    pipe.emissive.set('#419bbe')
+    pipe.emissiveIntensity = 0.7
+  }
   if (b.lighting === 'glow') {
     pipe.emissive.set(b.light)
     pipe.emissiveIntensity = 1.25
   }
-  place(body, panel(w - 0.17, d - 0.16, 0.05, radius), pipe, 0.294)
+  place(
+    body,
+    panel(w - (lit ? 0.04 : 0.17), d - (lit ? 0.04 : 0.16), lit ? 0.09 : 0.05, radius),
+    pipe,
+    0.294,
+  )
   if (!modeled) {
     const opening = () => [cutout(0, 0, board.width + 0.104, board.height + 0.104)]
     place(body, panel(w - 0.075, d - 0.075, 0.265, radius, opening(), 0.043), casing, 0.393)
     place(body, panel(w - 0.04, d - 0.04, 0.042, radius, opening(), 0.016), casing, 0.684)
   }
   // Knob editions occupy the final key position on the function row.
-  if (b.kit === 'm1w' || b.kit === 'zoom') {
+  if (b.kit === 'm1v5' || b.kit === 'm1w' || b.kit === 'zoom') {
     const native = b.layout === 'function'
     const x = native ? board.width / 2 - 0.5 : w / 2 - 0.22,
       z = native ? -board.height / 2 + 0.5 : -d / 2 + 0.24
     const r = native ? 0.398 : 0.19
-    const dial = b.kit === 'zoom' ? '#edbb82' : '#747175'
+    const dial = b.kit === 'm1v5' ? shell : b.kit === 'zoom' ? '#edbb82' : '#747175'
     place(body, new T.CylinderGeometry(r + 0.04, r + 0.04, 0.12, 36), finish(black), 0.735, x, z)
     place(body, new T.CylinderGeometry(r, r, 0.54, 36), finish(dial, 0.64, 0.29), 1.07, x, z)
     for (let i = 0; i < 24; i++)
@@ -197,7 +217,8 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
   // Mill the upper frame around the actual matrix, including arrow and F-row blockers.
   if (b.kit !== 'custom') {
     const rects = board.keys.map(({ x, y, w, h }) => ({ x, y, w, h }))
-    if (b.kit === 'm1w' || b.kit === 'zoom') rects.push({ x: 15, y: 0, w: 1, h: 1 })
+    if (b.kit === 'm1v5' || b.kit === 'm1w' || b.kit === 'zoom')
+      rects.push({ x: board.width - 1, y: 0, w: 1, h: 1 })
     const ys = [...new Set(rects.flatMap((k) => [k.y, k.y + k.h]))].sort((a, c) => a - c)
     for (let i = 1; i < ys.length; i++) {
       const a = ys[i - 1],
@@ -239,8 +260,124 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
       finish(col, 0.44),
       y,
     )
+  function stamp(text: string, width: number, depth: number, y: number, z: number, color: string) {
+    const canvas = document.createElement('canvas')
+    canvas.width = 512
+    canvas.height = Math.round((512 * depth) / width)
+    const ctx = canvas.getContext('2d')!
+    ctx.font = '700 ' + Math.round(canvas.height * 0.76) + 'px Arial'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillStyle = color
+    ctx.fillText(text, 256, canvas.height / 2, 490)
+    const map = new T.CanvasTexture(canvas)
+    map.colorSpace = T.SRGBColorSpace
+    const tag = place(
+      back,
+      new T.PlaneGeometry(width, depth),
+      new T.MeshStandardMaterial({ map, transparent: true, depthWrite: false }),
+      y,
+      0,
+      z,
+    )
+    tag.rotation.x = Math.PI / 2
+    tag.rotateZ(Math.PI)
+  }
   const kit = b.kit
-  if (kit === 'rainy') {
+  const right = board.width / 2 - 0.5,
+    top = -board.height / 2 + 0.5
+  if (kit === 'neo75cu') {
+    weight(w - 0.57, d * 0.44, -d * 0.235)
+    disc(0.92, 0, 0, b.weight, -0.048)
+    disc(0.76, 0, 0, b.inlay, -0.076)
+    disc(0.069, 0, 0, black, -0.102)
+    box(body, 0.94, 0.14, 0.94, right, 0.82, top, b.inlay, 0.1, 0.76)
+    for (const [r, tint, y] of [
+      [0.36, black, 0.92],
+      [0.31, b.inlay, 0.95],
+      [0.07, black, 1],
+    ] as const)
+      place(body, new T.CylinderGeometry(r, r, 0.055, 48), finish(tint, 0.78), y, right, top)
+    box(body, 0.51, 0.025, 0.055, right, 0.99, top, '#f3d587').rotation.y = -0.82
+  } else if (kit === 'neo60core') {
+    weight(w - 1, d - 0.95)
+    place(back, new T.TorusGeometry(0.62, 0.024, 8, 54), finish('#936e3d'), -0.046).rotation.x =
+      Math.PI / 2
+    box(back, 0.05, 0.02, 1.5, 0, -0.06, 0, shell)
+  } else if (kit === 'sk71') {
+    weight(w - 0.75, d * 0.43, -d * 0.215)
+    box(body, 1.98, 0.13, 0.94, right - 0.5, 0.81, top, black, 0.1)
+    for (let i = 0; i < 11; i++)
+      box(
+        body,
+        0.1,
+        0.016,
+        0.12 + 0.16 * Math.cos(i * 0.63) ** 2,
+        right - 1.25 + i * 0.15,
+        0.884,
+        top,
+        '#cbf3ff',
+      )
+    for (let i = 0; i < 3; i++)
+      box(body, 0.085, 0.04, 0.32, right + 0.18 * (i - 1), 0.8, top + 4.25, '#83858c').rotation.y = -0.6
+  } else if (kit === 'al75') {
+    box(body, 0.95, 0.19, 0.95, right, 0.83, top + 4.25, b.inlay, 0.09, 0.71)
+    box(body, 0.77, 0.03, 0.09, right, 0.937, top + 4.25, '#fff0be').rotation.y = 0.55
+    box(body, 0.068, 0.09, 0.71, 4.75, 0.805, top + 5.25, '#8affda')
+  } else if (kit === 'zen65') {
+    const plate = weight(w - 0.86, d * 0.64, -0.08)
+    const p = plate.geometry.attributes.position
+    for (let i = 0; i < p.count; i++)
+      if (p.getZ(i) > 0) p.setZ(i, p.getZ(i) - 0.075 * Math.abs(p.getX(i)))
+    plate.geometry.computeVertexNormals()
+    box(back, 2.5, 0.06, 1.31, 0, -0.043, 0, shell, 0.12)
+    box(back, 2.25, 0.064, 1.06, 0, -0.092, 0, shell === '#f4eedd' ? '#cc2e29' : black, 0.09)
+    stamp('W O B   L A B', 1.95, 0.48, -0.13, 0, '#fff8ed')
+    box(body, 0.88, 0.16, 0.88, right, 0.81, top + 3, b.inlay, 0.07, 0.65)
+    box(body, 0.57, 0.024, 0.068, right, 0.899, top + 3, black).rotation.y = -0.73
+  } else if (kit === 'aurora') {
+    weight(w - 1.66, d * 0.34, -d * 0.208)
+    box(back, 2.45, 0.06, 0.59, 0, -0.044, 1, '#c92d37', 0.085)
+    stamp('A U R O R A', 2, 0.38, -0.08, 1, '#fff7ed')
+    place(body, new T.CylinderGeometry(0.18, 0.18, 0.065, 32), finish('#9ee5ed'), 0.816, right, -0.22)
+  } else if (kit === 'impact' || kit === 'd0110') {
+    box(back, 2.95, 0.046, 1.13, 0, -0.04, 0, kit === 'impact' ? black : '#e8e8dc', 0.07)
+    for (let i = 0; i < 24; i++)
+      box(
+        back,
+        0.02 + 0.017 * (i % 3),
+        0.016,
+        0.35,
+        i * 0.07 - 0.81,
+        -0.073,
+        0,
+        kit === 'impact' ? '#92959d' : black,
+      )
+    for (const sign of [-1, 1]) {
+      const x = sign * (w / 2 - 1.93)
+      box(back, 1.56, 0.05, 1.28, x, -0.04, -d / 2 + 1.12, black, 0.09)
+      box(back, 1.38, 0.051, 1.1, x, -0.079, -d / 2 + 1.12, shell, 0.09)
+    }
+    if (kit === 'impact') box(body, 1.06, 0.088, 0.125, right - 0.07, 0.79, -0.21, '#a0edfb')
+    else
+      box(
+        body,
+        0.62,
+        0.09,
+        0.62,
+        0.5 - board.width / 2,
+        0.8,
+        board.height / 2 - 0.5,
+        b.inlay,
+        0.08,
+        0.66,
+      )
+  } else if (kit === 'v1tray') {
+    for (const sign of [-1, 1]) {
+      box(body, 0.026, 0.17, 1.47, (sign * w) / 2, 0.51, -d / 2 + 1.14, black, 0.015)
+      box(back, 0.07, 0.03, 1.02, sign * 0.22, -0.012, 0, '#72737a').rotation.y = sign * 0.43
+    }
+  } else if (kit === 'rainy') {
     const plate = weight(w - 1.62, d * 0.43, -d * 0.126)
     if (choice?.glass === 'mirror') {
       plate.material.dispose()
@@ -522,50 +659,81 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
         0.2,
       ).rotation.y = -0.39
   }
-  for (const sx of [-1, 1])
-    for (const sz of [-1, 1]) {
-      const x = sx * (w / 2 - 0.86),
-        z = sz * (d / 2 - 0.42)
-      box(
-        back,
-        cu
-          ? kit === 'neo80cu'
-            ? 0.31
-            : 0.56
-          : kit === 'tofu40'
-            ? w * 0.36
-            : kit === 'neo65'
-              ? 0.28
-              : 0.93,
-        0.168,
-        0.274,
-        kit === 'tofu40' ? sx * w * 0.25 : x,
-        -0.034,
-        z,
-        black,
-        0.085,
-      )
-      if (!cu && !['neo65', 'neo80', 'rainy', 'nut', 'tofu40'].includes(kit)) {
-        place(
+  if (['v1tray', 'sk71'].includes(kit)) {
+    for (const sign of [-1, 1])
+      box(back, w - 1.45, 0.168, 0.23, 0, -0.045, sign * (d / 2 - 0.52), black, 0.085)
+  } else
+    for (const sx of [-1, 1])
+      for (const sz of [-1, 1]) {
+        const x = sx * (w / 2 - 0.86),
+          z = sz * (d / 2 - 0.42)
+        box(
           back,
-          new T.CylinderGeometry(0.092, 0.092, 0.04, 20),
-          finish('#87868a', 0.65),
-          0.008,
-          sx * (w / 2 - 0.48),
-          z * 0.76,
+          cu
+            ? kit === 'neo80cu'
+              ? 0.31
+              : 0.56
+            : kit === 'tofu40'
+              ? w * 0.36
+              : kit === 'aurora' || kit === 'zen65' || kit === 'neo60core'
+                ? 0.29
+                : kit === 'wd75' || kit === 'al75' || kit === 'm1v5'
+                  ? 1.63
+                  : kit === 'neo65'
+                    ? 0.28
+                    : 0.93,
+          0.168,
+          0.274,
+          kit === 'tofu40'
+            ? sx * w * 0.25
+            : ['wd75', 'm1v5', 'al75'].includes(kit)
+              ? sx * (w / 2 - 1.4)
+              : x,
+          -0.034,
+          z,
+          black,
+          0.085,
         )
-        place(
-          back,
-          new T.CylinderGeometry(0.047, 0.047, 0.052, 6),
-          finish(black),
-          0.001,
-          sx * (w / 2 - 0.48),
-          z * 0.76,
-        )
+        if (
+          !cu &&
+          ![
+            'neo65',
+            'neo80',
+            'rainy',
+            'nut',
+            'tofu40',
+            'wd75',
+            'm1v5',
+            'zen65',
+            'neo60core',
+            'aurora',
+          ].includes(kit)
+        ) {
+          place(
+            back,
+            new T.CylinderGeometry(0.092, 0.092, 0.04, 20),
+            finish('#87868a', 0.65),
+            0.008,
+            sx * (w / 2 - 0.48),
+            z * 0.76,
+          )
+          place(
+            back,
+            new T.CylinderGeometry(0.047, 0.047, 0.052, 6),
+            finish(black),
+            0.001,
+            sx * (w / 2 - 0.48),
+            z * 0.76,
+          )
+        }
       }
-    }
   // Port bezel, metal socket, recessed insulator, contact tongue.
-  const lowPort = cu || kit === 'nut'
+  const lowPort = cu || ['nut', 'zen65', 'neo60core', 'sk71', 'aurora'].includes(kit)
+  if (['al75', 'impact', 'wd75'].includes(kit))
+    for (const sign of [-1, 1]) {
+      box(body, 0.58, 0.25, 0.055, port + sign * 0.98, 0.505, -d / 2, black, 0.026)
+      box(body, 0.28, 0.16, 0.085, port + sign * 1.05, 0.505, -d / 2 - 0.029, '#68686b', 0.027)
+    }
   const edge = -d / 2 + (lowPort ? 0.083 : 0)
   if (modeled) {
     const y = (lowPort ? 0.2 : 9.65) / pitch

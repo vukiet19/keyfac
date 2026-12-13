@@ -23,6 +23,72 @@ const copper = (names: string[]) => names.map((name) => ({ name, shell: colors[n
 const solid = (name: string, shell: string, weight?: string) => ({ name, shell, weight })
 const mirror = '#c3c7d1'
 const entries: Record<string, Omit<Finish, 'id'>[]> = {
+  neo60core: [
+    solid('Anodized Teal', '#00666a', '#bc8050'),
+    solid('Anodized Grey-gold', '#998476', '#d3b374'),
+    solid('Anodized Silver', '#c3c5c7', '#d4bc86'),
+    solid('Spray-coated Nebula', '#24212f', '#c28048'),
+  ],
+  neo75cu: [
+    solid('Anodized Silver', '#c3c5c7', '#b6b5b4'),
+    solid('Anodized Black', '#27282e', '#27282e'),
+    solid('Anodized Burgundy', '#761833', '#761833'),
+    solid('Anodized Green', '#234637', '#234637'),
+    solid('Anodized Grey', '#53555b', '#53555b'),
+    solid('Anodized Purple', '#50376d', '#50376d'),
+    solid('Anodized Grey-gold', '#998476', '#998476'),
+    solid('Anodized Navy', '#173456', '#173456'),
+  ],
+  impact: [
+    solid('Ultra Black', '#20212a', '#222431'),
+    solid('Pro Sunset', '#fff0eb', '#e3b8a8'),
+    solid('Pro Forest', '#d7dfb5', '#b2ba95'),
+    solid('Standard Mist', '#e0e3ea', '#becbd9'),
+  ],
+  aurora: [
+    solid('Ultra Blue', '#92cdea', '#bbc5cf'),
+    solid('Ultra Purple', '#d9b4eb', '#c4bdd5'),
+    solid('Pro Black', '#222329', '#91908a'),
+    solid('Pro Silver', '#d5d6dc', '#b7bac1'),
+    solid('Pro Warm Silver', '#e4c8c1', '#546da2'),
+  ],
+  m1v5: [solid('White', '#f4f3f2', '#f4f3f2'), solid('Black', '#24242a', '#24242a')],
+  wd75: [solid('Walnut', '#865339', '#714832')],
+  al75: [solid('Silver', '#c8c9cd', '#bebfc3'), solid('Black', '#26272c', '#26272c')],
+  sk71: [
+    solid('Black', '#24232b', '#d9dce2'),
+    solid('White', '#eeedeb', '#454549'),
+    solid('Silver Gray', '#7d8389', '#9a9fa6'),
+    solid('Desert', '#b0a08b', '#857f77'),
+  ],
+  v1tray: [
+    solid('Anodized Black', '#202127', '#24242a'),
+    solid('Anodized Purple', '#b683c1', '#b683c1'),
+    solid('Anodized Red', '#ab2422', '#ab2422'),
+    solid('Electrophoresis Green', '#50c8bb', '#50c8bb'),
+    solid('Electrophoresis White', '#f1efee', '#f1efee'),
+    solid('Electrophoresis Pink', '#edd1d4', '#edd1d4'),
+  ],
+  hollow: [
+    solid('Electrophoresis White', '#f2f3f4', '#ecebee'),
+    solid('Anodized Black', '#26262b', '#26262b'),
+    solid('Anodized Red', '#a62822', '#a62822'),
+    solid('Electrophoresis Peach Blossom Pink', '#e6afa6', '#e6afa6'),
+  ],
+  d0110: [solid('Beige', '#ded3b4', '#decfb2'), solid('Black', '#28272e', '#28272e')],
+  zen65: [
+    solid('Ultra White Gold', '#f4eedd', '#e4dbbd'),
+    solid('Ultra Black', '#22232a', '#d0a083'),
+    solid('Ultra Silver', '#c5c7cd', '#c3c6ce'),
+    solid('Ultra Warm Silver', '#b3a29d', '#cfa69e'),
+    solid('Ultra Red', '#b52b36', '#e4af89'),
+    solid('Ultra Pink Gold', '#edbac6', '#e7ddc7'),
+  ],
+  tofu40: [
+    solid('Silver', '#b0bac7'),
+    solid('Purple', '#8278ab', '#b9bcca'),
+    solid('White', '#f4f2ec', '#efede6'),
+  ],
   nut: [
     solid('Electrophoresis White', '#e6e4dd', '#b4a899'),
     solid('Electrophoresis Creamy White', '#eee1cd', '#b4a899'),
