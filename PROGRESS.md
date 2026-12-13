@@ -1,6 +1,8 @@
 # Keyfac progress
 
-Updated 2026-12-13 · M22 surveyed · M23 partial · M24 desktop comparison complete
+Updated 2026-12-13 · M25 catalog expansion complete · Physical checks remain open
+
+**Live catalog** · 25 case studies, 30 retail keycap sets and 60 switches. The M21 baseline was 10, 10 and 30. Additions total **15/15 kits, 20/20 sets and 30/30 switches**. There are 120 finish records on 22 kits including defaults. The other three kits have their original fixed appearance. [Browse the source review](SOURCING.md).
 
 ## Context
 
@@ -125,21 +127,24 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - NUT65 shipped as e14022a. M24 · Reproduced software-only numpad streaks and isolated MSAA sensitivity. Added wall depth bias and retained the acrylic internals at all viewing angles. [Recorded the two actual renderers, captures and controls](VERIFICATION.md#m23-and-m24--13-december-2026). Production build, surface captures and the inspection and fallback suite passed after the fix.
 
-## Remaining work
-
-- M23 · Added **3/15 kits, 1/20 keycap sets and 30/30 switches**. Live totals are 13 kits, 11 retail sets and 60 switches. There are 52 enabled finishes on seven models, including each default. The [source queue](SOURCING.md) identifies the missing surfaces for 12 kits and 19 sets. Prioritize rear ports and assembled bottom plates, then loose-cap rotations and kitting sheets. Never promote on the strength of a video title.
-- Finish coverage · Complete original M1W, Tofu40, Neo65, Neo80, Zoom75 and Lucky75. Resolve the three additional NUT65 options, Neo80 Cu Retro White and further Redux variants before activation. Require a model-specific image for every finish.
-- M21 · Follow [variant records](VARIANTS.md) for physical comparisons. Confirm Lucky75 identity, exact mold revisions, port heights, weight artwork, lettering and calibrated color. No physical sign-offs.
-- M24 · Some isolated dark pixels remain on software WebGL. Check other GPUs and scales. A physical phone is still needed for frame timing and thermal checks. Continue [recording and latency validation](VERIFICATION.md) separately.
-
 ## M25 · 13 December 2026
 
-- Resumed from 9a34485 with a clean main branch. The remaining minimum is 12 distinct kits and 19 distinct keycap sets. Reopened the manufacturer galleries, dimension drawings and shop photos. Incomplete colors can stay on hold individually. A missing surface still blocks the model.
+- Resumed from 9a34485 with a clean main branch. The remaining minimum at handover was 12 distinct kits and 19 distinct keycap sets. Reopened the manufacturer galleries, dimension drawings and shop photos. Incomplete colors can stay on hold individually. A missing surface still blocks the model.
 
 - Reviewed 19 additional sets from Akko, YUNZII and YMDK, including loose-cap photographs and manufacturer sections. Filed links in the [review register](evidence/review.json). No new releases at this checkpoint.
 
-- Stored six views for 12 additional case studies and Tofu40, including underside and port references, in the [case register](SOURCING.md#m25--case-review-13-december-2026). WD75 V2 has a single documented walnut enclosure across multiple keycap editions. The research minimum is met. Implementation and release checks follow.
+- Stored six views for 12 additional case studies and Tofu40, including underside and port references, in the [case register](SOURCING.md#m25--case-review-13-december-2026). WD75 V2 has a single documented walnut enclosure across multiple keycap editions. This completed the research stage.
 
-- Implemented the 12 kits and 19 retail sets. Added GK7, MAO, MDA and MOG, dual-script legends, row and column color maps, illustrated crowns and translucent GK7 walls. Added 51 finish records, including three Tofu40 choices. Rebuilt the library and 31 local previews. Corrected the D0110 port depth, the Zen65 badge position, truss junctions and foot placement after inspection. Build, GLB validation and offline catalog checks passed. Browser expansion checks are in progress.
+- Implemented the 12 kits and 19 retail sets. Added GK7, MAO, MDA and MOG, dual-script legends, row and column color maps, illustrated crowns and translucent GK7 walls. Added 51 finish records, including three Tofu40 choices. Rebuilt the library and 31 local previews. Corrected the D0110 port depth, the Zen65 badge position, truss junctions and foot placement after inspection. Build, GLB validation and offline catalog checks passed. The browser runs are recorded below.
 
-- Expansion passed for 20 finish groups. Inspected two more original revisions and recorded 13 Neo65 and four Zoom75 finishes ahead of integration. Keep unconfirmed combinations offline.
+- Expansion passed for 20 finish groups. Inspected two more original revisions and recorded 13 Neo65 and four Zoom75 finishes ahead of integration.
+
+- Integrated the additional finishes and matched the Essential gold weight and dial. Ran the full browser suite, including 22 finish groups, representative new caps, offline navigation, kit locks, phone widths, 18 dock openings, WebGL inspection and fallback. Validated 133 WebP previews, 115 product records and 114 GLB parts. See [test conditions and benchmark](VERIFICATION.md#m25--13-december-2026).
+
+- Added the Adapted label for limited kit sheets on other layouts. The final production build and expansion run on D3D11 passed. The standalone benchmark exported [raw intervals](evidence/render/m25-frames.json). Full assembly changes were the slowest path at 199.9 ms median in that desktop stress run.
+
+## Remaining verification
+
+- M21 · Compare against physical samples using [the design protocol](DESIGN-AUDIT.md). Dimensions without drawings, legends, artwork, socket details and display colors are estimates. Exact weight engravings, molds, calibrated colors and retail fit outside photographed key counts remain unverified.
+- Individual finish holds · Original M1W lacks a confirmed assembled bottom. Original Neo80 lacks a clear exterior socket view. Lucky75 remains provisional without a reliable manufacturer and revision match. Keep unpaired NUT65, Neo80 Cu, Redux and other colors out until independently identifiable. The initial candidate queue is historical. Unverified designs do not count toward the release.
+- M24 · Desktop hardware and software comparisons passed the interaction checks. Minor edge differences remain on software WebGL. [Frame timing](http://127.0.0.1:5173/benchmark.html) is ready for an actual phone. Physical phone thermals, macOS Safari, listening tests and measured switch-to-audio loopback still require the equipment described in [verification](VERIFICATION.md).

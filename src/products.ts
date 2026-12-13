@@ -170,6 +170,15 @@ export const retail = {
   timeline: ['Timeline', '#f4e9d5', '#b05473', '#f29572', '#4e4039', '#fffbef'],
   retro: ['1976', '#eedfbd', '#744631', '#ee8a38', '#392e23', '#fff3d4'],
 }
+// These kits have a restricted sheet. Keep the preview available on other boards,
+// but label the projected keys as adaptations rather than implying physical fit.
+export function adaptedLayout(id: string, layout: string, kit: string) {
+  if (id === 'shinecyr') return layout !== 'compact' || kit === 'd0110'
+  if (id === 'canned') return layout !== 'full'
+  if (id === 'bluecyr') return layout !== 'tenkeyless'
+  if (id === 'goldcyr') return true // 98-key matrix is outside the current layout collection.
+  return false
+}
 export const profiles = {
   cherry: 'Cherry',
   oem: 'OEM',
@@ -374,7 +383,16 @@ export const kits = {
     '#c48560',
     'WK · Copper base',
   ),
-  zoom: kit('Zoom75', 'Meletrix', 'function', 'wide', '#dfb9c1', '#bb8692', '#f5d6b1', 'Brass dial'),
+  zoom: kit(
+    'Zoom75',
+    'Meletrix',
+    'function',
+    'wide',
+    '#dfb9c1',
+    '#bb8692',
+    '#f5d6b1',
+    'Essential · Gold dial',
+  ),
 }
 export const kitNames = {
   custom: 'Custom case',

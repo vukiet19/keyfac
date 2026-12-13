@@ -1,10 +1,10 @@
 # Source review · 13 December 2026
 
-The [review register](evidence/review.json) preserves links to individual images, the gallery page, inventory and the original 50 IDs. Count new products once per design. The first pass covers 15 additional kits, 20 cap sets and 52 switch candidates. After follow-up, three kits, one set and 30 switches have surface coverage for modeling. The other 12 kits, 19 cap sets and 22 switches stay in research. See [progress](PROGRESS.md) for actual release counts. No physical approvals.
+The [review register](evidence/review.json) preserves links to individual images, the gallery page, inventory and the original 50 IDs. Count new products once per design. The M21 baseline has 10 cases, 10 sets and 30 switches. Through M25 the app adds 15 cases, 20 sets and 30 switches. The original survey is retained below for traceability. See the two M25 sections for follow-ups and better documented substitutions. The [progress log](PROGRESS.md) separates visual studies from physical approvals.
 
 A surface can appear in a perspective view, a disassembly or a drawing. Look through the linked views together, including any detail links in the register. This establishes visible features only. Colors under different lighting, travel tolerances, scale, logos, mold revisions and sound need separate checks. No third-party images or audio from this search are bundled. A title or an uninspected video provides no angle credit.
 
-## Released finishes
+## Released finishes through M24
 
 | Case | Options | Fixed assembly |
 | --- | ---: | --- |
@@ -181,7 +181,9 @@ The new review covers 19 sets from three companies. Read the last column with th
 
 ## M25 · Case review, 13 December 2026
 
-See the [image register](evidence/review.json) for selector inventories and each enabled finish. A separately named edition with the same shell does not create a finish. Also checked [Core](https://www.rebultkeyboards.com/collections/neo60-core/products/neo60-core), [75 Cu](https://www.rebultkeyboards.com/products/neo75-cu) and the [Zen65 Ultra rear, side and tag](https://www.techradar.com/computing/keyboards/wobkey-zen-65-ultra). Tofu40 uses the [KBDfans drawing and color scenes](https://kbdfans.com/products/tofu40-diy-kit). Hold all unpaired colors and any additional combinations. YouTube and social search results did not supply additional verified angles. The original queue below or above remains a discovery log. Replacement designs fill the requested slots.
+There are now 120 finish entries for 22 kits, including defaults. M25 added 48 entries for the new kits and 20 across Tofu40, Neo65 and Zoom75. The original 52 are listed in the M24 table. M1W, Neo80 and Lucky75 retain their previous fixed appearance.
+
+See the [image register](evidence/review.json) for selector inventories and each enabled finish. A separately named edition with the same shell does not create a finish. Also checked [Core](https://www.rebultkeyboards.com/collections/neo60-core/products/neo60-core), [75 Cu](https://www.rebultkeyboards.com/products/neo75-cu) and the [Zen65 Ultra rear, side and tag](https://www.techradar.com/computing/keyboards/wobkey-zen-65-ultra). Tofu40 uses the [KBDfans drawing and color scenes](https://kbdfans.com/products/tofu40-diy-kit). Hold all unpaired colors and any additional combinations. YouTube and social search results did not supply additional verified angles. The earlier gallery index remains a discovery log. Replacement designs fill the requested slots.
 
 | Study | Colors | Observations |
 | --- | ---: | --- |

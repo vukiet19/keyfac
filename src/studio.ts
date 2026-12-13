@@ -14,7 +14,7 @@ import {
   type Item,
   type Section,
 } from './catalog.ts'
-import { kits, photos, setInfo, profiles, switchInfo } from './products.ts'
+import { adaptedLayout, kits, photos, setInfo, profiles, switchInfo } from './products.ts'
 import { thumbnail } from './thumbnail.ts'
 import './pages.css'
 import {
@@ -406,7 +406,10 @@ export function studio(
       theme: [
         profiles[b.profile],
         b.material.toUpperCase(),
-        ...(b.capMode === 'fixed' && b.profile !== setInfo(b.theme).profile ? ['Adapted'] : []),
+        ...(b.capMode === 'fixed' &&
+        (b.profile !== setInfo(b.theme).profile || adaptedLayout(b.theme, b.layout, b.kit))
+          ? ['Adapted']
+          : []),
       ].join(' · '),
       case: k
         ? layouts[b.layout] + ' · ' + (selectedFinish(b.kit, b.finish)?.name ?? k.detail)

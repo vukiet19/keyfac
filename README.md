@@ -24,8 +24,8 @@ Open **Parts** or choose **Browse all** in a quick menu. The six pages share a l
 | Page | Controls |
 | --- | --- |
 | [Switch](http://127.0.0.1:5173/#/switch) | Drag the switch to see its pins. Reset view returns to the board. Search 60 switches by name, brand, type, sound and source. Selecting one auditions a key. Six have their own recording banks and 54 are modeled from those banks. |
-| [Keycaps](http://127.0.0.1:5173/#/keycaps) | Explore eleven reference colorways and six original themes. Filter by brand or fixed profile edition. Choose **Custom keycaps** to edit Cherry, OEM, SA, DSA, ACA, ASA, ASA Low or XDA shape, legends, ABS or PBT, alphas, modifiers and accents. |
-| [Case](http://127.0.0.1:5173/#/case) | Browse 13 kit studies by brand and size. Choose a manufacturer finish on Rainy75 Standard, Wave75 Pro, Tofu60 Redux, Weikav NUT65 or the WK versions of Neo60 Cu, Neo65 Cu and Neo80 Cu. The color chips use estimates. See the [angle and finish review](SOURCING.md). A kit applies its native layout. Choose **Custom case** to edit material, rim, shell, rear weight and inlays. |
+| [Keycaps](http://127.0.0.1:5173/#/keycaps) | Explore 30 retail designs and six original themes. Filter by brand or fixed profile edition. Choose **Custom keycaps** to edit Cherry, OEM, SA, DSA, ACA, ASA, ASA Low, XDA, MOG, MAO, MDA or GK7 shape, legends, ABS or PBT, alphas, modifiers and accents. |
+| [Case](http://127.0.0.1:5173/#/case) | Browse 25 kit studies by brand and size. Choose from 120 documented finish entries across 22 models, counting each default once. WD75 V2 has a single walnut option. The color chips use estimates. See the [angle and finish review](SOURCING.md). A kit applies its native layout. Choose **Custom case** to edit material, rim, shell, rear weight and inlays. |
 | [Layout](http://127.0.0.1:5173/#/layout) | Compare 40%, 60%, 65%, 75%, TKL and full size. Choose Custom case to change size. M1W uses 82 keys and a dial. Zoom75 uses 80 keys and a dial. |
 | [Internals](http://127.0.0.1:5173/#/internals) | Inspect the exploded assembly. With Custom case, try six stacks or choose a plate, mount, PCB thickness and color, foam, pads, lining, tape, spring, stabilizers, wire and underglow. Sensors follow the switch. |
 | [Sound](http://127.0.0.1:5173/#/sound) | Compare six presets and adjust volume, lube, pitch, brightness, depth and gain. Mute and unmute from the header. |
@@ -62,7 +62,7 @@ The studio handles events in the active page. Browser storage holds settings and
 
 The [Blender build guide](scripts/blender/README.md) explains how to edit and regenerate the geometry with `npm run models`. Run `npm run models:check` to validate the GLB and [variant register](VARIANTS.md) without Blender. After a production build run `npm run test:inspection` on port 4185 for close-ups, input, asset reuse and fallback. Follow the [design audit](DESIGN-AUDIT.md) for physical comparison.
 
-`npm run render` regenerates 102 local WebP thumbnails in Chrome from the Three.js models. `npm run render -- case` refreshes only the enclosure renders. Adapted keycap cards use the base edition image. The interactive board shows the selected profile. `npm run test:fidelity` checks the WebGL buffer and placement across 18 dock openings on port 4181.
+`npm run render` regenerates 133 local WebP thumbnails in Chrome from the Three.js models. `npm run render -- case` refreshes only the enclosure renders. Adapted keycap cards use the base edition image. The interactive board shows the selected profile. `npm run test:fidelity` checks the WebGL buffer and placement across 18 dock openings on port 4181.
 
 `npm run check` checks types, all layouts, recording coverage and invalid build settings. After building, run `npm test` with Google Chrome installed. The Playwright suite starts a temporary preview server on port 4174 and saves screenshots in the ignored .audit directory. Set KEYFAC_BROWSER to msedge for a locally installed Edge browser.
 
@@ -79,3 +79,5 @@ Keyboard sounds from [Mechvibes](https://mechvibes.com) by Hai Nguyen, adapted u
 Audio files are committed. To regenerate them, install FFmpeg with ffprobe, connect to the internet and run `npm run sounds`. The importer uses a pinned source revision and validates the timing bounds before saving each manifest.
 
 Third-party notices accompany [Three.js](public/Three.js-LICENSE.txt), [Lucide](public/Lucide-LICENSE.txt), [Space Grotesk](public/Space-Grotesk-LICENSE.txt) and [Manrope](public/Manrope-LICENSE.txt).
+
+With the local dev server running, open [Frame timing](http://127.0.0.1:5173/benchmark.html) on the device being tested. Run the silent scene benchmark and save the individual frame intervals as JSON. It uses its own temporary builds and requires WebGL 2. See [verification](VERIFICATION.md) for the tested environment and interpretation.

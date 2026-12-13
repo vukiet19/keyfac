@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Frame timing · Keyfac</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 1120px;
+        background: #f6f5f1;
+        color: #242124;
+        font:
+          16px/1.5 'Manrope Variable',
+          sans-serif;
+        padding: 20px;
+      }
+      h1 {
+        letter-spacing: -0.04em;
+        font-size: clamp(25px, 5vw, 36px);
+        margin: 0;
+      }
+      p {
+        max-width: 70ch;
+      }
+      main {
+        height: clamp(200px, 43vh, 580px);
+        overflow: hidden;
+        border-radius: 14px;
+        background: #dcc2a9;
+      }
+      canvas {
+        display: block;
+      }
+      button,
+      a {
+        font: inherit;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      button {
+        background: #ab3912;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+      }
+      button:disabled {
+        opacity: 0.55;
+      }
+      a {
+        color: #913214;
+        margin-left: 18px;
+      }
+      table {
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+        width: 100%;
+        max-width: 650px;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 8px 2px;
+        border-bottom: 1px solid #ccc;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      small {
+        color: #655c55;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Keyfac frame timing</h1>
+    <p>
+      Keep this page visible. The test warms up the 3D scene, then measures browser frame intervals in
+      milliseconds. It runs silently and leaves your builds untouched.
+    </p>
+    <main></main>
+    <p id="status" role="status">Preparing the model library…</p>
+    <button id="start" disabled>Run test</button
+    ><a id="save" hidden download="keyfac-timing.json">Save results</a>
+    <p>
+      <small
+        >Record your device model, refresh rate, power mode and temperature separately. An emulated
+        screen cannot measure phone performance.</small
+      >
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Activity</th>
+          <th>Samples</th>
+          <th>p50</th>
+          <th>p95</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <script type="module" src="/src/benchmark.ts"></script>
+  </body>
+</html>

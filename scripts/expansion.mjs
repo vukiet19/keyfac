@@ -6,7 +6,9 @@ mkdirSync('.audit', { recursive: true })
 const server = await preview({ preview: { host: '127.0.0.1', port: 4187, strictPort: true } })
 const browser = await chromium.launch({
   channel: process.env.KEYFAC_BROWSER || 'chrome',
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  args: process.env.KEYFAC_NATIVE === '1'
+    ? ['--use-angle=d3d11']
+    : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
 })
 try {
   const page = await browser.newPage({ viewport: { width: 1400, height: 860 }, reducedMotion: 'reduce' })
@@ -37,6 +39,8 @@ try {
     hollow: 4,
     d0110: 2,
     zen65: 6,
+    neo65: 13,
+    zoom: 4,
     tofu40: 3,
     nut: 6,
     rainy: 5,
@@ -111,6 +115,24 @@ try {
   await page.goto(url + '#/layout')
   await choose('full')
   await page.goto(url + '#/keycaps')
+  for (const [id, profile] of Object.entries({
+    melon: 'mog',
+    siamese: 'mao',
+    bowmda: 'mda',
+    fox: 'gk7',
+    bluecyr: 'asa',
+    shinecyr: 'oem',
+    canvas: 'cherry',
+  })) {
+    await choose(id)
+    const selection = await state()
+    assert.equal(selection.profile, profile)
+    assert.equal(selection.capMode, 'fixed')
+    assert.equal(selection.theme, id)
+    if (id === 'shinecyr' || id === 'bluecyr')
+      assert.match(await page.locator('.selection').innerText(), /Adapted/)
+    await shot('collection-' + id)
+  }
   await choose('timeline')
   assert.equal((await state()).profile, 'aca')
   await view('Top view')

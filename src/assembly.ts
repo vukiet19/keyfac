@@ -192,7 +192,7 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     const x = native ? board.width / 2 - 0.5 : w / 2 - 0.22,
       z = native ? -board.height / 2 + 0.5 : -d / 2 + 0.24
     const r = native ? 0.398 : 0.19
-    const dial = b.kit === 'm1v5' ? shell : b.kit === 'zoom' ? '#edbb82' : '#747175'
+    const dial = b.kit === 'm1v5' ? shell : b.kit === 'zoom' ? b.weight : '#747175'
     place(body, new T.CylinderGeometry(r + 0.04, r + 0.04, 0.12, 36), finish(black), 0.735, x, z)
     place(body, new T.CylinderGeometry(r, r, 0.54, 36), finish(dial, 0.64, 0.29), 1.07, x, z)
     for (let i = 0; i < 24; i++)
@@ -576,10 +576,12 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     disc(0.49, 0, 0, b.weight, -0.064)
     disc(0.29, 0, 0, b.inlay, -0.08)
   } else if (kit === 'zoom') {
-    weight(w - 1.27, d - 1.24)
-    weight(w - 1.94, d - 1.86, 0, shell, -0.04)
-    disc(1, 0, 0, b.weight, -0.063)
-    disc(0.86, 0, 0, b.inlay, -0.084)
+    const glass = weight(w - 0.72, d - 0.68, 0, shell)
+    glass.material.dispose()
+    glass.material = finish(shell, 0.84, 0.13)
+    weight(w * 0.74, d * 0.39, 0, b.weight, -0.049)
+    disc(0.79, 0, 0, '#b28c53', -0.073)
+    disc(0.73, 0, 0, b.weight, -0.087)
     line(
       [
         [-0.42, -0.34],
@@ -587,9 +589,9 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
         [-0.41, 0.34],
         [0.42, 0.34],
       ],
-      b.weight,
+      '#ac884b',
       0.036,
-      -0.115,
+      -0.119,
     )
   } else if (kit === 'wave') {
     const z = -d * 0.185

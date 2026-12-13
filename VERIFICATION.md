@@ -70,3 +70,26 @@ The M12 build checked six layouts from 44 to 104 keys, plus 82-key M1W and Zoom7
 - Run `npm run test:surfaces` after building. Chrome on Windows at 1440 × 900, DPR 1 reported ANGLE Direct3D 11 on an NVIDIA GeForce RTX 5070 Laptop GPU and ANGLE Vulkan on SwiftShader. The script captures the same full-size Yeeti numpad and acrylic assembly on both. Check the adapter strings before treating the first run as a hardware result.
 - The initial software crop showed vertical streaks along the right of several numpad caps, most clearly on +. The hardware crop did not show the long lines. Changing the near plane and disabling received shadows individually left them visible. Disabling MSAA removed them at the cost of jagged silhouettes. A slope-dependent depth offset on the unprinted cap walls suppressed the long streaks while preserving antialiasing. A few isolated dark pixels remain in the software crop. Compare the [original software crop](evidence/render/software-before.png), [revised software crop](evidence/render/software-after.png) and [hardware crop](evidence/render/hardware.png).
 - At 0.725 and 0.715 radians the original acrylic assembly switched between a solid plane with hidden electronics and a perforated plate. Acrylic now uses the perforated plate and visible components throughout. The opaque optimization is unchanged. This check covers two desktop renderers. Mobile emulation cannot establish physical device frame times or end-to-end audio latency.
+
+## M25 · 13 December 2026
+
+The production check validates 115 product IDs, 133 local WebP thumbnails and nine recording banks. The Blender 5.2.3 export has 114 parts, 147,126 triangles and 2,653,460 bytes. The Khronos checker returned no errors or warnings. Check each physical layout against its key count, boundaries and intersection tests. The M0110 needed a deeper cutter behind its thick rim. The Zen65 Ultra has a badge above the right arrow. The final matrix has 66 keys. A second Hollow60 build corrected overlapping cutouts. The truss pattern, label artwork, internal stack, switch details and illustrated keycap art are simplified. Compare with [the product views](evidence/review.json) before using a study for physical fit or color decisions.
+
+- Ran the browser, workbench, compatibility, fidelity, inspection, catalog, expansion and surface suites during this update. Chrome checked 18 dock openings across 1440, 1280 and 375 CSS pixels. Inspection covered normal and missing GLB. The compatibility runs covered desktop Chromium, Firefox and WebKit, plus emulated iPhone 13 and Pixel 5. Browser audio outputs are software checks only.
+- Expansion exercised 22 finish groups, including the single walnut case, cross-kit resets and persisted colors. Reviewed the rendered catalog sheets and interactive captures for the illustrated and printed additions. The checks iterate the 104-key board for every fixed set and validate color and label types. This catches missing fields but cannot certify every legend. In the catalog, a restricted 61, 88, 98 or full-size sheet outside its intended family is labeled Adapted.
+- The Yeeti numpad was rechecked at 1440 × 900 with Direct3D 11 and SwiftShader. In a small area of the + key (crop coordinates 286,225, width 18, height 59), six software pixels had green below 210, versus five on hardware. Doubling the wall depth offset factor gave the same result. Retain the original factor. This is a local comparison, not a certification of every adapter or angle.
+
+### Frame intervals
+
+Run the dev server, open [Frame timing](http://127.0.0.1:5173/benchmark.html) and choose **Run test**. The harness uses a separate WebGL scene with the same desk, GLB and rendering code as the studio. It does not play audio, modify saved builds or transmit results. Keep the viewport and tab fixed. Use **Save results** to export per-frame intervals. On a test phone, record model, OS, refresh rate, power mode, battery and temperature before and after repeated runs.
+
+The [desktop sample](evidence/render/m25-frames.json) ran on Chrome 158 headless with the NVIDIA GeForce RTX 5070 Laptop GPU via ANGLE D3D11. The viewport was 1280 × 800 and the canvas was 1080 × 344 at DPR 1. A 60-frame warm-up precedes measurement. Values describe browser animation timestamps. They cannot establish GPU time, mobile thermals or switch-to-sound latency. Other work was running on this computer.
+
+| Scenario | Samples | p50 ms | p95 ms |
+| --- | ---: | ---: | ---: |
+| Orbit | 120 | 6.1 | 6.2 |
+| Simulated key travel | 120 | 6.1 | 6.2 |
+| Alternate Neo75 Cu and WD75 V2 with new caps each frame | 30 | 199.9 | 230.3 |
+| Exploded orbit | 120 | 6.1 | 6.2 |
+
+Full assembly changes take much longer than camera changes. The stress loop intentionally rebuilds on every frame. Investigate template reuse and texture caching before enabling continuous build scrubbing. No dedicated phone, physical reference boards, calibrated color samples, macOS Safari session or synchronized electrical and audio capture were available.

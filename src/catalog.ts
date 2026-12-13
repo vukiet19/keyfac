@@ -1,5 +1,5 @@
 import { defaults, layouts, makeBoard, switches, themes, voices, type Build } from './model.ts'
-import { kits, profiles, setInfo, switchInfo } from './products.ts'
+import { adaptedLayout, kits, profiles, setInfo, switchInfo } from './products.ts'
 export const routes = {
   case: 'case',
   switch: 'switch',
@@ -185,7 +185,7 @@ export function catalog(group: Section, b: Build, edition: Build['edition'] = 'o
         ...(Object.keys(themes) as Build['theme'][]).map((id) => {
           const k = setInfo(id),
             p = edition === 'original' ? k.profile : edition
-          const variant = p === k.profile ? '' : ' · Adapted'
+          const variant = p === k.profile && !adaptedLayout(id, b.layout, b.kit) ? '' : ' · Adapted'
           return {
             id: edition === 'original' ? id : id + '-' + edition,
             title: themes[id][0],

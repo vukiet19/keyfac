@@ -1,7 +1,7 @@
 import './review.mjs'
 import { catalog } from '../src/catalog.ts'
 import { printing } from '../src/print.ts'
-import { kits, profiles, retail, switchInfo } from '../src/products.ts'
+import { kits, profiles, retail, switchInfo, setInfo, photos } from '../src/products.ts'
 import { strict as assert } from 'node:assert'
 import { readFileSync, statSync } from 'node:fs'
 import {
@@ -103,6 +103,17 @@ for (const kit of Object.keys(kits)) {
             (a.x + a.w <= c.x || c.x + c.w <= a.x || a.y + a.h <= c.y || c.y + c.h <= a.y),
           kit + ' ' + a.code + ' ' + c.code,
         )
+  }
+}
+for (const theme of Object.keys(retail)) {
+  const b = parseBuild({ ...defaults, theme, edition: 'original', capMode: 'fixed' })
+  assert.equal(b.profile, setInfo(theme).profile)
+  assert.match(photos[theme].photo, /^https:\/\//)
+  for (const key of makeBoard('full').keys) {
+    const face = printing(b, key)
+    for (const hex of [face.color, face.ink])
+      assert.match(hex, /^#[a-f0-9]{6}$/i, theme + ' ' + key.code)
+    assert.equal(typeof face.label, 'string')
   }
 }
 for (const theme of Object.keys(retail))

@@ -23,6 +23,27 @@ const copper = (names: string[]) => names.map((name) => ({ name, shell: colors[n
 const solid = (name: string, shell: string, weight?: string) => ({ name, shell, weight })
 const mirror = '#c3c7d1'
 const entries: Record<string, Omit<Finish, 'id'>[]> = {
+  neo65: [
+    solid('Green', '#254746', '#c7a454'),
+    solid('Black', '#222329', '#c7a454'),
+    solid('Navy', '#0c3351', '#c7a454'),
+    solid('Purple', '#3a2c43', '#c7a454'),
+    solid('Red', '#802d2a', '#c7a454'),
+    solid('Silver', '#c5c5c6', '#c7a454'),
+    solid('Babyblue', '#9bb5c1', '#c7a454'),
+    solid('Champagne', '#b9a18b', '#c7a454'),
+    solid('Chestnut', '#785d56', '#c7a454'),
+    solid('Grey', '#545255', '#c7a454'),
+    solid('Spray-coated Cream', '#dac9ba', '#c7a454'),
+    solid('Spray-coated Retro White', '#b6b2ab', '#c7a454'),
+    solid('E-coated White', '#ecebee', '#c7a454'),
+  ],
+  zoom: [
+    solid('Blush Pink', '#dfb9c1', '#d4b477'),
+    solid('Black', '#25252b', '#d4b477'),
+    solid('GT Silver', '#b4b6b6', '#d4b477'),
+    solid('Orange', '#ec712a', '#d4b477'),
+  ],
   neo60core: [
     solid('Anodized Teal', '#00666a', '#bc8050'),
     solid('Anodized Grey-gold', '#998476', '#d3b374'),
