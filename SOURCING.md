@@ -152,3 +152,29 @@ Confirm a single revision with pin, latch and stem views before promotion.
 - [Gateron Cap V2 Switches](https://divinikey.com/products/gateron-cap-v2-switches)
 - [JWK Jwick Linear Switches](https://divinikey.com/products/jwk-jwick-linear-switches)
 - [Gateron KS-9 Pro 2.0 Switches](https://divinikey.com/products/gateron-ks-9-pro-2-0-switches)
+
+## M25 · Keycap review, 13 December 2026
+
+The new review covers 19 sets from three companies. Read the last column with the [individual views](evidence/review.json). For round MOG and MAO shells the quarter sections show both directions and the central mount. GK7 sheets show the side profile above the matrix. Loose keys supply the reverse angle and socket. All GK7 studies use the 126-key PBT top and transparent PC wall. Kitting outside the photographed sizes is a simulation, especially the 61, 88, 98 and 108-key sets. No physical fit claims.
+
+| Study | Shape | Selection |
+| --- | --- | --- |
+| [Akko Psittacus](https://akkogear.eu/products/psittacus-keycap-set) | CHERRY | 157 keys, Latin Cherry sheet, dark alphas, red alternate space and Enter. Exclude the ASA gallery. |
+| [Akko Black on White](https://akkogear.eu/products/black-on-white-mda-keycap-set-227-key) | MDA | 227 keys. Inverted monochrome pile, alternate black modifiers. |
+| [Akko Lucky Tangerine](https://akkogear.eu/products/lucky-tangerine-keycap-set-137-key) | MOG | 137 keys. Rounded red end caps, citrus legends and warm cream center. |
+| [Akko Christmas Fantasy](https://akkogear.eu/products/christmas-fantasy-keycap-set-137-key) | MOG | 137 keys. Two cutaways, green modifiers, red and white hoods. |
+| [Akko Siamese Cat](https://akkogear.eu/products/siamese-cat-keycap-set-142-key) | MAO | 142 keys. Twin ear shoulders and brown masks. |
+| [Akko Steamed Buns](https://akkogear.eu/products/steamed-buns-keycap-set-144-key) | MOG | 144 keys. White shell and ochre outlined buns. |
+| [Akko Watermelon](https://akkogear.eu/products/watermelon-keycap-set-138-key) | MOG | 138 keys. Green rinds, pink discs and striped sides. |
+| [Akko Canned Black](https://akkogear.eu/products/akko-canned-pbt-keycaps-108-key) | CHERRY | Full size black PBT. Loose Enter and inverted white inserts. |
+| [Akko Blue on White Cyrillic](https://akkogear.eu/products/blue-on-white-cyrillic-keycap-set-88-key) | ASA | 88 keys. Blue insert under white double shot shell. |
+| [Akko Black & Gold Cyrillic](https://akkogear.eu/products/black-gold-cyrillic-keycap-set-98-key) | ASA | 98 keys. Gold insert, dark shells, dual legends. |
+| [Akko Shine-Through Black Cyrillic](https://akkogear.eu/products/shine-through-black-keycap-set-61-key) | OEM | 61 keys. Clear insert, black exterior and Russian legends. |
+| [YUNZII Pink Rainbow](https://www.yunzii.com/products/yunzii-pink-rainbow-keycap-set) | GK7 | Lavender to coral diagonal and green pad. |
+| [YUNZII Gradient Blue](https://www.yunzii.com/products/yunzii-gradient-blue-keycap-set) | GK7 | Cyan function row to charcoal bottom row. |
+| [YUNZII Blue Enchantress](https://www.yunzii.com/products/yunzii-blue-enchantress-keycap-set) | GK7 | Pink left edge, blue field and blue pad. |
+| [YUNZII Neon](https://www.yunzii.com/products/yunzii-neon-keycap-set) | GK7 | Spectrum across the number row, darker toward the spacebar. |
+| [YUNZII Jellyfish](https://www.yunzii.com/products/yunzii-jellyfish-keycap-set) | GK7 | Dark frame and turquoise islands. |
+| [YUNZII Nine-Tailed Fox](https://www.yunzii.com/products/yunzii-nine-tailed-fox-keycap-set) | GK7 | Red alphas, dark modifiers and warm print. |
+| [YMDK Comics Canvas](https://ymdkey.com/products/ymdk-comic-style-complete-full-set-keycaps-mixed-light-keycap-creative-interesting-pbt-cherry-profile-dye-sub-for-mx-mechanical-keyboard) | CHERRY | 141 keys. Drawn outlines, primary modifiers and illustrated spacebar. |
+| [YMDK C64 R2](https://ymdkey.com/products/ymdk-c64-commodore-theme-153-keycaps-cherry-profile-dye-sub) | CHERRY | 147 keys. Cream tops, black legends and colored front bars. |

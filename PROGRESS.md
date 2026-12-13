@@ -135,3 +135,5 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 ## M25 · 13 December 2026
 
 - Resumed from 9a34485 with a clean main branch. The remaining minimum is 12 distinct kits and 19 distinct keycap sets. Reopened the manufacturer galleries, dimension drawings and shop photos. Incomplete colors can stay on hold individually. A missing surface still blocks the model.
+
+- Reviewed 19 additional sets from Akko, YUNZII and YMDK, including loose-cap photographs and manufacturer sections. Filed links in the [review register](evidence/review.json). No new releases at this checkpoint.
