@@ -131,3 +131,7 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - Finish coverage · Complete original M1W, Tofu40, Neo65, Neo80, Zoom75 and Lucky75. Resolve the three additional NUT65 options, Neo80 Cu Retro White and further Redux variants before activation. Require a model-specific image for every finish.
 - M21 · Follow [variant records](VARIANTS.md) for physical comparisons. Confirm Lucky75 identity, exact mold revisions, port heights, weight artwork, lettering and calibrated color. No physical sign-offs.
 - M24 · Some isolated dark pixels remain on software WebGL. Check other GPUs and scales. A physical phone is still needed for frame timing and thermal checks. Continue [recording and latency validation](VERIFICATION.md) separately.
+
+## M25 · 13 December 2026
+
+- Resumed from 9a34485 with a clean main branch. The remaining minimum is 12 distinct kits and 19 distinct keycap sets. Reopened the manufacturer galleries, dimension drawings and shop photos. Incomplete colors can stay on hold individually. A missing surface still blocks the model.

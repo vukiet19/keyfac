@@ -195,3 +195,9 @@ Run the review sheet per SKU in priority order. Resolve unknown revisions before
 2. Capture full-size numpad and an acrylic assembly immediately above and below the plate visibility threshold on SwiftShader and hardware WebGL. Use matching viewport, DPR, model and lighting. Compare crops and occlusion, then test without changing the angle. Record actual adapter and fallback. Avoid hiding the internals of transparent parts.
 3. On a physical phone collect frame times after warm-up while orbiting, typing, switching and exploding. Record device, refresh rate, browser, p50/p95 and thermal conditions. Desktop emulation covers responsive UI only.
 4. Review lettering with orthographic crops and a reference scale. Measure material samples under controlled light. Follow the separate audio loopback and listening protocol in [VERIFICATION.md](VERIFICATION.md). Keep any unavailable hardware checks open.
+
+### M25 · Complete the expansion by design
+
+1. Reconcile released IDs with the M21 baseline. Preserve the 30 switch additions. Check the remaining 12 case and 19 cap slots against actual views. Follow up the original leads, then substitute distinct, better documented designs if necessary. A size, translation or color option of an existing product never consumes another slot.
+2. Review surfaces and individual finish pairings before implementation. Skip unsupported colors after checking the available sources. Record holds and reasons separately. A missing color no longer blocks an otherwise supported variant. The surface requirement stays unchanged.
+3. Commit the source register before modeling each batch. Bind the photographed layout, geometry, printing, brand and finish to fixed products. Test selector locks, saved state, preview generation and rendering. Reconcile totals against running code and document limits separately from physical measurements.
