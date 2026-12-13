@@ -1,0 +1,1460 @@
+{
+  "date": "2026-12-13",
+  "baseline": [
+    "kit/rainy",
+    "kit/wave",
+    "kit/m1w",
+    "kit/nut",
+    "kit/tofu",
+    "kit/tofu40",
+    "kit/lucky",
+    "kit/neo65",
+    "kit/neo80",
+    "kit/zoom",
+    "caps/yeeti",
+    "caps/olivia",
+    "caps/botanical",
+    "caps/laser",
+    "caps/redsamurai",
+    "caps/bluesamurai",
+    "caps/dolch",
+    "caps/retro",
+    "caps/nine",
+    "caps/pink",
+    "switch/rosewood",
+    "switch/cream",
+    "switch/creamblue",
+    "switch/penguin",
+    "switch/fairy",
+    "switch/silentred",
+    "switch/speed",
+    "switch/clear",
+    "switch/green",
+    "switch/black",
+    "switch/red",
+    "switch/brown",
+    "switch/blue",
+    "switch/panda",
+    "switch/oreo",
+    "switch/ink",
+    "switch/kangaroo",
+    "switch/aliaz",
+    "switch/raccoon",
+    "switch/melodic",
+    "switch/yellow",
+    "switch/oil",
+    "switch/boxred",
+    "switch/boxbrown",
+    "switch/boxblack",
+    "switch/white",
+    "switch/jade",
+    "switch/navy",
+    "switch/topre",
+    "switch/lekker"
+  ],
+  "kits": {
+    "neo60cu": {
+      "name": "Neo Studio Neo60 Cu WK",
+      "source": "https://www.qwertykeys.com/products/neo60-cu-custom-mechanical-keyboard-1",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/lmwoETdMulFh51ur7hC7PYxGVrA5.jpg-large5000.webp?v=1756710844",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/12_a5c1d010-9d11-4326-a763-d04e2cbf06c3.png?v=1756710844",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_bottom_brass_bottom_7f9e282e-25dd-4f49-bf78-b509cb03fdb3.png?v=1756710844"
+      ],
+      "next": "Check USB height, compass artwork and calibrated finish. WK only.",
+      "review": "https://www.rebultkeyboards.com/products/neo60-cu",
+      "views": {
+        "top": "https://cdn.store-assets.com/s/402514/i/89868288.webp?width=1024",
+        "front": "https://cdn.store-assets.com/s/402514/i/89868310.png?width=1024",
+        "side": "https://cdn.store-assets.com/s/402514/f/14884959.png",
+        "rear": "https://cdn.store-assets.com/s/402514/f/14884959.png",
+        "bottom": "https://cdn.store-assets.com/s/402514/i/89868286.webp?width=1024",
+        "oblique": "https://cdn.store-assets.com/s/402514/i/89868289.png?width=1024",
+        "detail1": "https://cdn.store-assets.com/s/402514/f/14884962.png",
+        "detail2": "https://cdn.store-assets.com/s/402514/i/89868281.png?width=1024"
+      },
+      "finishes": {
+        "Anodized Black": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_anodized_black.png?v=1756710844",
+        "Anodized Silver": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_anodized_silver_ab7bca8f-ee21-4fcb-9e51-0c8306573d82.png?v=1756710844",
+        "Anodized Navy": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_anodized_navy.png?v=1756710844",
+        "Anodized Teal": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_anodized_teal.png?v=1756710844",
+        "Anodized Grey-gold": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_anodized_grey_gold.png?v=1756710844",
+        "Anodized Grey": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_anodized_grey_277590f3-2ece-4461-9cfa-2381db9de5cb.png?v=1756710844",
+        "Anodized Burgundy": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_anodized_burgundy.png?v=1756710844",
+        "Anodized Red": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_anodized_red_ab502791-6553-4c24-aea1-35210c6479db.png?v=1756710844",
+        "Anodized Purple": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_anodized_purple_005e0c28-8b25-4fcd-9577-ad7a4a696856.png?v=1756710844",
+        "Spray-coated Retro White": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_neo_70_2_1b850543-13e0-4fa0-9d8a-ef14b0a69a2a.png?v=1756710844",
+        "Spray-coated Greige": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_spray_coated_greige.png?v=1756710844",
+        "Spray-coated Nebula": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_spray_coated_nebula.png?v=1756710844"
+      }
+    },
+    "neo65cu": {
+      "name": "Neo Studio Neo65 Cu WK",
+      "source": "https://www.qwertykeys.com/products/neo65-cu-custom-mechanical-keyboard",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/lsUuHSvTKV3lkd8nOuYxtRNo5dBN.jpg-large5000.webp?v=1757577938",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_teal_30edf36d-0217-430a-b842-d20f7d28ebd7.png?v=1757577938",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_bottom_copper_bottom_6c5796bd-cb25-4409-a3eb-03057db3ef32.png?v=1757577938"
+      ],
+      "next": "Check USB height, compass artwork and calibrated finish. WK only.",
+      "review": "https://snacksclacks.com/2026/01/18/review-neo65-cu/",
+      "views": {
+        "top": "https://i0.wp.com/snacksclacks.com/wp-content/uploads/2026/01/img_0353.jpg?fit=4882%2C3661&ssl=1",
+        "front": "https://i0.wp.com/snacksclacks.com/wp-content/uploads/2026/01/img_0416.jpeg?fit=4272%2C5712&ssl=1",
+        "side": "https://i0.wp.com/snacksclacks.com/wp-content/uploads/2026/01/img_0391-edited.jpg?fit=4284%2C2856&ssl=1",
+        "rear": "https://i0.wp.com/snacksclacks.com/wp-content/uploads/2026/01/image-13.png?fit=707%2C361&ssl=1",
+        "bottom": "https://i0.wp.com/snacksclacks.com/wp-content/uploads/2026/01/img_0457-1.jpeg?fit=4272%2C5712&ssl=1",
+        "oblique": "https://i0.wp.com/snacksclacks.com/wp-content/uploads/2026/01/img_0416.jpeg?fit=4272%2C5712&ssl=1",
+        "detail1": "https://i0.wp.com/snacksclacks.com/wp-content/uploads/2026/01/image-10.png?fit=1000%2C563&ssl=1",
+        "detail2": "https://i0.wp.com/snacksclacks.com/wp-content/uploads/2026/01/img_0456-edited.jpeg?fit=3849%2C2887&ssl=1",
+        "detail3": "https://i0.wp.com/snacksclacks.com/wp-content/uploads/2026/01/img_0452.jpeg?fit=5712%2C4284&ssl=1"
+      },
+      "finishes": {
+        "Anodized Black": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_black_1b61fcc7-3a82-4bfc-96b9-d4ded5f77311.png?v=1757577938",
+        "Anodized Silver": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_silver_4b7401f3-51f5-4a6a-9511-265fd56b94ea.png?v=1757577938",
+        "Anodized Teal": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_teal_30edf36d-0217-430a-b842-d20f7d28ebd7.png?v=1757577938",
+        "Anodized Grey-gold": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_grey_gold_06639b3b-0692-440e-87d0-634ce0efecab.png?v=1757577938",
+        "Anodized Burgundy": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_burgundy_9cbc3d6a-8603-4d22-874e-11f75dc55057.png?v=1757577938",
+        "Anodized Slate Blue": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/20261030-171406.png?v=1793351664",
+        "Spray-coated Retro White": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_neo_70_2_3a9dd17b-ee8d-412b-864e-b6392f7464e4.png?v=1757577938"
+      }
+    },
+    "neo60core": {
+      "name": "Neo Studio Neo60 Core",
+      "source": "https://www.qwertykeys.com/products/neo60",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/10_4eae2289-8b61-4f07-92f9-af8bcb5634a9.png?v=1756711038",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_black_7535fc69-65e9-4a3c-bbde-e8f7c98f5ddb.png?v=1745651015",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_teal_d85720c0-4ec6-40da-a5a2-ac4809173733.png?v=1745651015"
+      ],
+      "next": "Need rear port and a side elevation of the one-piece tray."
+    },
+    "qk101": {
+      "name": "Qwertykeys QK101 WK",
+      "source": "https://www.qwertykeys.com/products/qk101-custom-mechanical-keyboard",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/lsZdZ0sTEOnImPwF66s6lHpS6Z33.jpg-large5000.webp?v=1756711161",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_anodized_lilac_4b9ae0b7-8f5a-4d6c-b1e9-41543f7efd26.png?v=1756711161",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_spray_coated_black_star_160ae1ef-a831-4864-a31c-51f3d65c43f2.png?v=1756711161"
+      ],
+      "next": "Need a populated right cluster, side seam and connector panel."
+    },
+    "qk80mk2": {
+      "name": "Qwertykeys QK80 Mk2 WK",
+      "source": "https://www.qwertykeys.com/products/qk80-mk2",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/lqw08rxCtXLkyhfxPTVzoSn7lYUt.jpg-large5000.webp?v=1756712045",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_wk_anodized_silver.png?v=1756712045",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/9936609c52cb8ede36ae2dedfc410830-large5000.webp?v=1756712045"
+      ],
+      "next": "Check LCD module position, USB opening, rear edge and side section."
+    },
+    "neo75cu": {
+      "name": "Neo Studio Neo75 Cu",
+      "source": "https://www.qwertykeys.com/products/neo75cu",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/neo75-72.jpg?v=1756712434",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/15_3c8434a6-0480-4097-961d-12c68b99cacf.png?v=1756712434",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_bottom_copper_bottom.png?v=1756712434",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_green_34ad4fd1-512f-44b2-89ee-71a99adb19da.png?v=1756712434"
+      ],
+      "next": "Need external seam, section, port and installed badge."
+    },
+    "neoergo": {
+      "name": "Neo Studio Neo Ergo",
+      "source": "https://www.qwertykeys.com/products/neo-ergo",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/lsRpaxYbQ-YTNbmXz3mr_umM2bdK_9ebf94f3-d6a5-48fa-9b0f-6b0a3888caa8.webp?v=1756712678",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/16_8e7d85bd-dcee-497a-abbb-9ee8c0330276.png?v=1756712678",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_green_f2fd9381-154f-4239-8043-d79df349d169.png?v=1756712678"
+      ],
+      "next": "Confirm tent angle, port face and wrist-rest separation."
+    },
+    "neo80cu": {
+      "name": "Neo Studio Neo80 Cu WK",
+      "source": "https://www.qwertykeys.com/products/neo80-cu-custom-mechanical-keyboard",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/FpmVk1ZPgHE58h9TEyIhTTv72CBj.png?v=1758095912",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/Slate_Blue.png?v=1758095912",
+        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/Black.png?v=1758095912"
+      ],
+      "next": "Check USB height, compass artwork and calibrated finish. WK only.",
+      "review": "https://www.rebultkeyboards.com/collections/brands/products/neo80-cu",
+      "views": {
+        "top": "https://cdn.store-assets.com/s/402514/i/97729248.png?width=1024",
+        "front": "https://cdn.store-assets.com/s/402514/i/97729242.png?width=1024",
+        "side": "https://cdn.store-assets.com/s/402514/i/97729256.jpg?width=1024",
+        "rear": "https://cdn.store-assets.com/s/402514/i/97729251.jpg?width=1024",
+        "bottom": "https://cdn.store-assets.com/s/402514/i/97729264.jpg?width=1024",
+        "oblique": "https://cdn.store-assets.com/s/402514/i/97729239.jpg?width=1024",
+        "detail1": "https://cdn.store-assets.com/s/402514/i/97729247.png?width=1024",
+        "detail2": "https://cdn.store-assets.com/s/402514/i/97729254.jpg?width=1024",
+        "detail3": "https://cdn.store-assets.com/s/402514/i/97729265.jpg?width=1024"
+      },
+      "finishes": {
+        "Anodized Silver": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/Silver.png?v=1758095912",
+        "Anodized Slate Blue": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/Slate_Blue.png?v=1758095912",
+        "Anodized Teal": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/Teal_6aa32de9-85d3-418b-9520-589965d85308.png?v=1758095912",
+        "Anodized Black": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/Black.png?v=1758095912",
+        "Anodized Taupe Grey": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/Taupe_Grey.png?v=1758095912",
+        "Anodized Mont Blanc": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/Blanc.png?v=1758095912",
+        "Spray-coated Retro White": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/20260701-113417.png?v=1782876878"
+      }
+    },
+    "tofu603": {
+      "name": "KBDfans Tofu60 3.0 WK",
+      "source": "https://kbdfans.com/products/tofu60-3-0-fully-assembled-configurator",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/3_1_99de99f5-b22b-4023-be4c-017616b17811.jpg?v=1787360137",
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/4_1.jpg?v=1787360137",
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/8_786cd382-38f8-419d-8b25-6d4e513f75ee.jpg?v=1772096223",
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/4aa2c5d56ff3ebd6d02ec83717d81468.webp?v=1795154505"
+      ],
+      "next": "Need port face and measured side section on the WK assembly."
+    },
+    "tofu653": {
+      "name": "KBDfans Tofu65 3.0",
+      "source": "https://kbdfans.com/products/tofu65-3-0-configurator",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/Tofu65_ed6b539a-421a-4130-96a3-ad3b546124a5.png?v=1788329039",
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/af84c0ff8d2de39072e93cda8ed4ef44_07e73b6f-0523-4035-8c17-8a01f826d8f8.jpg?v=1795149971",
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/6df96aed0582211dad61bbda498b5a0c_ab8d8381-9e04-4dca-ac9c-e83d400896b9.jpg?v=1795150717",
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/299dd432e9a8a40112587e592722317f.webp?v=1795151555"
+      ],
+      "next": "Need rear connector and full assembled matrix. Distinguish solid and ribbed bottoms."
+    },
+    "gt80": {
+      "name": "KBDfans GT-80 MX 8K A",
+      "source": "https://kbdfans.com/products/gt-80-kit-with-hotswap-pcb",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/E04E9DB8-6435-4D83-8AD4-6BD925F03AD0.png?v=1759224219",
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/8b9cc7c9808a81fc8db0eaf67a4d79d7_f4a1ba30-5454-417b-a704-466986f97c0f.jpg?v=1759224219",
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/6df96aed0582211dad61bbda498b5a0c_b9622a5f-ac9f-4477-bc81-c189c89555c5.jpg?v=1789614005"
+      ],
+      "next": "Need side, rear and front of the version without a brass front badge."
+    },
+    "holy80": {
+      "name": "KBDfans Holy80 MX 8K",
+      "source": "https://kbdfans.com/products/holy80-kit-with-hotswap-pcb",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/1_8af9c1e8-4838-4f53-acad-e6c06ed10b2b.jpg?v=1756875880",
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/10_dbd99612-df4b-4e86-8430-ffd138e8517b.jpg?v=1756875880",
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/9_f78debb8-54e2-4234-87a4-92687d933de1.jpg?v=1756875880",
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/7_be111e7e-647e-4f2e-9280-7a07ecbd3f51.jpg?v=1754898935",
+        "https://cdn.shopify.com/s/files/1/1473/3902/files/11_10f149af-d0d0-4739-bb82-b505e71a09c9.jpg?v=1756875880"
+      ],
+      "next": "Need a straight rear view and unambiguous port detail before tracing the open lattice."
+    },
+    "zen65": {
+      "name": "WOBKEY Zen 65 Lite",
+      "source": "https://www.wobkey.com/products/wobkey-zen-65-quick-release-tri-mode-mechanical-keyboard",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/1_f97c461c-267c-4021-92cb-43fc617dc70e.jpg?v=1760178090",
+        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/be75948d94c5bdb198ff130219588495.jpg?v=1760178090",
+        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/8c78f92703a1045698e910cb164ecb4a.jpg?v=1760178090"
+      ],
+      "next": "Need Lite side, port and latch close-up. Separate Ultra decoration."
+    },
+    "crush80": {
+      "name": "WOBKEY Crush 80 Reboot Pro",
+      "source": "https://www.wobkey.com/products/crush-80-reboot",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/crush80_Ball-Catch_Structure.jpg?v=1727365404",
+        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/crush80_Side_RGB_Lighting_Effects_520ed44a-d6a8-44b3-a75e-a47b14ab117e.png?v=1727370675",
+        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/6_164888e3-36b7-4921-a5aa-d3ed8bf544ee.jpg?v=1727501803",
+        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/4_1d507683-e348-4eaf-a3be-6f0cf3fc1779.jpg?v=1727501933"
+      ],
+      "next": "Confirm rear edge, USB position and latch seams on Pro."
+    },
+    "p75": {
+      "name": "PMOKEY P75 Pro",
+      "source": "https://www.wobkey.com/products/p75-mechanical-keyboard",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/47.jpg?v=1785398650",
+        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/41.jpg?v=1785398650",
+        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/40.jpg?v=1785398650",
+        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/2_f11b9356-a506-4525-93fc-89c26ad72bd1.jpg?v=1785398702"
+      ],
+      "next": "Missing rear and bottom of the exact Pro revision. Do not reuse Ultra photography."
+    }
+  },
+  "caps": {
+    "hyper": {
+      "name": "GMK CYL Hyperfuse Origins R3",
+      "source": "https://novelkeys.com/products/gmk-cyl-hyperfuse-r3-keycaps",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/hyperfuse_neta_03.png?v=1784286391",
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/hyperfuse_keychroon_03.png?v=1784286343",
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/hyperfuse_base_kit.png?v=1784286296"
+      ],
+      "next": "modifier kit"
+    },
+    "dreams": {
+      "name": "GMK Analog Dreams R3",
+      "source": "https://novelkeys.com/products/gmk-analog-dreams-r3-keycaps",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/GMK_CYL_Analog_Dreams_KC_No1_1800_Wide.png?v=1782991448",
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/GMK_MTNU_Analog_Dreams_Frog_CU.png?v=1782991554",
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/LATIN_AD.png?v=1782991045"
+      ],
+      "next": "Latin base"
+    },
+    "masterpiece": {
+      "name": "GMK CYL Masterpiece R2",
+      "source": "https://novelkeys.com/products/gmk-cyl-masterpiece-keycaps",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/GMK_CYL_MasterpieceR2-5.jpg?v=1796221250",
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/GMK_CYL_Masterpiece_R2_F1-8X_CU.png?v=1780572018",
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/GMK_CYL_Masterpiece_R2_Origin.png?v=1780658016"
+      ],
+      "next": "glyphs and blue base"
+    },
+    "wob": {
+      "name": "GMK CYL WoB",
+      "source": "https://novelkeys.com/products/gmk-cyl-wob-keycaps",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/WebshopFormat_WoB_-_Left_1920x1920_edf1fe41-5e9f-4c83-8650-72fd094acf70.webp?v=1771357264",
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/WebshopFormat_WoB_accent_-_Front_1920x1920_f797fe2a-ac3c-4eda-8032-1cb905711896.webp?v=1771357264",
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/FPTK5007_GMK_CYL_WoB_Grande_Base_Set_1920x1920_d8f4a1e8-abde-454f-b459-3c8c35a4ee0f.webp?v=1771357244"
+      ],
+      "next": "base versus extension"
+    },
+    "mictlan": {
+      "name": "GMK Mictlán Rebirth",
+      "source": "https://novelkeys.com/products/gmk-mictlan-rebirth-keycaps",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/Mictlan_MTNU_Phideas_CU.png?v=1761924886",
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/Mictlan_CYL_CTKL_Frontal.png?v=1761924887",
+        "https://cdn.shopify.com/s/files/1/3099/8088/files/CYL_PapelPicado.png?v=1761929489"
+      ],
+      "next": "accent and novelty inventory"
+    },
+    "nuclear": {
+      "name": "Signature Plastics SA Nuclear Data",
+      "source": "https://spkeyboards.com/products/sa-nuclear-data-keycaps",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0793/6996/1750/files/sa_nuclear_data_mobile.jpg?v=1728611554",
+        "https://cdn.shopify.com/s/files/1/0793/6996/1750/products/Nuclear_TKL__20784.1691188048.1280.1280.jpg?v=1692905158",
+        "https://cdn.shopify.com/s/files/1/0793/6996/1750/files/SANuclearDataNumpadKeycapSet_200x200_72f12f99-0de4-4a89-9f91-7e7b7b001901.jpg?v=1729790006"
+      ],
+      "next": "row assignments and numpad"
+    },
+    "dsabw": {
+      "name": "Signature Plastics DSA Black & White",
+      "source": "https://spkeyboards.com/products/dsa-black-white",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0793/6996/1750/files/dsa_black_white_board.webp?v=1738554563",
+        "https://cdn.shopify.com/s/files/1/0793/6996/1750/files/dsa_black_white_60s_mods_1x_68de5665-7c56-4233-b95b-596fc768ea7b.webp?v=1741134837",
+        "https://cdn.shopify.com/s/files/1/0793/6996/1750/files/dsa_black_white_alphas_white_1x_f0cd4cf9-1c4c-4707-85e7-99be310d6f54.webp?v=1741134819"
+      ],
+      "next": "white alpha and dark modifier mix"
+    },
+    "midnight": {
+      "name": "Signature Plastics DCS Midnight",
+      "source": "https://spkeyboards.com/products/dcs-midnight",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0793/6996/1750/files/IMGP0731a__46264.1676654461.1280.1280_f52e072d-607f-46b1-8cf5-dcef7206239e.jpg?v=1693083943",
+        "https://cdn.shopify.com/s/files/1/0793/6996/1750/files/2154_zoom_1538422905_ad2fdc5a-8e5a-40e0-8518-3739cda75ef9.jpg?v=1730340827",
+        "https://cdn.shopify.com/s/files/1/0793/6996/1750/files/DCSMidnight7uKeycapVCO_b70ad6dc-f690-44b7-87e2-dc4ed03d3db9.png?v=1730341021"
+      ],
+      "next": "Midnight versus Twilight"
+    },
+    "osmatcha": {
+      "name": "Osume Matcha",
+      "source": "https://osume.com/products/matcha-keycaps",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0588/4228/4186/files/OK_Matcha1.jpg?v=1770230719",
+        "https://cdn.shopify.com/s/files/1/0588/4228/4186/files/Lighting_Grid__Matcha.png?v=1770230719",
+        "https://cdn.shopify.com/s/files/1/0588/4228/4186/files/MatchaKeycapsBaseKit.jpg?v=1770230719"
+      ],
+      "next": "standard base"
+    },
+    "duskos": {
+      "name": "Osume Dusk",
+      "source": "https://osume.com/products/dusk-keycaps",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0588/4228/4186/files/DuskKeycaps_Play75.jpg?v=1778090655",
+        "https://cdn.shopify.com/s/files/1/0588/4228/4186/products/DuskKeycapsPinkAccents.jpg?v=1770158400",
+        "https://cdn.shopify.com/s/files/1/0588/4228/4186/files/DuskKeycapsBaseKit.jpg?v=1770158400"
+      ],
+      "next": "base and accent placement"
+    },
+    "tsukimi": {
+      "name": "Osume Tsukimi",
+      "source": "https://osume.com/products/tsukimi-keycaps",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0588/4228/4186/files/OK_TsukimiKeycaps_260217_1.jpg?v=1771353322",
+        "https://cdn.shopify.com/s/files/1/0588/4228/4186/files/OK_TsukimiKeycaps_260217_4.jpg?v=1771353357",
+        "https://cdn.shopify.com/s/files/1/0588/4228/4186/files/OK_TsukimiStandardBasekitRenderLabel_C2025V2.jpg?v=1771358138"
+      ],
+      "next": "Latin base and spacebar"
+    },
+    "ossakura": {
+      "name": "Osume Sakura",
+      "source": "https://osume.com/products/sakura-keycaps",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0588/4228/4186/files/SakuraKeycapsDeskShot.jpg?v=1756008226",
+        "https://cdn.shopify.com/s/files/1/0588/4228/4186/products/SakuraKeycapsLifestyleShot.jpg?v=1756008227",
+        "https://cdn.shopify.com/s/files/1/0588/4228/4186/files/SakuraKeycapsBaseKit.jpg?v=1767642681"
+      ],
+      "next": "base versus alternate legends"
+    },
+    "creative": {
+      "name": "ePBT Creative Studio",
+      "source": "https://divinikey.com/products/epbt-creative-studio-keycap-set",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/preorder-epbt-creative-studio-keycap-set-483908.webp?v=1712975909",
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/preorder-epbt-creative-studio-keycap-set-650130.webp?v=1712975909",
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/preorder-epbt-creative-studio-keycap-set-223912.webp?v=1712975913"
+      ],
+      "next": "blue base"
+    },
+    "flamingice": {
+      "name": "ePBT Flaming Ice",
+      "source": "https://divinikey.com/products/epbt-flaming-ice-keycap-set-dye-sub-pbt",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/epbt-flaming-ice-keycap-set-dye-sub-pbt-720645.webp?v=1692750516",
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/epbt-flaming-ice-keycap-set-dye-sub-pbt-833322.webp?v=1692750517",
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/epbt-flaming-ice-keycap-set-dye-sub-pbt-167693.webp?v=1692750517",
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/epbt-flaming-ice-keycap-set-dye-sub-pbt-931116.webp?v=1692750517"
+      ],
+      "next": "rear wall and Latin versus Tibetan set"
+    },
+    "vior": {
+      "name": "PBTfans Vior",
+      "source": "https://divinikey.com/products/pbtfans-vior-keycap-set-doubleshot-abs",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/pbtfans-vior-keycap-set-doubleshot-abs-734662.webp?v=1689270570",
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/pbtfans-vior-keycap-set-doubleshot-abs-341843.webp?v=1689270571",
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/pbtfans-vior-keycap-set-doubleshot-abs-297730.webp?v=1689270571"
+      ],
+      "next": "translucent legend treatment"
+    },
+    "ronin": {
+      "name": "PBTfans Ronin",
+      "source": "https://divinikey.com/products/pbtfans-ronin-keycap-set-doubleshot-abs",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/preorder-pbtfans-ronin-keycap-set-doubleshot-abs-437208.webp?v=1725573178",
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/preorder-pbtfans-ronin-keycap-set-doubleshot-abs-837189.webp?v=1725573178",
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/preorder-pbtfans-ronin-keycap-set-doubleshot-abs-208339.webp?v=1725573178"
+      ],
+      "next": "sublegends and split bars"
+    },
+    "klein": {
+      "name": "PBTfans Klein Blue R3",
+      "source": "https://divinikey.com/products/pbtfans-klein-blue-keycap-set-doubleshot-abs",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/PBTfans-Blue-Klien-R3-Keycaps-1.webp?v=1758048009",
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/PBTfans-Blue-Klien-R3-Keycaps-3.webp?v=1758048009",
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/pbtfans-klein-blue-r3-keycap-set-9079125.webp?v=1758048009"
+      ],
+      "next": "base and alternate kit"
+    },
+    "spark": {
+      "name": "PBTfans Spark R3",
+      "source": "https://divinikey.com/products/pbtfans-spark-keycap-set-doubleshot-pbt",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/pbtfans-spark-r2-keycap-set-doubleshot-pbt-527450.webp?v=1721069025",
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/pbtfans-spark-r2-keycap-set-doubleshot-pbt-457731.webp?v=1721069025",
+        "https://cdn.shopify.com/s/files/1/0275/3649/0561/products/pbtfans-spark-r2-keycap-set-doubleshot-pbt-105339.webp?v=1721069025"
+      ],
+      "next": "base versus gradient mods"
+    },
+    "timeline": {
+      "name": "Akko Timeline ACA",
+      "source": "https://akkogear.eu/products/timeline-keycap-set-151-key",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-MonsGeek-Timeline-Keycap-Set-151-Keys.png?v=1763693563",
+        "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Timeline-Keycap-Set-151-Key_5.jpg?v=1763693641",
+        "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Timeline-Keycap-Set-151-Key_6.jpg?v=1763693641",
+        "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Timeline-Keycap-Set-151-Key_3.jpg?v=1763693641"
+      ],
+      "next": "rear wall and ACA row section"
+    },
+    "horizon": {
+      "name": "Akko Quantum Horizon",
+      "source": "https://akkogear.eu/products/quantum-horizon-keycap-set-126-key",
+      "samples": [
+        "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Quantum-Horizon-Keycap-Set-Black.png?v=1788158324",
+        "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Quantum-Horizon-Keycap-Set-Detail-1500-1500_3.jpg?v=1788158388",
+        "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Quantum-Horizon-Keycap-Set-Detail-1500-1500_14.jpg?v=1788158388"
+      ],
+      "next": "transparent legends and rear wall"
+    }
+  },
+  "inventory": {
+    "rainy": {
+      "source": "https://www.wobkey.com/products/rainy75",
+      "options": [
+        {
+          "name": "Variants",
+          "position": 1,
+          "values": [
+            "Anodized Black Lite(no RGB/PP/Gradient Glass/3500mAh/Violet Switch)",
+            "Anodized Silver Lite(no RGB/PP/Mirrored Glass/3500mAh/Violet Switch)",
+            "Anodized Silver(RGB/PP/Mirrored Glass/3500mAh/Violet Switch)",
+            "Electro White(RGB/PP/Mirrored Glass/3500mAh/Violet Switch)",
+            "Electro Blue(RGB/PP/Gradient Glass/3500mAh/Violet Switch)",
+            "Electro Pink(RGB/PP/Mirrored Glass/3500mAh/Violet Switch)",
+            "Electro White Pro(RGB/FR4/Silver SUS304/7000mAh/WOB Switch)",
+            "Electro Blue Pro(RGB/FR4/Silver SUS304/7000mAh/WOB Switch)",
+            "Electro Purple Pro(RGB/FR4/Silver SUS304/7000mAh/WOB Switch)",
+            "Electro Pink Pro(RGB/FR4/Silver SUS304/7000mAh/WOB Switch)",
+            "Anodized Black Standard (RGB/PP/Gradient Glass/3500mAh/Violet Switch)",
+            "Anodized Black Pro (RGB/FR4/Silver SUS304/7000mAh/WOB Switch)",
+            "Anodized Silver Pro (RGB/FR4/Silver SUS304/7000mAh/WOB Switch)",
+            "Electro Yellow Pro (RGB/FR4/Silver SUS304/7000mAh/WOB Switch)",
+            "Electro RedVel Pro (RGB/FR4/Black Silver SUS304/7000mAh/Cocoa Switch)",
+            "Electro White Pro(RGB/FR4/Silver SUS304/7000mAh/Cocoa Switch)",
+            "Electro Blue Pro(RGB/FR4/Silver SUS304/7000mAh/Cocoa Switch)",
+            "Electro Purple Pro(RGB/FR4/Silver SUS304/7000mAh/Cocoa Switch)",
+            "Electro Pink Pro(RGB/FR4/Silver SUS304/7000mAh/Cocoa Switch)",
+            "Anodized Black Pro (RGB/FR4/Silver SUS304/7000mAh/Cocoa Switch)",
+            "Anodized Silver Pro (RGB/FR4/Silver SUS304/7000mAh/Cocoa Switch)",
+            "Electro Yellow Pro (RGB/FR4/Silver SUS304/7000mAh/Cocoa Switch)",
+            "Anodized Navy Limited (RGB/FR4/Silver SUS304/7000mAh/WOB Switch)",
+            "Electro Luna Pro (RGB/FR4/Silver SUS304/7000mAh/Cocoa Switch)",
+            "Electro Luna Pro(RGB/FR4/Silver SUS304/7000mAh/WOB Switch)"
+          ]
+        }
+      ],
+      "review": "https://green-keys.info/en/wobkey-rainy75-review%EF%BD%9Ca-unique-keystroke-feel-like-the-sound-of-rain/",
+      "views": {
+        "top": "https://eynmoy2bh9v.exactdn.com/wp-content/uploads/2024/07/DSC_0062.jpg?strip=all&quality=70",
+        "front": "https://eynmoy2bh9v.exactdn.com/wp-content/uploads/2024/07/DSC_0099.jpg?strip=all&quality=70",
+        "side": "https://eynmoy2bh9v.exactdn.com/wp-content/uploads/2024/07/DSC_0061.jpg?strip=all&quality=70",
+        "rear": "https://eynmoy2bh9v.exactdn.com/wp-content/uploads/2024/07/DSC_0060.jpg?strip=all&quality=70",
+        "bottom": "https://eynmoy2bh9v.exactdn.com/wp-content/uploads/2024/07/DSC_0063.jpg?strip=all&quality=70",
+        "oblique": "https://eynmoy2bh9v.exactdn.com/wp-content/uploads/2024/07/DSC_0110.jpg?strip=all&quality=70"
+      },
+      "finishes": {
+        "Anodized Black": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/3500_dd7a8372-ed99-4a0a-a932-e4ed6e94d9bb.jpg?v=1703696458",
+        "Anodized Silver": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/80497242fb8251d77ce85d93febbf553_ed82929f-eb0f-4df6-aa7e-57d0aa8d4c1c.jpg?v=1703696378",
+        "Electro White": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/RGB_3500_b6d11fd7-0957-4921-8e50-638097d6d2b1.jpg?v=1703696458",
+        "Electro Blue": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/RGB_3500_aad76744-f0c3-4261-af8d-a0f5d0ae2299.jpg?v=1703696378",
+        "Electro Pink": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/RGB_3500_afec6874-e03c-40fd-9d75-a482472bdb3a.jpg?v=1703696378"
+      },
+      "next": "Confirm tooling and calibrated swatch."
+    },
+    "wave": {
+      "source": "https://www.wobkey.com/products/pmo-wave-75-mechanical-keyboard",
+      "options": [
+        {
+          "name": "Variant",
+          "position": 1,
+          "values": [
+            "Pro Black",
+            "Pro Pink",
+            "Pro Red",
+            "Pro Silver",
+            "Pro White",
+            "Pro Blue",
+            "Ultra Navy"
+          ]
+        }
+      ],
+      "review": "https://www.wobkey.com/products/pmo-wave-75-mechanical-keyboard",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/20_ea1d81aa-b1e8-4775-a0af-4346ac7b5377.jpg?v=1782721353",
+        "front": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/rgb.png?v=1772091315",
+        "side": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/477d1760907049ad1b509fa14b350374.png?v=1772091315",
+        "rear": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/13_bf6203ee-2020-426d-b747-9cd7b62565f3.jpg?v=1782721352",
+        "bottom": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/bl.jpg?v=1781587369",
+        "oblique": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/4_834b5adf-404d-479f-a6d2-906e9960a94f.jpg?v=1782721352",
+        "detail1": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/17_d8f076aa-9959-421d-acdc-cb5d1267f062.jpg?v=1782721351"
+      },
+      "finishes": {
+        "Pro Black": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/bk.jpg?v=1772091315",
+        "Pro Pink": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/pi.jpg?v=1772091315",
+        "Pro Red": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/re.jpg?v=1772091315",
+        "Pro Silver": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/sl.jpg?v=1772091315",
+        "Pro White": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/wh.jpg?v=1772091315",
+        "Pro Blue": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/bl.jpg?v=1781587369"
+      },
+      "next": "Confirm tooling and calibrated swatch."
+    },
+    "tofu": {
+      "source": "https://kbdfans.com/products/tofu60-redux-case",
+      "options": [
+        {
+          "name": "Color (without brass weight bar)",
+          "position": 1,
+          "values": [
+            "E-coating White",
+            "Anodized Black",
+            "Anodized Dark Blue",
+            "Anodized Silver",
+            "Anodized Gray",
+            "E-coating Orange",
+            "E-coating Purple",
+            "Anodized Green",
+            "Acrylic",
+            "New Anodized Mocha",
+            "New ※ E-coating Red",
+            "New ※ E-coating Meteorite Gray",
+            "New ※ E-coating White",
+            "Anodized Maroon",
+            "Anodized Dark Purple",
+            "Anodized Grass Green",
+            "E-coating Pink",
+            "E-coating Baby blue",
+            "E-coating Azure",
+            "E-coating Light Pink",
+            "E-coating Moon",
+            "E-coating Lemon",
+            "Peacock blue",
+            "Champagne",
+            "Raw Acrylic"
+          ]
+        }
+      ],
+      "review": "https://kbdfans.com/products/tofu60-redux-case",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/1473/3902/files/4_c1f2b7db-2086-41c2-a124-8d3825b4bb3a.jpg?v=1725616163",
+        "front": "https://cdn.shopify.com/s/files/1/1473/3902/products/Tofu_669c9075-4187-4d61-8715-f4141c822e31.jpg?v=1688109292",
+        "side": "https://cdn.shopify.com/s/files/1/1473/3902/files/12_1e6a77b4-23e2-4707-8578-7b36e74e4f2a.jpg?v=1725616163",
+        "rear": "https://cdn.shopify.com/s/files/1/1473/3902/files/20_f8f40ca1-80db-4adf-9dc8-adbf2a9b5c62.jpg?v=1725616163",
+        "bottom": "https://cdn.shopify.com/s/files/1/1473/3902/files/Tofu_e28ca78d-5986-414f-b8d2-c1ec6994c6ba.jpg?v=1725616163",
+        "oblique": "https://cdn.shopify.com/s/files/1/1473/3902/products/Tofu_669c9075-4187-4d61-8715-f4141c822e31.jpg?v=1688109292",
+        "detail1": "https://cdn.shopify.com/s/files/1/1473/3902/files/3_306701c0-3798-4a82-a18a-c0ea1f808819.jpg?v=1725616163",
+        "detail2": "https://cdn.shopify.com/s/files/1/1473/3902/files/14_cfda137b-d0e1-46a1-80bb-3ec56ec68fb7.jpg?v=1725616163"
+      },
+      "finishes": {
+        "E-coating White": "https://cdn.shopify.com/s/files/1/1473/3902/products/Tofu_95599bf4-578a-4b07-8033-49530919d631.jpg?v=1725616163",
+        "Anodized Black": "https://cdn.shopify.com/s/files/1/1473/3902/products/Tofu_669c9075-4187-4d61-8715-f4141c822e31.jpg?v=1688109292",
+        "Anodized Dark Blue": "https://cdn.shopify.com/s/files/1/1473/3902/products/Tofu_a69f7582-2f35-4944-a5e1-5306a119e347.jpg?v=1725616163",
+        "Anodized Silver": "https://cdn.shopify.com/s/files/1/1473/3902/products/Tofu_3dd0c78c-6c6e-49b0-9d9e-76eb8619e007.jpg?v=1725616163",
+        "Anodized Gray": "https://cdn.shopify.com/s/files/1/1473/3902/files/Tofu_46681993-54c4-4918-9d08-44e8a47052c2.jpg?v=1725616163",
+        "E-coating Orange": "https://cdn.shopify.com/s/files/1/1473/3902/products/Tofu_8382825b-ed76-4f76-b9b6-22e62730933e.jpg?v=1725616163",
+        "E-coating Purple": "https://cdn.shopify.com/s/files/1/1473/3902/products/Tofu_69c5393e-54df-4af2-ab03-c68ca2673e31.jpg?v=1725616163",
+        "Anodized Green": "https://cdn.shopify.com/s/files/1/1473/3902/products/Tofu_53d96409-fa5c-4639-b9b0-06c9d09a972a.jpg?v=1725616163",
+        "Anodized Maroon": "https://cdn.shopify.com/s/files/1/1473/3902/files/21221.jpg?v=1725616163",
+        "E-coating Pink": "https://cdn.shopify.com/s/files/1/1473/3902/products/Tofu_4d223b18-06b0-4edf-bb44-5513b0476cec.jpg?v=1725616163"
+      },
+      "next": "Confirm tooling and calibrated swatch."
+    },
+    "tofu40": {
+      "source": "https://kbdfans.com/products/tofu40-diy-kit",
+      "options": [
+        "16 upper and 16 lower options. Confirm names and weight pairing."
+      ]
+    },
+    "nut": {
+      "source": "https://weikav.com/product/weikav-nut65/",
+      "options": [
+        "White",
+        "Creamy White",
+        "Pink",
+        "Black",
+        "Silver",
+        "Red",
+        "Slate Blue",
+        "Champagne Gold",
+        "Teal"
+      ]
+    },
+    "m1w": {
+      "source": "https://www.monsgeek.com/product/m1w-fully-assembled/",
+      "options": [
+        "Black",
+        "Silver",
+        "Purple"
+      ]
+    },
+    "neo65": {
+      "source": "https://www.qwertykeys.com/products/neo65-1",
+      "options": [
+        {
+          "name": "Body",
+          "position": 1,
+          "values": [
+            "Black",
+            "Green",
+            "Navy",
+            "Purple",
+            "Red",
+            "Silver",
+            "Babyblue",
+            "Grey",
+            "Champagne",
+            "Chestnut",
+            "E-coated Milky White",
+            "Spray-coated Cream",
+            "Spray-coated Retro White",
+            "E-coated White"
+          ]
+        }
+      ]
+    },
+    "neo80": {
+      "source": "https://divinikey.com/products/qwertykeys-neo80-case",
+      "options": [
+        {
+          "name": "Top Case",
+          "position": 1,
+          "values": [
+            "Anodized Champagne",
+            "Anodized Green",
+            "Anodized Purple",
+            "Anodized Navy",
+            "Anodized Red",
+            "Anodized Baby Blue",
+            "Anodized Black",
+            "Anodized Silver",
+            "Spray-coated White",
+            "Spray-coated Retro White",
+            "Spray-coated Cream"
+          ]
+        },
+        {
+          "name": "Bottom Case",
+          "position": 2,
+          "values": [
+            "Same as top",
+            "Anodized Silver Bottom",
+            "Anodized Champagne"
+          ]
+        }
+      ]
+    },
+    "zoom": {
+      "source": "https://cannonkeys.com/products/zoom75",
+      "options": [
+        {
+          "name": "Case Color",
+          "position": 1,
+          "values": [
+            "EE Black",
+            "EE Milk Tea",
+            "EE Navy",
+            "EE Plum",
+            "EE Red",
+            "EE Sky Blue",
+            "EE Strawberry Ice Cream",
+            "EE White",
+            "EE Wild Green",
+            "SE Black",
+            "SE Lavender",
+            "SE Orange",
+            "SE White",
+            "EE Gray",
+            "EE Lilac",
+            "GT Silver",
+            "SE Space Gray"
+          ]
+        },
+        {
+          "name": "Knob & Weight",
+          "position": 2,
+          "values": [
+            "Ano Black",
+            "E-White",
+            "PVD Black",
+            "PVD Prism",
+            "Ano Gold",
+            "Ano Rose",
+            "Ano Pink",
+            "PVD Gold",
+            "PVD Silver"
+          ]
+        },
+        {
+          "name": "PCB",
+          "position": 3,
+          "values": [
+            "Flex Cut Tri-Mode PCB",
+            "Non Flex Cut Tri-Mode PCB"
+          ]
+        }
+      ]
+    },
+    "lucky": {
+      "source": "https://item.gmarket.co.kr/Item/ItemDetailV2?goodscode=4583694405",
+      "options": [],
+      "next": "Manufacturer and product identity unresolved"
+    }
+  },
+  "switches": [
+    {
+      "id": "amiya",
+      "brand": "Wingtree",
+      "name": "Amiya",
+      "type": "Tactile",
+      "source": "https://divinikey.com/products/wingtree-amiya-tactile-switches-1",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/wingtree-amiya-tactile-switches-6894189.webp?v=1797049388",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/wingtree-amiya-tactile-switches-5480460.webp?v=1797049388",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/wingtree-amiya-tactile-switches-1439110.webp?v=1797049388",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/wingtree-amiya-tactile-switches-8336329.webp?v=1797049388",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/wingtree-amiya-tactile-switches-9671598.webp?v=1797049388",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/wingtree-amiya-tactile-switches-5480460.webp?v=1797049388"
+      },
+      "detail": "Aqua cap, brown base and ivory cross",
+      "plastic": "LY/PA66/LY",
+      "travel": 3.3,
+      "force": 37
+    },
+    {
+      "id": "hollowtip",
+      "brand": "BSUN",
+      "name": "Hollow Tip",
+      "type": "Tactile",
+      "source": "https://divinikey.com/products/bsun-hollow-tip-tactile-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/bsun-hollow-tip-tactile-switches-3579870.webp?v=1795058288",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/bsun-hollow-tip-tactile-switches-6030254.webp?v=1795058287",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/bsun-hollow-tip-tactile-switches-2702005.webp?v=1795058288",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/bsun-hollow-tip-tactile-switches-8437767.webp?v=1795058288",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/bsun-hollow-tip-tactile-switches-2123630.webp?v=1795058288",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/bsun-hollow-tip-tactile-switches-6030254.webp?v=1795058287"
+      },
+      "detail": "Translucent pink cover, black stem and base",
+      "plastic": "PC/Nylon/POM mix",
+      "travel": 3.1,
+      "force": null
+    },
+    {
+      "id": "sakuralinear",
+      "brand": "Huano",
+      "name": "Sakura V2",
+      "type": "Linear",
+      "source": "https://divinikey.com/products/huano-sakura-v2-linear-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/huano-sakura-v2-linear-switches-6344498.webp?v=1794364987",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/huano-sakura-v2-linear-switches-8777602.webp?v=1794364987",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/huano-sakura-v2-linear-switches-9098665.webp?v=1794364987",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/huano-sakura-v2-linear-switches-3934859.webp?v=1794364987",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/huano-sakura-v2-linear-switches-9224024.webp?v=1794364988",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/huano-sakura-v2-linear-switches-8777602.webp?v=1794364987"
+      },
+      "detail": "Blush pink body with a walled pink stem",
+      "plastic": "POK/Nylon/POM",
+      "travel": 3.6,
+      "force": 35
+    },
+    {
+      "id": "orange",
+      "brand": "Lichicx",
+      "name": "Orange Silent",
+      "type": "Tactile",
+      "source": "https://divinikey.com/products/lichicx-orange-silent-light-tactile-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-orange-silent-light-tactile-switches-1853321.webp?v=1792809321",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-orange-silent-light-tactile-switches-3357424.webp?v=1792809321",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-orange-silent-light-tactile-switches-9034062.webp?v=1792809322",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-orange-silent-light-tactile-switches-3333009.webp?v=1792809321",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-orange-silent-light-tactile-switches-7292393.webp?v=1792809321",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-orange-silent-light-tactile-switches-3357424.webp?v=1792809321"
+      },
+      "detail": "Orange rails with pale damper inserts",
+      "plastic": "PC/Nylon/POM",
+      "travel": 3.6,
+      "force": 40
+    },
+    {
+      "id": "sakuratac",
+      "brand": "Huano",
+      "name": "Sakura Tactile",
+      "type": "Tactile",
+      "source": "https://divinikey.com/products/huano-sakura-tactile-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/huano-sakura-tactile-switches-1283667.webp?v=1791525669",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/huano-sakura-tactile-switches-8827672.webp?v=1791525669",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/huano-sakura-tactile-switches-3075907.webp?v=1791525669",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/huano-sakura-tactile-switches-2552048.webp?v=1791525669",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/huano-sakura-tactile-switches-4225092.webp?v=1791525669",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/huano-sakura-tactile-switches-8827672.webp?v=1791525669"
+      },
+      "detail": "Pale cap with darker base and open cross",
+      "plastic": "POK/Nylon/POM",
+      "travel": 3.1,
+      "force": 45
+    },
+    {
+      "id": "snowflake",
+      "brand": "HMX",
+      "name": "Snowflake",
+      "type": "Linear",
+      "source": "https://divinikey.com/products/hmx-snowflake-linear-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-snowflake-linear-switches-9352974.webp?v=1790406135",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-snowflake-linear-switches-6353348.webp?v=1790406134",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-snowflake-linear-switches-1502145.webp?v=1790406135",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-snowflake-linear-switches-7492807.webp?v=1790406134",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-snowflake-linear-switches-9890646.webp?v=1790406135",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-snowflake-linear-switches-6353348.webp?v=1790406134"
+      },
+      "detail": "Frosted white shell and pale diffuser",
+      "plastic": "PA12/P4/H2",
+      "travel": 3.6,
+      "force": 45
+    },
+    {
+      "id": "mochi",
+      "brand": "HMX",
+      "name": "Mochi",
+      "type": "Linear",
+      "source": "https://divinikey.com/products/hmx-mochi-linear-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-mochi-linear-switches-3218613.webp?v=1790406135",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-mochi-linear-switches-7469213.webp?v=1790406135",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-mochi-linear-switches-4572784.webp?v=1790406135",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-mochi-linear-switches-8993637.webp?v=1790406134",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-mochi-linear-switches-4228554.webp?v=1790406134",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-mochi-linear-switches-7469213.webp?v=1790406135"
+      },
+      "detail": "Lilac shell and enclosed slider",
+      "plastic": "PA66/P4/H2",
+      "travel": 4,
+      "force": 45
+    },
+    {
+      "id": "taro",
+      "brand": "Lichicx",
+      "name": "Taro Puree Silent",
+      "type": "Tactile",
+      "source": "https://divinikey.com/products/lichicx-taro-puree-silent-tactile-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-taro-puree-silent-tactile-switches-4718297.webp?v=1788983411",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-taro-puree-silent-tactile-switches-6271385.webp?v=1788983411",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-taro-puree-silent-tactile-switches-1824019.webp?v=1788983411",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-taro-puree-silent-tactile-switches-1135771.webp?v=1788983411",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-taro-puree-silent-tactile-switches-4546727.webp?v=1788983411",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-taro-puree-silent-tactile-switches-6271385.webp?v=1788983411"
+      },
+      "detail": "Pale lavender housing and ivory guard",
+      "plastic": "PC/PA66/POM + silicone",
+      "travel": 3.8,
+      "force": 45
+    },
+    {
+      "id": "golden",
+      "brand": "Keygeek",
+      "name": "Golden 45g",
+      "type": "Linear",
+      "source": "https://divinikey.com/products/keygeek-golden-linear-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/keygeek-golden-linear-switches-4365374.webp?v=1787414589",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/keygeek-golden-linear-switches-9055077.webp?v=1787414589",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/keygeek-golden-linear-switches-5392414.webp?v=1787414589",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/keygeek-golden-linear-switches-2806001.webp?v=1787414589",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/keygeek-golden-linear-switches-9809959.webp?v=1787414589",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/keygeek-golden-linear-switches-9055077.webp?v=1787414589"
+      },
+      "detail": "Mustard housing and ivory cross",
+      "plastic": "PA66/PA66/U6",
+      "travel": 3.6,
+      "force": 37
+    },
+    {
+      "id": "waverider",
+      "brand": "HMX",
+      "name": "Waverider V2",
+      "type": "Tactile",
+      "source": "https://divinikey.com/products/hmx-waverider-v2-tactile-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-waverider-v2-tactile-switches-7157817.webp?v=1784997735",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-waverider-v2-tactile-switches-9590646.webp?v=1784997734",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-waverider-v2-tactile-switches-2076480.webp?v=1784997735",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-waverider-v2-tactile-switches-3181302.webp?v=1784997735",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-waverider-v2-tactile-switches-6260230.webp?v=1784997735",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-waverider-v2-tactile-switches-9590646.webp?v=1784997734"
+      },
+      "detail": "Transparent blue roof over blue base",
+      "plastic": "PC/PA66/POM",
+      "travel": 3.8,
+      "force": 42
+    },
+    {
+      "id": "peach",
+      "brand": "Outemu",
+      "name": "Silent Peach V3",
+      "type": "Linear",
+      "source": "https://divinikey.com/products/outemu-silent-peach-v3-linear-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/outemu-silent-peach-v3-linear-switches-2195436.webp?v=1783002312",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/outemu-silent-peach-v3-linear-switches-1167400.webp?v=1783002310",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/outemu-silent-peach-v3-linear-switches-5492425.webp?v=1783002312",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/outemu-silent-peach-v3-linear-switches-2398308.webp?v=1783002311",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/outemu-silent-peach-v3-linear-switches-2929105.webp?v=1783002311",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/outemu-silent-peach-v3-linear-switches-1167400.webp?v=1783002310"
+      },
+      "detail": "Rose translucent housing and yellow shield",
+      "plastic": "PA66/PA66/POM",
+      "travel": 3.3,
+      "force": 40
+    },
+    {
+      "id": "bluecheese",
+      "brand": "Keygeek",
+      "name": "Blue Cheese V2 42g",
+      "type": "Linear",
+      "source": "https://divinikey.com/products/keygeek-blue-cheese-v2-linear-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/keygeek-blue-cheese-v2-linear-switches-8265442.webp?v=1783002311",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/keygeek-blue-cheese-v2-linear-switches-4463977.webp?v=1783002310",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/keygeek-blue-cheese-v2-linear-switches-7410712.webp?v=1783002311",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/keygeek-blue-cheese-v2-linear-switches-9620698.webp?v=1783002310",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/keygeek-blue-cheese-v2-linear-switches-9686244.webp?v=1783002311",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/keygeek-blue-cheese-v2-linear-switches-4463977.webp?v=1783002310"
+      },
+      "detail": "Mint top and cream lower housing",
+      "plastic": "PA66/PA66/L4",
+      "travel": 3.7,
+      "force": 30
+    },
+    {
+      "id": "pudding",
+      "brand": "HMX",
+      "name": "Caramel Pudding V2 45g",
+      "type": "Linear",
+      "source": "https://divinikey.com/products/hmx-caramel-pudding-v2-linear-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-caramel-pudding-v2-linear-switches-1456803.webp?v=1781937250",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-caramel-pudding-v2-linear-switches-2441412.webp?v=1781937249",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-caramel-pudding-v2-linear-switches-4660987.webp?v=1781937250",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-caramel-pudding-v2-linear-switches-1422368.webp?v=1781937249",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-caramel-pudding-v2-linear-switches-1625729.webp?v=1781937250",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-caramel-pudding-v2-linear-switches-2441412.webp?v=1781937249"
+      },
+      "detail": "Ivory cover and dark brown stem",
+      "plastic": "PA12/P4/H1",
+      "travel": 3.7,
+      "force": 37
+    },
+    {
+      "id": "londonfog",
+      "brand": "Owlab",
+      "name": "London Fog V2",
+      "type": "Linear",
+      "source": "https://divinikey.com/products/owlab-london-fog-v2-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/owlab-london-fog-v2-linear-switches-7431802.webp?v=1781937250",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/owlab-london-fog-v2-linear-switches-6756221.webp?v=1781937249",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/owlab-london-fog-v2-linear-switches-9363106.webp?v=1781937249",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/owlab-london-fog-v2-linear-switches-8581101.webp?v=1781937249",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/owlab-london-fog-v2-linear-switches-2902616.webp?v=1781937249",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/owlab-london-fog-v2-linear-switches-6756221.webp?v=1781937249"
+      },
+      "detail": "Sage upper and lower shell with white cross",
+      "plastic": "PC/P1/POM",
+      "travel": 3.5,
+      "force": 43
+    },
+    {
+      "id": "goldenapple",
+      "brand": "Wingtree",
+      "name": "Golden Apple V2",
+      "type": "Tactile",
+      "source": "https://divinikey.com/products/wingtree-golden-apple-v2-tactile-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/wingtree-golden-apple-v2-tactile-switches-3200451.webp?v=1781221690",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/wingtree-golden-apple-v2-tactile-switches-9969068.webp?v=1781221689",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/wingtree-golden-apple-v2-tactile-switches-4719063.webp?v=1781221691",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/wingtree-golden-apple-v2-tactile-switches-9469133.webp?v=1781221690",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/wingtree-golden-apple-v2-tactile-switches-3046130.webp?v=1781221690",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/wingtree-golden-apple-v2-tactile-switches-9969068.webp?v=1781221689"
+      },
+      "detail": "Clear amber upper and lower housing",
+      "plastic": "PC/PEI/LY",
+      "travel": 3.3,
+      "force": 45
+    },
+    {
+      "id": "oilheavy",
+      "brand": "Gateron",
+      "name": "Oil King Heavy Tactile",
+      "type": "Tactile",
+      "source": "https://divinikey.com/products/gateron-oil-king-heavy-tactile-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-oil-king-heavy-tactile-switches-4516611.webp?v=1780584797",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-oil-king-heavy-tactile-switches-4285041.webp?v=1780584794",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-oil-king-heavy-tactile-switches-9493837.webp?v=1780584794",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-oil-king-heavy-tactile-switches-1113833.webp?v=1780584794",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-oil-king-heavy-tactile-switches-6931272.webp?v=1780584794",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-oil-king-heavy-tactile-switches-4285041.webp?v=1780584794"
+      },
+      "detail": "Black shell, pale yellow cross, dark spring",
+      "plastic": "Nylon/Ink/POM",
+      "travel": 3.4,
+      "force": 60
+    },
+    {
+      "id": "macchiato",
+      "brand": "HMX",
+      "name": "Macchiato V2 50g",
+      "type": "Linear",
+      "source": "https://divinikey.com/products/hmx-macchiato-v2-linear-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-macchiato-v2-linear-switches-6502161.webp?v=1779965232",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-macchiato-v2-linear-switches-6275734.webp?v=1779965231",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-macchiato-v2-linear-switches-8945217.webp?v=1779965232",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-macchiato-v2-linear-switches-4815007.webp?v=1779965231",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-macchiato-v2-linear-switches-8730538.webp?v=1779965232",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/hmx-macchiato-v2-linear-switches-6275734.webp?v=1779965231"
+      },
+      "detail": "White upper, coffee base and slider",
+      "plastic": "PA12/PA2/POK",
+      "travel": 3.8,
+      "force": 42
+    },
+    {
+      "id": "strawberry",
+      "brand": "Gateron",
+      "name": "Strawberry Smoothie",
+      "type": "Linear",
+      "source": "https://divinikey.com/products/gateron-strawberry-smoothie-linear-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-strawberry-smoothie-linear-switches-1071898.webp?v=1774988831",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-strawberry-smoothie-linear-switches-6488054.webp?v=1774988830",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-strawberry-smoothie-linear-switches-5226878.webp?v=1774988830",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-strawberry-smoothie-linear-switches-4516307.webp?v=1774988830",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-strawberry-smoothie-linear-switches-9956662.webp?v=1774988830",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-strawberry-smoothie-linear-switches-6488054.webp?v=1774988830"
+      },
+      "detail": "Blush POM shell with light guide",
+      "plastic": "POM/POM/POM",
+      "travel": 4,
+      "force": 40
+    },
+    {
+      "id": "petal",
+      "brand": "Cherry",
+      "name": "MX2A Petal",
+      "type": "Tactile",
+      "source": "https://divinikey.com/products/cherry-mx2a-petal-light-tactile-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/cherry-mx2a-petal-light-tactile-switches-9991094.webp?v=1774100291",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/cherry-mx2a-petal-light-tactile-switches-9697158.webp?v=1774100291",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/cherry-mx2a-petal-light-tactile-switches-6784480.webp?v=1774100291",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/cherry-mx2a-petal-light-tactile-switches-1740570.webp?v=1774100291",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/cherry-mx2a-petal-light-tactile-switches-8324119.webp?v=1774100291",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/cherry-mx2a-petal-light-tactile-switches-9697158.webp?v=1774100291"
+      },
+      "detail": "Pink upper and base, deep red open cross",
+      "plastic": "Nylon/Nylon/POM",
+      "travel": 4,
+      "force": 30,
+      "teardown": "https://www.theremingoat.com/blog/cherry-mx-petal-switch-review",
+      "closeups": [
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/c73d49d1-8abd-4449-90ea-861551423206/blwoout.JPG",
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/bc1e60eb-abd0-4a88-afb6-d37319246f6c/topext.JPG",
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/a932a2c7-2d8d-41c5-9794-1845fdf0cd3e/topint.JPG",
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/ebfa02c7-fa6a-48f7-88e2-b504391eeb77/stems.JPG",
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/c6da6e52-ab0a-4bdf-b28f-e7d1213cd8e2/stemsideprofile.JPG",
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/54184b9b-4750-4e30-94b8-39d1434a3418/botint.JPG",
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/94903a87-b66a-419b-b0d3-8fc3c82d6749/botext.JPG"
+      ]
+    },
+    {
+      "id": "mozzarella",
+      "brand": "BSUN",
+      "name": "Mozzarella Cheese",
+      "type": "Tactile",
+      "source": "https://divinikey.com/products/bsun-mozzarella-tactile-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/bsun-mozzarella-cheese-tactile-switches-7448430.webp?v=1771072509",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/bsun-mozzarella-cheese-tactile-switches-9168049.webp?v=1771072508",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/bsun-mozzarella-cheese-tactile-switches-5314210.webp?v=1771072509",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/bsun-mozzarella-cheese-tactile-switches-4086268.webp?v=1771072508",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/bsun-mozzarella-cheese-tactile-switches-3434392.webp?v=1771072509",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/bsun-mozzarella-cheese-tactile-switches-9168049.webp?v=1771072508"
+      },
+      "detail": "Pale yellow lower housing with ivory roof",
+      "plastic": "POK/POM/LY",
+      "travel": 3.3,
+      "force": null
+    },
+    {
+      "id": "harmonic",
+      "brand": "Gateron",
+      "name": "Harmonic",
+      "type": "Clicky",
+      "source": "https://divinikey.com/products/gateron-harmonic-clicky-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-harmonic-clicky-switches-4399246.webp?v=1769639540",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-harmonic-clicky-switches-5791743.webp?v=1769639539",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-harmonic-clicky-switches-9695062.webp?v=1769639539",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-harmonic-clicky-switches-4591095.webp?v=1769639539",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-harmonic-clicky-switches-1248718.webp?v=1769639539",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/gateron-harmonic-clicky-switches-5791743.webp?v=1769639539"
+      },
+      "detail": "Lime translucent roof, pink base, click leaf",
+      "plastic": "PC/PA66/POM",
+      "travel": 4,
+      "force": 65
+    },
+    {
+      "id": "calligraphy",
+      "brand": "Kailh",
+      "name": "Calligraphy",
+      "type": "Linear",
+      "source": "https://divinikey.com/products/kailh-calligraphy-linear-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/kailh-calligraphy-linear-switches-9730164.webp?v=1768094649",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/kailh-calligraphy-linear-switches-7481892.webp?v=1768094648",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/kailh-calligraphy-linear-switches-5864714.webp?v=1768094649",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/kailh-calligraphy-linear-switches-7642189.webp?v=1768094648",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/kailh-calligraphy-linear-switches-1681063.webp?v=1768094649",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/kailh-calligraphy-linear-switches-7481892.webp?v=1768094648"
+      },
+      "detail": "Cream, black cross. Vendor specifies a plastic plate",
+      "plastic": "LCP/LCP/MF",
+      "travel": 3.8,
+      "force": 42
+    },
+    {
+      "id": "jingwan",
+      "brand": "Lichicx",
+      "name": "Jingwan V2 Silent",
+      "type": "Linear",
+      "source": "https://divinikey.com/products/lichicx-jingwan-v2-silent-linear-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-jingwan-v2-silent-linear-switches-384973.webp?v=1734746176",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-jingwan-v2-silent-linear-switches-443230.webp?v=1734746176",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-jingwan-v2-silent-linear-switches-152575.webp?v=1734746176",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-jingwan-v2-silent-linear-switches-484124.webp?v=1734746176",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-jingwan-v2-silent-linear-switches-263761.webp?v=1734746176",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-jingwan-v2-silent-linear-switches-443230.webp?v=1734746176"
+      },
+      "detail": "Pale peach housing, pink guarded stem",
+      "plastic": "POK/PA66/POM + silicone",
+      "travel": 3.8,
+      "force": 49
+    },
+    {
+      "id": "yamatake",
+      "brand": "Lichicx",
+      "name": "Yamatake Silent",
+      "type": "Tactile",
+      "source": "https://divinikey.com/products/lichicx-yamatake-silent-light-tactile-switches",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-yamatake-silent-light-tactile-switches-3968278.webp?v=1775308451",
+        "front": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-yamatake-silent-light-tactile-switches-9602323.webp?v=1775308450",
+        "side": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-yamatake-silent-light-tactile-switches-4732129.webp?v=1775308451",
+        "rear": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-yamatake-silent-light-tactile-switches-5214928.webp?v=1775308450",
+        "bottom": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-yamatake-silent-light-tactile-switches-6460797.webp?v=1775308451",
+        "oblique": "https://cdn.shopify.com/s/files/1/0275/3649/0561/files/lichicx-yamatake-silent-light-tactile-switches-9602323.webp?v=1775308450"
+      },
+      "detail": "Ivory top, lilac base and silenced slider",
+      "plastic": "PC/PA66/POM + silicone",
+      "travel": 3.8,
+      "force": 45
+    },
+    {
+      "id": "cilantro",
+      "brand": "Akko",
+      "name": "Cilantro",
+      "type": "Tactile",
+      "source": "https://akkogear.eu/products/akko-cilantro-switch-tactile-45pcs",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Cilantro-Switch-5.png?v=1745379695",
+        "front": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Cilantro-Switch-1.png?v=1745379689",
+        "side": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Cilantro-Switch-4.png?v=1745379695",
+        "rear": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Cilantro-Switch.png?v=1742553391",
+        "bottom": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Cilantro-Switch-5.png?v=1745379695",
+        "oblique": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Cilantro-Switch-1.png?v=1745379689"
+      },
+      "detail": "Mint lower shell, pale green cover and yellow stem",
+      "plastic": "",
+      "travel": 3.5,
+      "force": 36,
+      "teardown": "https://www.theremingoat.com/blog/akko-cilantro-switch-review",
+      "closeups": [
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/bf87a012-15e8-4bea-a1bc-0309e496c393/blowout.JPG",
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/e30e279a-7c4d-4bed-9647-fc5f78e68146/topext.JPG",
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/4b5db315-b2b1-41fa-a104-8faf0cdfeecf/topint.JPG",
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/c25cec59-cb8f-42c0-a1c5-380129d9d5f7/stmes.JPG",
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/92802a92-32fe-43be-a805-e76abbc17c62/tacbump.JPG",
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/5fc5e91b-3af5-40f0-b918-45c4290c6146/boint.JPG",
+        "https://images.squarespace-cdn.com/content/v1/5e5af256556661723b861bd1/a9b0a03f-c785-45f6-86e8-53d1a1dd2855/botext.JPG"
+      ]
+    },
+    {
+      "id": "bittersweet",
+      "brand": "Akko",
+      "name": "Bittersweet",
+      "type": "Tactile",
+      "source": "https://akkogear.eu/products/akko-bittersweet-tactile-switch",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Bittersweet-Switch-5.png?v=1749609905",
+        "front": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Bittersweet-Switch-3.png?v=1749609905",
+        "side": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Bittersweet-Switch-6.png?v=1749609905",
+        "rear": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Bittersweet-Switch-1.png?v=1749609905",
+        "bottom": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Bittersweet-Switch-5.png?v=1749609905",
+        "oblique": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Bittersweet-Switch-4.png?v=1749609905"
+      },
+      "detail": "Ochre cap over taupe base and tan cross",
+      "plastic": "",
+      "travel": 3.8,
+      "force": 48
+    },
+    {
+      "id": "pianopro",
+      "brand": "Akko",
+      "name": "V3 Piano Pro",
+      "type": "Linear",
+      "source": "https://akkogear.eu/products/v3-piano-pro-switch-45pcs",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/V3-Piano-Pro-Switch-3.png?v=1722497056",
+        "front": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/V3-Piano-Pro-Switch-2.png?v=1722497056",
+        "side": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/V3-Piano-Pro-Switch-5.png?v=1722497056",
+        "rear": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/akko-v3-pro-Piano-Switch-new.png?v=1722497049",
+        "bottom": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/V3-Piano-Pro-Switch-3.png?v=1722497056",
+        "oblique": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/V3-Piano-Pro-Switch-4.png?v=1722497056"
+      },
+      "detail": "White upper, black lower, black stem, diffuser",
+      "plastic": "",
+      "travel": 3.5,
+      "force": 45
+    },
+    {
+      "id": "mirror",
+      "brand": "Akko",
+      "name": "Mirror",
+      "type": "Linear",
+      "source": "https://akkogear.eu/products/akko-mirror-switch-45pcs",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Mirror-Switch-3.png?v=1734491451",
+        "front": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Mirror-Switch-5.png?v=1734491451",
+        "side": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Mirror-Switch-6.png?v=1734491451",
+        "rear": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Mirror-Switch.png?v=1727678859",
+        "bottom": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Mirror-Switch-3.png?v=1734491451",
+        "oblique": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Mirror-Switch-4.png?v=1734491451"
+      },
+      "detail": "Blue stem and base, cool white cover",
+      "plastic": "",
+      "travel": 3.5,
+      "force": 37
+    },
+    {
+      "id": "stellarrose",
+      "brand": "Akko",
+      "name": "Stellar Rose",
+      "type": "Linear",
+      "source": "https://akkogear.eu/products/akko-stellar-rose-switch-45pcs",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Stellar-Rose-Switch-1.png?v=1734491323",
+        "front": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Stellar-Rose-Switch-3.png?v=1734491323",
+        "side": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Stellar-Rose-Switch-4.png?v=1734491323",
+        "rear": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Stellar-Rose-Switch.png?v=1727678975",
+        "bottom": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Stellar-Rose-Switch-1.png?v=1734491323",
+        "oblique": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Stellar-Rose-Switch-2.png?v=1734491323"
+      },
+      "detail": "Pink stem and lower shell with a pale rose top",
+      "plastic": "",
+      "travel": 3.8,
+      "force": 37
+    },
+    {
+      "id": "lotus",
+      "brand": "Kailh",
+      "name": "BOX Lotus",
+      "type": "Tactile",
+      "source": "https://www.kailh.net/products/kailh-box-lotus-light-tactile-switch-set",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0657/6075/5954/files/3_a66903ef-9f64-47eb-be37-479101d90e5e.jpg?v=1788771313",
+        "front": "https://cdn.shopify.com/s/files/1/0657/6075/5954/files/2_188e6ef6-7fb7-49b9-a7b0-ceaed7a5b6ee.jpg?v=1788771305",
+        "side": "https://cdn.shopify.com/s/files/1/0657/6075/5954/files/5_4fe5a7a3-cb2a-4c74-aad2-06ab85f46ae5.jpg?v=1788771305",
+        "rear": "https://cdn.shopify.com/s/files/1/0657/6075/5954/files/1_2879e10f-9ccd-45cc-88d1-31f083c34522.jpg?v=1788771305",
+        "bottom": "https://cdn.shopify.com/s/files/1/0657/6075/5954/files/4_9e46886c-7251-410b-96f8-cef4f43a2c84.jpg?v=1788771305",
+        "oblique": "https://cdn.shopify.com/s/files/1/0657/6075/5954/files/2_188e6ef6-7fb7-49b9-a7b0-ceaed7a5b6ee.jpg?v=1788771305",
+        "detail1": "https://cdn.shopify.com/s/files/1/0657/6075/5954/files/5_7f047933-453a-4cab-9eba-95b6d9f2df7d.jpg?v=1788771312"
+      },
+      "detail": "Opaque white BOX collar and pink housing",
+      "plastic": "",
+      "travel": 3.6,
+      "force": 42
+    }
+  ],
+  "held": [
+    {
+      "name": "Kailh Silent Latte Switch – Smooth, Silent, Sublime",
+      "source": "https://www.kailh.net/products/kailh-silent-latte-switch-smooth-silent-sublime"
+    },
+    {
+      "name": "Kailh MIX-5 Pink Switch Linear Switch Hi-Fi Clack Sound BOX Structure Dustproof for Gaming and Typing",
+      "source": "https://www.kailh.net/products/kailh-mix-5-pink-switch-linear-switch-hi-fi-clack-sound-box-structure-dustproof-for-gaming-and-typing"
+    },
+    {
+      "name": "Kailh Box Arctic Fox Keyboard Switch Mechanical Keyboard Clicky Switch Compatible Cherry MX RGB DIY Switches",
+      "source": "https://www.kailh.net/products/kailh-box-arctic-fox-keyboard-switch-mechanical-keyboard-clicky-switch-compatible-cherry-mx-rgb-diy-switches"
+    },
+    {
+      "name": "Akko Starlit Switch (Linear, 45pcs)",
+      "source": "https://akkogear.eu/products/akko-starlit-linear-switch"
+    },
+    {
+      "name": "Akko Botany Switch (Linear, 45pcs)",
+      "source": "https://akkogear.eu/products/akko-botany-linear-key-switch-45pcs"
+    },
+    {
+      "name": "Gateron Magnetic Jade Ultra HE Switches",
+      "source": "https://divinikey.com/products/gateron-magnetic-jade-ultra-he-switches"
+    },
+    {
+      "name": "HMX Volume 0 Silent Switches",
+      "source": "https://divinikey.com/products/hmx-volume-0-silent-switches"
+    },
+    {
+      "name": "Gateron Magnetic Genty Semi-Silent HE Switches",
+      "source": "https://divinikey.com/products/gateron-magnetic-genty-he-switches"
+    },
+    {
+      "name": "HMX Hades V2 Linear Switches",
+      "source": "https://divinikey.com/products/hmx-hades-v2-linear-switches"
+    },
+    {
+      "name": "Gateron Pro Ultra Glory Linear Switches",
+      "source": "https://divinikey.com/products/gateron-pro-ultra-glory-linear-switches"
+    },
+    {
+      "name": "KBDfans Roller V2 Linear Switches",
+      "source": "https://divinikey.com/products/kbdfans-roller-linear-switches"
+    },
+    {
+      "name": "Swagkeys x Gateron Deepping Linear Switches",
+      "source": "https://divinikey.com/products/gateron-x-swagkeys-deepping-linear-switches"
+    },
+    {
+      "name": "HMX Sillyworks Hyacinth V2 Linear Switches",
+      "source": "https://divinikey.com/products/hmx-sillyworks-hyacinth-v2-switch"
+    },
+    {
+      "name": "WEKT Lucy V5 Silent Linear Switches",
+      "source": "https://divinikey.com/products/lichicx-lucy-silent-linear-switches"
+    },
+    {
+      "name": "Durock Sea Glass Linear Switches",
+      "source": "https://divinikey.com/products/durock-sea-glass-linear-switches"
+    },
+    {
+      "name": "Tecsee Medium Switches",
+      "source": "https://divinikey.com/products/tecsee-medium-switches"
+    },
+    {
+      "name": "SP-Star Marble Soda Linear Switches",
+      "source": "https://divinikey.com/products/sp-star-marble-soda-linear-switches"
+    },
+    {
+      "name": "Zeal Aqua Zilent Silent Tactile Switches",
+      "source": "https://divinikey.com/products/zeal-aqua-zilent-silent-tactile-switches"
+    },
+    {
+      "name": "Zeal Zilent V2 Silent Tactile Switches",
+      "source": "https://divinikey.com/products/zeal-zilent-v2-silent-tactile-switches"
+    },
+    {
+      "name": "Gateron Cap V2 Switches",
+      "source": "https://divinikey.com/products/gateron-cap-v2-switches"
+    },
+    {
+      "name": "JWK Jwick Linear Switches",
+      "source": "https://divinikey.com/products/jwk-jwick-linear-switches"
+    },
+    {
+      "name": "Gateron KS-9 Pro 2.0 Switches",
+      "source": "https://divinikey.com/products/gateron-ks-9-pro-2-0-switches"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-13 · M21 open · M22 sourcing underway
+Updated 2026-12-13 · M22 first survey complete · M23 underway
 
 ## Context
 
@@ -35,7 +35,7 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M20 · Visual acceptance and regression.
 - [ ] M21 · Per-variant physical matching and evidence.
 
-- [ ] M22 · Research 15 additional kits, 20 sets, 30 switches and current kit finishes.
+- [x] M22 · Research 15 additional kits, 20 sets, 30 switches and current kit finishes.
 - [ ] M23 · Release only products with reviewed evidence and kit-specific finishes.
 - [ ] M24 · Numpad, acrylic, hardware and physical validation.
 
@@ -109,10 +109,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M21 first pass pushed as 73d790a. Reopened the limits in verification and split source gathering from release. Catalog expansion is gated on actual multi-angle review.
 
+- Plan pushed as fb644bb. M22 · [Source register](SOURCING.md) now covers 15 additional kits, 20 sets, 52 switch candidates and all ten existing kit identities. Three additional kits, three existing finish groups and 30 additional switches have multi-angle coverage. No new models generated during review.
+
 ## Remaining work
 
-- M22–M23 · Gather revision-specific galleries and finish inventories. No new candidate is approved solely because a page exists.
-
-- M21 stays open. Continue [variant review](VARIANTS.md) with scaled rear and underside shots, exact tooling revisions, lettering outlines and calibrated material references. Obtain exact Lucky75 identification before detailed work. No physical sign-offs yet.
-- Check faint edge streaks on the full-size numpad in software WebGL against hardware rendering. Verify frame time on a physical mobile GPU. Recheck the transition between covered and perforated plate views on acrylic builds.
-- Keep [hardware and recording validation](VERIFICATION.md) separate from geometric acceptance.
+- M23 · Integrate approved studies. Find missing views for 12 additional kits, 20 sets and remaining finish groups.
+- M21 and M23 · Complete [source holds](SOURCING.md) and [physical comparisons](VARIANTS.md). Obtain Lucky75 identification. Test rear and underside scale, exact tooling revisions, lettering outlines and calibrated colors. No physical sign-offs yet.
+- M24 · Compare faint numpad edge streaks in software and hardware WebGL. Test acrylic occlusion and plate transitions. Measure frame times on a physical mobile GPU. Keep [recording validation](VERIFICATION.md) separate.
