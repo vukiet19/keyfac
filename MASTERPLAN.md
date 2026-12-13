@@ -142,3 +142,34 @@ The previous renderer reused an ANSI template, three colors and a generic backpl
 
 ### M16 · Regression and release
 Run model and browser suites, including fixed/custom swaps and import conflicts. Inspect and publish current captures and note the limits of photo-derived geometry. Push milestones with the progress log.
+
+## Fifth iteration · Blender assets and design validation · 13 December 2026
+
+Goal: a reproducible asset library in millimeters with a provenance trail down to the SKU and revision. The existing studio, audio, fixed kit constraints, custom drafts, quick menus, exploded and underside views must keep working offline.
+
+### M17 · Establish the reference record
+
+1. Inventory local modeling tools and check the glTF exporter with factory settings and automatic scripts disabled. Keep unrelated scenes out of the public repository. Store authoring scripts beside source control and transient .blend files in .audit.
+2. Index the 10 retail sets, 10 fixed kits and 30 switches. Keep original themes and adapted profiles marked as Keyfac designs. Separate dimensional evidence, visual evidence, inferred geometry and unverified claims. Use [the audit protocol](DESIGN-AUDIT.md) and [the source register](REFERENCES.md).
+3. Choose a cross-section for the first inspection pass: WOBKEY Rainy75 Standard, GMK CYL Yeeti, CHERRY MX Black. Compare against official drawings where available. Flag extrapolations for related products individually.
+
+### M18 · Offline modeling and quality controls
+
+1. Export the canonical kit and profile inputs from TypeScript. Use Blender Python for rounded milled housings, through openings and recessed USB seats. Keep the underside accessories independently editable.
+2. Author concave row masters and convex spacebar masters, hollow undersides and MX mounts. Keep the crown, skirt, corner radii and legend coordinates consistent when changing width.
+3. Build switch parts around a plate datum. Separate plunger, shell, recesses, contact blades and PCB locators. Apply family-specific differences and preserve an independent Topre path.
+4. Export local GLB at meter scale with named meshes. Audit dimensions after export, validate with Khronos glTF Validator, reject missing nodes and external references. Check triangle count and transfer cost. Keep source data and binaries together.
+
+### M19 · Three.js studio
+
+1. Load the geometry once. Share templates between builds and the catalog renderer. Keep user colors, per-key legends, interaction, camera fit and a functional fallback if an asset fails.
+2. Improve reflections, edge highlights, shadowing and part inspection. Provide a way to inspect individual caps, including their undersides. Check desktop and mobile.
+3. Re-render the product catalog from the new geometry. Verify mounts, recesses, legend placement, key travel and fixed-kit guards. Test loading in isolation and switching products repeatedly.
+
+### M20 · First visual acceptance
+
+Rebuild and run browser tests. Record representative top, oblique, rear, underside, switch and cap captures. Publish measured results and outstanding needs. Regression and dimensional tests establish implementation consistency. Design sign-off requires independent comparison to the exact variant.
+
+### M21 · Physical matching backlog
+
+Run the review sheet per SKU in priority order. Resolve unknown revisions before publishing an exact match. Replace family approximations only when evidence supports them. Retain dated evidence, measurements, test fixtures and a revision diff for each promotion. Re-run the catalog renders and browser checks for every changed asset.

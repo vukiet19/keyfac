@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-12 · M16 complete
+Updated 2026-12-13 · M17 complete · M18 underway
 
 ## Context
 
@@ -28,6 +28,12 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M14 · Fixed kit dimensions, compatibility and key printing.
 - [x] M15 · Shared product renders, 3D desk and stable quick menus.
 - [x] M16 · Regression, screenshots and publication.
+
+- [x] M17 · Product audit protocol and toolchain check.
+- [ ] M18 · Blender source, GLB export and validation.
+- [ ] M19 · Studio integration and previews.
+- [ ] M20 · Visual acceptance and regression.
+- [ ] M21 · Per-variant physical matching and evidence.
 
 ## Work log
 
@@ -87,6 +93,8 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M15 pushed as 09de308. M16 · Production build, Chrome desktop and touch integration, WebGL-free catalog, workbench, Firefox, WebKit and emulated phones passed. Reviewed assembly and inspected the end-on view. Closed a gap in the room below the desk. Switched phone menus to a vertical list with a sticky browse link. Rechecked 18 WebGL buffers, mobile touch and overflow after the refinements. Published the reference limits and five current captures.
 
+- M16 pushed as 7733e84. Verified Blender 5.2.3 LTS and glTF 2.0 exporter. Recorded the reference protocol, first anchors and separate evidence requirements in DESIGN-AUDIT.md.
+
 ## Remaining work
 
-All planned software milestones through M16 have shipped. Further accuracy work requires reliable dimensional drawings and front, port and underside references, especially BOYI Lucky75. Validate manufacturer-specific glyphs, pigments, port offsets and hardware tolerances against physical samples. Real phones, native Safari, listening tests and loopback latency remain unverified as described in VERIFICATION.md.
+Generate and validate Blender assets, integrate with the stage and catalog, review captures and publish the variant inventory. Physical comparison and device checks remain open.
