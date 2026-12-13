@@ -120,14 +120,34 @@
       }
     },
     "neo60core": {
-      "name": "Neo Studio Neo60 Core",
+      "brand": "Neo Studio",
+      "name": "Neo60 Core",
       "source": "https://www.qwertykeys.com/products/neo60",
-      "samples": [
-        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/10_4eae2289-8b61-4f07-92f9-af8bcb5634a9.png?v=1756711038",
-        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_black_7535fc69-65e9-4a3c-bbde-e8f7c98f5ddb.png?v=1745651015",
-        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_teal_d85720c0-4ec6-40da-a5a2-ac4809173733.png?v=1745651015"
+      "options": [
+        "Anodized Black",
+        "Anodized Silver",
+        "Anodized Teal",
+        "Anodized Grey-gold",
+        "Anodized Grey",
+        "Anodized Red",
+        "Spray-coated Retro White",
+        "Spray-coated Nebula"
       ],
-      "next": "Need rear port and a side elevation of the one-piece tray."
+      "views": {
+        "top": "https://cdn.store-assets.com/s/402514/f/14738666.png",
+        "front": "https://cdn.store-assets.com/s/402514/i/97865876.png?width=1024",
+        "rear": "https://cdn.store-assets.com/s/402514/f/14738666.png",
+        "side": "https://cdn.store-assets.com/s/402514/i/89867836.png?width=1024",
+        "bottom": "https://cdn.store-assets.com/s/402514/i/89867664.webp?width=1024",
+        "oblique": "https://cdn.store-assets.com/s/402514/i/97862184.png?width=1024"
+      },
+      "finishes": {
+        "Anodized Teal": "https://cdn.store-assets.com/s/402514/i/97862184.png?width=1024",
+        "Anodized Grey-gold": "https://cdn.store-assets.com/s/402514/i/97865876.png?width=1024",
+        "Anodized Silver": "https://cdn.store-assets.com/s/402514/i/97862177.png?width=1024",
+        "Spray-coated Nebula": "https://cdn.store-assets.com/s/402514/i/97862179.png?width=1024"
+      },
+      "note": "Inset rectangular weight, corner arcs, circular split emblem."
     },
     "qk101": {
       "name": "Qwertykeys QK101 WK",
@@ -150,15 +170,39 @@
       "next": "Check LCD module position, USB opening, rear edge and side section."
     },
     "neo75cu": {
-      "name": "Neo Studio Neo75 Cu",
+      "brand": "Neo Studio",
+      "name": "Neo75 Cu",
       "source": "https://www.qwertykeys.com/products/neo75cu",
-      "samples": [
-        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/neo75-72.jpg?v=1756712434",
-        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/15_3c8434a6-0480-4097-961d-12c68b99cacf.png?v=1756712434",
-        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_bottom_copper_bottom.png?v=1756712434",
-        "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_green_34ad4fd1-512f-44b2-89ee-71a99adb19da.png?v=1756712434"
+      "options": [
+        "Anodized Silver",
+        "Anodized Black",
+        "Anodized Grey",
+        "Anodized Navy",
+        "Anodized Purple",
+        "Anodized Burgundy",
+        "Anodized Green",
+        "Anodized Grey-gold",
+        "Spray-coated White*"
       ],
-      "next": "Need external seam, section, port and installed badge."
+      "views": {
+        "top": "https://cdn.store-assets.com/s/402514/i/92861088.png?width=1024",
+        "front": "https://cdn.store-assets.com/s/402514/i/83652528.webp?width=1024",
+        "rear": "https://cdn.store-assets.com/s/402514/f/14234105.png",
+        "side": "https://cdn.store-assets.com/s/402514/i/83652528.webp?width=1024",
+        "bottom": "https://cdn.store-assets.com/s/402514/i/83652529.webp?width=1024",
+        "oblique": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/neo75-72.jpg?v=1756712434"
+      },
+      "finishes": {
+        "Anodized Silver": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_silver_545f6db4-abbc-4f4d-b7d9-724f4723549a.png?v=1756712434",
+        "Anodized Black": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_black_d789157d-307f-4da6-b837-e4d103620ad5.png?v=1756712434",
+        "Anodized Burgundy": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_burgundy.png?v=1756712434",
+        "Anodized Green": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_green_34ad4fd1-512f-44b2-89ee-71a99adb19da.png?v=1756712434",
+        "Anodized Grey": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_grey_33b68fc3-693a-48ba-9262-e4c53d02c432.png?v=1756712434",
+        "Anodized Purple": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_purple_b05fa457-c087-40b1-a043-c4cdad7f8915.png?v=1756712434",
+        "Anodized Grey-gold": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_grey_gold.png?v=1756712434",
+        "Anodized Navy": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_anodized_navy_6c603731-6ddf-41db-9d7c-12dc8dd3ed4a.png?v=1756712434"
+      },
+      "note": "Copper lower, stepped counterweight, top right compass and centered rear socket."
     },
     "neoergo": {
       "name": "Neo Studio Neo Ergo",
@@ -246,14 +290,38 @@
       "next": "Need a straight rear view and unambiguous port detail before tracing the open lattice."
     },
     "zen65": {
-      "name": "WOBKEY Zen 65 Lite",
+      "brand": "WOBKEY",
+      "name": "Zen65 Ultra",
       "source": "https://www.wobkey.com/products/wobkey-zen-65-quick-release-tri-mode-mechanical-keyboard",
-      "samples": [
-        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/1_f97c461c-267c-4021-92cb-43fc617dc70e.jpg?v=1760178090",
-        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/be75948d94c5bdb198ff130219588495.jpg?v=1760178090",
-        "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/8c78f92703a1045698e910cb164ecb4a.jpg?v=1760178090"
+      "options": [
+        "Lite Black",
+        "Lite Silver",
+        "Lite White",
+        "Lite Pink",
+        "Ultra Black",
+        "Ultra Silver",
+        "Ultra Warm Silver",
+        "Ultra Red",
+        "Ultra White Gold",
+        "Ultra Pink Gold"
       ],
-      "next": "Need Lite side, port and latch close-up. Separate Ultra decoration."
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/11.png?v=1760005061&width=600",
+        "front": "https://cdn.mos.cms.futurecdn.net/iqjwmiDonKKnfbCp7yEZ7k.jpg",
+        "rear": "https://cdn.mos.cms.futurecdn.net/sNyMAWupQVehPYAquGxNEk.jpg",
+        "side": "https://cdn.mos.cms.futurecdn.net/sBrUp7SuPHgBPmiqcdv9Bk.jpg",
+        "bottom": "https://cdn.mos.cms.futurecdn.net/cz58Hj8WxkTDi9uLsfMKCk.jpg",
+        "oblique": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/8.png?v=1760005075&width=600"
+      },
+      "finishes": {
+        "Ultra White Gold": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/beb904c5bc731c9af505258ca5b577f4.jpg?v=1760178090",
+        "Ultra Black": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/b7a1cde72b6964f3b3bc74371a6f9a65.jpg?v=1760178090",
+        "Ultra Silver": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/cd257bec97d35a9866f4cbf65eaf1deb.jpg?v=1760178090",
+        "Ultra Warm Silver": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/b62131171ff93055bf899a6b11636ef2.jpg?v=1760178090",
+        "Ultra Red": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/1ef853e78ba687ccb859b750303c2456.jpg?v=1760178090",
+        "Ultra Pink Gold": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/654f47a612794c9257bb926cc32ffed8.jpg?v=1760178090"
+      },
+      "note": "Ultra only. Single low centered port, curved weight and center tag with switch underneath."
     },
     "crush80": {
       "name": "WOBKEY Crush 80 Reboot Pro",
@@ -276,6 +344,252 @@
         "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/2_f11b9356-a506-4525-93fc-89c26ad72bd1.jpg?v=1785398702"
       ],
       "next": "Missing rear and bottom of the exact Pro revision. Do not reuse Ultra photography."
+    },
+    "impact": {
+      "brand": "PMOKEY",
+      "name": "Impact 80",
+      "source": "https://www.wobkey.com/products/impact-80-keyboard",
+      "options": [
+        "Ultra Black(Frost Switch)",
+        "Pro Sunset(Cheese Switch)",
+        "Pro Forest(Cheese Switch)",
+        "Standard Mist(Polar Switch)",
+        "Ultra Black(Frost Switch-DE ISO)",
+        "Ultra Black(Frost Switch-Nordic ISO)"
+      ],
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/6_457477a1-432d-436e-a9a6-0d0d639579ee.jpg?v=1773813502",
+        "front": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/3bd2517dd6ffc96402333fc1625750d4.jpg?v=1773813502",
+        "rear": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/4_a906a93b-0efe-4d4f-80ed-283c6a06a3d6.jpg?v=1773813502",
+        "side": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/7_9505f803-3d09-46d3-b4e1-798cce94a342.jpg?v=1773813502",
+        "bottom": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/bk_bbb66463-642e-4bbf-bce1-3ae582096472.png?v=1773813502",
+        "oblique": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/gr_29fa89d5-03d0-461c-a788-45c737d19f11.png?v=1773813502"
+      },
+      "finishes": {
+        "Ultra Black": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/bk_bbb66463-642e-4bbf-bce1-3ae582096472.png?v=1773813502",
+        "Pro Sunset": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/or_0529320d-9573-4c96-ac59-2ca5bbfdf643.png?v=1773813502",
+        "Pro Forest": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/gr_29fa89d5-03d0-461c-a788-45c737d19f11.png?v=1773813502",
+        "Standard Mist": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/bl_4e90ee80-a623-4153-bf19-a6f4036a8071.png?v=1773813502"
+      },
+      "note": "ANSI TKL, twin sliders, perimeter light, right status bar and folding feet."
+    },
+    "aurora": {
+      "brand": "PMOKEY",
+      "name": "Aurora 80",
+      "source": "https://www.wobkey.com/products/pmo-aurora-80-cnc-aluminum-keyboard",
+      "options": [
+        "Pro Black",
+        "Pro Silver",
+        "Pro Warm Silver",
+        "Ultra Purple",
+        "Ultra Blue"
+      ],
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/22.jpg?v=1772766920",
+        "front": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/5_ef7071ba-0036-441c-95ea-d4484bc890d7.jpg?v=1772766920",
+        "rear": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/16.jpg?v=1772766920",
+        "side": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/19.jpg?v=1772766920",
+        "bottom": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/UA80Blue.jpg?v=1772766920",
+        "oblique": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/UA80Pur.jpg?v=1772766920"
+      },
+      "finishes": {
+        "Ultra Blue": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/UA80Blue.jpg?v=1772766920",
+        "Ultra Purple": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/UA80Pur.jpg?v=1772766920",
+        "Pro Black": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/PA80BK.jpg?v=1772766920",
+        "Pro Silver": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/PA80Sil.jpg?v=1772766920",
+        "Pro Warm Silver": "https://cdn.shopify.com/s/files/1/0665/1484/5931/files/PA80WSil.jpg?v=1772766920"
+      },
+      "note": "Side wedge, waist USB, round indicator, polished rear bar and red plaque."
+    },
+    "m1v5": {
+      "brand": "MonsGeek",
+      "name": "M1 V5 VIA",
+      "source": "https://monsgeek.eu/products/monsgeek-m1-v5-via-custom-mechanical-keyboard-us-series",
+      "options": [
+        "Timeline",
+        "Recycling",
+        "The Runner System",
+        "1980",
+        "WOB"
+      ],
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0734/3033/5775/files/MonsGeek-M1V5-White-Timeline.png?v=1745571217",
+        "front": "https://cdn.shopify.com/s/files/1/0734/3033/5775/files/MonsGeek-M1-V5-US-Timeline-right-side.png?v=1745571217",
+        "rear": "https://cdn.shopify.com/s/files/1/0734/3033/5775/files/MonsGeek-M1-V5-US-Timeline-back.png?v=1745571217",
+        "side": "https://cdn.shopify.com/s/files/1/0734/3033/5775/files/MonsGeek-M1-V5-US-Timeline-side.png?v=1745571217",
+        "bottom": "https://cdn.shopify.com/s/files/1/0734/3033/5775/files/MonsGeek-M1-V5-US-The-Runner-System-sides.png?v=1745571217",
+        "oblique": "https://cdn.shopify.com/s/files/1/0734/3033/5775/files/MonsGeek-M1-V5-US-Timeline-front-back-side.png?v=1745571217"
+      },
+      "finishes": {
+        "White": "https://cdn.shopify.com/s/files/1/0734/3033/5775/files/MonsGeek-M1V5-White-Timeline.png?v=1745571217",
+        "Black": "https://cdn.shopify.com/s/files/1/0734/3033/5775/files/MonsGeek-M1-V5-US-WOB_f213f746-df4c-4413-ba90-0bd73f58bc5a.png?v=1745571217"
+      },
+      "note": "US VIA gallery, centered rear port, four strip feet, del key and rotary knob. Exclude HE, ISO and original M1W."
+    },
+    "wd75": {
+      "brand": "Womier",
+      "name": "WD75 V2",
+      "source": "https://www.womierkeyboard.com/products/womier-wd75-75-via-support-wireless-wooden-keyboard",
+      "options": [
+        "WD75 V2",
+        "WD75 V2 Ukiyoe",
+        "WD75 V2 Retro",
+        "WD75 V2 Siamese",
+        "WD75 V2 Barebone (with stock switches)"
+      ],
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-wd75-75-via-support-wireless-wooden-keyboard-9286322.jpg?v=1773137602",
+        "front": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-wd75-75-via-support-wireless-wooden-keyboard-9583355.jpg?v=1773137602",
+        "rear": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-wd75-75-via-support-wireless-wooden-keyboard-3132788.jpg?v=1773137603",
+        "side": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-wd75-75-via-support-wireless-wooden-keyboard-2683248.jpg?v=1773137603",
+        "bottom": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-wd75-75-via-support-wireless-wooden-keyboard-9268009.jpg?v=1773137651",
+        "oblique": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-wd75-75-via-support-wireless-wooden-keyboard-9186964.jpg?v=1773137603"
+      },
+      "finishes": {
+        "Walnut": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-wd75-75-via-support-wireless-wooden-keyboard-9268009.jpg?v=1773137651"
+      },
+      "note": "One walnut case. Edition names refer to keycaps. Centered selector pocket and four rubber pads."
+    },
+    "al75": {
+      "brand": "YUNZII",
+      "name": "AL75",
+      "source": "https://www.yunzii.com/products/yunzii-al75-cnc-aluminum-wireless-mechanical-keyboard",
+      "options": [
+        "AL75",
+        "AL75 Pro"
+      ],
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0509/3713/5273/files/16_987a3d0a-63d5-40c2-8ba9-8a95f6c7d714.jpg?v=1722999781",
+        "front": "https://cdn.shopify.com/s/files/1/0509/3713/5273/files/14_4e473150-a31d-4592-a335-2b975cb3690f.jpg?v=1722999782",
+        "rear": "https://cdn.shopify.com/s/files/1/0509/3713/5273/files/10_e1c889ae-be28-419a-b413-c4f8decd14d5.jpg?v=1722999782",
+        "side": "https://cdn.shopify.com/s/files/1/0509/3713/5273/files/10_e1c889ae-be28-419a-b413-c4f8decd14d5.jpg?v=1722999782",
+        "bottom": "https://cdn.shopify.com/s/files/1/0509/3713/5273/files/5_ad256f72-d8b1-4531-8e4f-2e6c35e5e090.jpg?v=1722999781",
+        "oblique": "https://cdn.shopify.com/s/files/1/0509/3713/5273/files/15_22eb7fac-c655-4b4f-b626-48f95ce470b8.jpg?v=1722999781"
+      },
+      "finishes": {
+        "Silver": "https://cdn.shopify.com/s/files/1/0509/3713/5273/files/14_4e473150-a31d-4592-a335-2b975cb3690f.jpg?v=1722999782",
+        "Black": "https://cdn.shopify.com/s/files/1/0509/3713/5273/files/15_22eb7fac-c655-4b4f-b626-48f95ce470b8.jpg?v=1722999781"
+      },
+      "note": "Original 80-key, three interface controls, gold blocker over right arrow, long feet. Exclude Pro photos."
+    },
+    "sk71": {
+      "brand": "Womier",
+      "name": "SK71 Pro",
+      "source": "https://www.womierkeyboard.com/products/womier-sk71-pro",
+      "options": [
+        "Desert with POM Vanilla switches",
+        "Silver Gray with POM Grey V2 switches",
+        "Black with POM Panda switches",
+        "White with POM Piano switches",
+        "[ISO DE/UK] White with POM Piano switches"
+      ],
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-sk71-pro-75-via-support-wireless-aluminum-mechanical-keyboard-9386473.jpg?v=1773137654",
+        "front": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-sk71-pro-75-via-support-wireless-aluminum-mechanical-keyboard-9723603.jpg?v=1773137602",
+        "rear": "https://womierkeyboard.com/cdn/shop/files/5_589d4afc-9fee-44de-8e2f-4e6e37a98ce5.jpg?v=1741320173&width=600",
+        "side": "https://womierkeyboard.com/cdn/shop/files/A_7-1_fec727c5-5b58-4f15-b353-d4b619f13d7c.png?v=1740036930&width=600",
+        "bottom": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-sk71-pro-75-via-support-wireless-aluminum-mechanical-keyboard-2885225.jpg?v=1773137602",
+        "oblique": "https://womierkeyboard.com/cdn/shop/files/maxresdefault_b12299a2-cc8f-49cf-92f2-93ac7c30fe4e.webp?v=1744005616&width=600"
+      },
+      "finishes": {
+        "Black": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-sk71-pro-75-via-support-wireless-aluminum-mechanical-keyboard-2885225.jpg?v=1773137602",
+        "White": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-sk71-pro-75-via-support-wireless-aluminum-mechanical-keyboard-4218130.jpg?v=1773137601",
+        "Silver Gray": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-sk71-pro-75-via-support-wireless-aluminum-mechanical-keyboard-8310703.jpg?v=1773137601",
+        "Desert": "https://cdn.shopify.com/s/files/1/0564/2289/1591/files/womier-sk71-pro-75-via-support-wireless-aluminum-mechanical-keyboard-2249445.jpg?v=1773137601"
+      },
+      "note": "Screen instead of last two function positions, diffused belt, rear USB below it and wide weight."
+    },
+    "v1tray": {
+      "brand": "YMDK",
+      "name": "60% V1",
+      "source": "https://ymdkey.com/products/ymdk-60-v1-aluminum-alloy-case-compatible-with-wooting-60v2-keyboard-hm66-gh60",
+      "options": [
+        "Anodized Black",
+        "Anodized Purple",
+        "Anodized Red",
+        "Electrophoresis Green",
+        "Electrophoresis Pink",
+        "Electrophoresis White",
+        "Anodized Black(with Brass Weight)",
+        "Anodized Purple(with Brass Weight)",
+        "Anodized Red(with Brass Weight)",
+        "Electrophoresis Green(with Brass Weight)",
+        "Electrophoresis Pink(with Brass Weight)",
+        "Electrophoresis White(with Brass Weight)"
+      ],
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_9201.jpg?v=1769595071",
+        "front": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_9254.jpg?v=1769595878",
+        "rear": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_9259.jpg?v=1769594410",
+        "side": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_9266.jpg?v=1769594411",
+        "bottom": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_9216.jpg?v=1769595071",
+        "oblique": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_9234.jpg?v=1769595173"
+      },
+      "finishes": {
+        "Anodized Black": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_9199.jpg?v=1769595070",
+        "Anodized Purple": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_9234.jpg?v=1769595173",
+        "Anodized Red": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_9218.jpg?v=1769595116",
+        "Electrophoresis Green": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_9304_6e0d8440-1fad-455a-9165-05ad08f175f4.jpg?v=1769595152",
+        "Electrophoresis White": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_9330_f6aa5b8c-1e50-4525-89ba-0eb26883a527.jpg?v=1769770016",
+        "Electrophoresis Pink": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_9259.jpg?v=1769594410"
+      },
+      "note": "61-key GH60 study, left USB, side slots, continuous rubber rails. Brass is internal."
+    },
+    "hollow": {
+      "brand": "YMDK",
+      "name": "Hollow60 V3",
+      "source": "https://ymdkey.com/products/gh60-aluminum-hollow-case",
+      "options": [
+        "V3 Electrophoresis White",
+        "V3 Anodized Black",
+        "V3 Anodized Silver",
+        "V3 Anodized Red",
+        "V3 Anodized Gold",
+        "V3 Electrophoresis Peach Blossom Pink",
+        "V3 Anodized Dark Purple",
+        "V3 Anodized Light Purple",
+        "V3 Pro Engraving Electrophoresis White",
+        "V3 Pro Engraving Anodized Silver",
+        "V3 Pro Engraving Anodized Black",
+        "Only Light Diffuser Plate"
+      ],
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_6050.jpg?v=1768555039",
+        "front": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_5999.jpg?v=1768555039",
+        "rear": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/5_93bf8d30-8a33-43df-911f-5bd993ec5d69.jpg?v=1768555039",
+        "side": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_6014.jpg?v=1768555039",
+        "bottom": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/IMG_5078.jpg?v=1768555039",
+        "oblique": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_6013.jpg?v=1768555039"
+      },
+      "finishes": {
+        "Electrophoresis White": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_6034.jpg?v=1768555039",
+        "Anodized Black": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/IMG_5081.jpg?v=1768555039",
+        "Anodized Red": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_5997.jpg?v=1768555039",
+        "Electrophoresis Peach Blossom Pink": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/IMG_5075_3a636495-d3aa-4c04-992e-9506bf366a3b.jpg?v=1768552998"
+      },
+      "note": "Open V3 ribs, diffuser plate and left GH60 cable. Exclude engraved Pro."
+    },
+    "d0110": {
+      "brand": "YMDK",
+      "name": "M0110 D0110",
+      "source": "https://ymdkey.com/products/m0110-d0110-bluetooth-wired-hot-swappable-gasket-retro-mechanical-keyboard-kit-support-via-vial",
+      "options": [
+        "Beige Case",
+        "Black Case"
+      ],
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0006/5227/9869/products/HHKBANSI_a3fb773e-36c6-42f2-959a-7781453c8862.png?v=1712632831",
+        "front": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_0385.jpg?v=1712632831",
+        "rear": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_4812.jpg?v=1712632316",
+        "side": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_4683_fc1892e9-8e71-4c8c-86eb-68916e504af8.jpg?v=1712632827",
+        "bottom": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_4813.jpg?v=1712632319",
+        "oblique": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_4761.jpg?v=1712632825"
+      },
+      "finishes": {
+        "Beige": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_0385.jpg?v=1712632831",
+        "Black": "https://cdn.shopify.com/s/files/1/0006/5227/9869/files/MG_4812.jpg?v=1712632316"
+      },
+      "note": "Normal ANSI diagram, 7u space and 1u corner blockers, badge, hinged feet, recessed USB module and ID label."
     }
   },
   "caps": {
@@ -959,7 +1273,20 @@
       "source": "https://kbdfans.com/products/tofu40-diy-kit",
       "options": [
         "16 upper and 16 lower options. Confirm names and weight pairing."
-      ]
+      ],
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/1473/3902/files/tofu40-purple-top-16x9-3fa78ff0a2ef.webp?v=1796440591&width=600",
+        "front": "https://cdn.shopify.com/s/files/1/1473/3902/files/tofu40-purple-front-16x9-a9b7667998ec.webp?v=1796440591&width=600",
+        "rear": "https://cdn.shopify.com/s/files/1/1473/3902/files/tofu40-purple-rear-16x9-d38d8ffb729f.webp?v=1796440591&width=600",
+        "side": "https://kbdfans.com/cdn/shop/files/tofu40-silver-pair-c79b9a93aed2.webp?v=1796440591&width=600",
+        "bottom": "https://cdn.shopify.com/s/files/1/1473/3902/files/tofu40-dimension-underside-f947cc25c075.webp?v=1796440591&width=600",
+        "oblique": "https://cdn.shopify.com/s/files/1/1473/3902/files/tofu40-hero-fff2ed24e0f5.webp?v=1796440591&width=600"
+      },
+      "finishes": {
+        "Silver": "https://kbdfans.com/cdn/shop/files/tofu40-silver-pair-c79b9a93aed2.webp?v=1796440591&width=600",
+        "Purple": "https://cdn.shopify.com/s/files/1/1473/3902/files/tofu40-purple-top-16x9-3fa78ff0a2ef.webp?v=1796440591&width=600",
+        "White": "https://cdn.shopify.com/s/files/1/1473/3902/files/tofu40-scene-c2-top-16x9-3ef431569cab.webp?v=1796440591&width=600"
+      }
     },
     "nut": {
       "source": "https://weikav.com/product/weikav-nut65/",

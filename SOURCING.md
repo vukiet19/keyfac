@@ -178,3 +178,22 @@ The new review covers 19 sets from three companies. Read the last column with th
 | [YUNZII Nine-Tailed Fox](https://www.yunzii.com/products/yunzii-nine-tailed-fox-keycap-set) | GK7 | Red alphas, dark modifiers and warm print. |
 | [YMDK Comics Canvas](https://ymdkey.com/products/ymdk-comic-style-complete-full-set-keycaps-mixed-light-keycap-creative-interesting-pbt-cherry-profile-dye-sub-for-mx-mechanical-keyboard) | CHERRY | 141 keys. Drawn outlines, primary modifiers and illustrated spacebar. |
 | [YMDK C64 R2](https://ymdkey.com/products/ymdk-c64-commodore-theme-153-keycaps-cherry-profile-dye-sub) | CHERRY | 147 keys. Cream tops, black legends and colored front bars. |
+
+## M25 · Case review, 13 December 2026
+
+See the [image register](evidence/review.json) for selector inventories and each enabled finish. A separately named edition with the same shell does not create a finish. Also checked [Core](https://www.rebultkeyboards.com/collections/neo60-core/products/neo60-core), [75 Cu](https://www.rebultkeyboards.com/products/neo75-cu) and the [Zen65 Ultra rear, side and tag](https://www.techradar.com/computing/keyboards/wobkey-zen-65-ultra). Tofu40 uses the [KBDfans drawing and color scenes](https://kbdfans.com/products/tofu40-diy-kit). Hold all unpaired colors and any additional combinations. YouTube and social search results did not supply additional verified angles. The original queue below or above remains a discovery log. Replacement designs fill the requested slots.
+
+| Study | Colors | Observations |
+| --- | ---: | --- |
+| [Neo Studio Neo60 Core](https://www.qwertykeys.com/products/neo60) | 4 | Inset rectangular weight, corner arcs, circular split emblem. |
+| [Neo Studio Neo75 Cu](https://www.qwertykeys.com/products/neo75cu) | 8 | Copper lower, stepped counterweight, top right compass and centered rear socket. |
+| [PMOKEY Impact 80](https://www.wobkey.com/products/impact-80-keyboard) | 4 | ANSI TKL, twin sliders, perimeter light, right status bar and folding feet. |
+| [PMOKEY Aurora 80](https://www.wobkey.com/products/pmo-aurora-80-cnc-aluminum-keyboard) | 5 | Side wedge, waist USB, round indicator, polished rear bar and red plaque. |
+| [MonsGeek M1 V5 VIA](https://monsgeek.eu/products/monsgeek-m1-v5-via-custom-mechanical-keyboard-us-series) | 2 | US VIA gallery, centered rear port, four strip feet, del key and rotary knob. Exclude HE, ISO and original M1W. |
+| [Womier WD75 V2](https://www.womierkeyboard.com/products/womier-wd75-75-via-support-wireless-wooden-keyboard) | 1 | One walnut case. Edition names refer to keycaps. Centered selector pocket and four rubber pads. |
+| [YUNZII AL75](https://www.yunzii.com/products/yunzii-al75-cnc-aluminum-wireless-mechanical-keyboard) | 2 | Original 80-key, three interface controls, gold blocker over right arrow, long feet. Exclude Pro photos. |
+| [Womier SK71 Pro](https://www.womierkeyboard.com/products/womier-sk71-pro) | 4 | Screen instead of last two function positions, diffused belt, rear USB below it and wide weight. |
+| [YMDK 60% V1](https://ymdkey.com/products/ymdk-60-v1-aluminum-alloy-case-compatible-with-wooting-60v2-keyboard-hm66-gh60) | 6 | 61-key GH60 study, left USB, side slots, continuous rubber rails. Brass is internal. |
+| [YMDK Hollow60 V3](https://ymdkey.com/products/gh60-aluminum-hollow-case) | 4 | Open V3 ribs, diffuser plate and left GH60 cable. Exclude engraved Pro. |
+| [YMDK M0110 D0110](https://ymdkey.com/products/m0110-d0110-bluetooth-wired-hot-swappable-gasket-retro-mechanical-keyboard-kit-support-via-vial) | 2 | Normal ANSI diagram, 7u space and 1u corner blockers, badge, hinged feet, recessed USB module and ID label. |
+| [WOBKEY Zen65 Ultra](https://www.wobkey.com/products/wobkey-zen-65-quick-release-tri-mode-mechanical-keyboard) | 6 | Ultra only. Single low centered port, curved weight and center tag with switch underneath. |
