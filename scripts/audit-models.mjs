@@ -1,0 +1,84 @@
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import { validateBytes } from 'gltf-validator'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { Box3, Vector3, Raycaster, DoubleSide } from 'three'
+import { dimensions, defaults, enforce } from '../src/model.ts'
+import { kits, profiles } from '../src/products.ts'
+const bytes = new Uint8Array(readFileSync('public/models/library.glb'))
+const report = await validateBytes(bytes)
+assert.equal(
+  report.issues.numErrors + report.issues.numWarnings,
+  0,
+  JSON.stringify(report.issues.messages.slice(0, 4)),
+)
+assert.equal(
+  report.info.resources.some((r) => r.uri),
+  false,
+)
+assert.ok(report.info.totalTriangleCount < 160000 && bytes.length < 3 * 1024 * 1024)
+const { scene } = await new GLTFLoader().parseAsync(bytes.buffer, '')
+scene.updateMatrixWorld()
+let count = 0
+function part(name, x, y, z) {
+  const m = scene.getObjectByName(name)
+  assert.ok(m?.isMesh && m.geometry.attributes.normal, name)
+  const size = new Box3().setFromObject(m, true).getSize(new Vector3()).multiplyScalar(1000).toArray()
+  for (const [i, mm] of [x, y, z].entries())
+    if (mm !== null)
+      assert.ok(Math.abs(size[i] - mm) < 0.05, name + ' ' + size + ' does not match ' + mm)
+  count++
+  return m
+}
+function hits(m, origin, dir, range) {
+  m.material.side = DoubleSide
+  return (
+    new Raycaster(
+      new Vector3(...origin).multiplyScalar(0.001),
+      new Vector3(...dir),
+      0,
+      range * 0.001,
+    ).intersectObject(m).length > 0
+  )
+}
+for (const kit of Object.keys(kits)) {
+  const { w, d, port } = dimensions(enforce({ ...defaults, kit }))
+  const rim = part('rim_' + kit, w * 19.05, 7.8, d * 19.05)
+  part('base_' + kit, w * 19.05 - 1.8, null, d * 19.05 - 1.8)
+  assert.ok(!hits(rim, [0, 20, 0], [0, -1, 0], 20), kit + ' keywell obstructed')
+  for (const [offset, solid] of [
+    [0, false],
+    [-4, false],
+    [4, false],
+    [8, true],
+  ]) {
+    assert.equal(
+      hits(rim, [port * 19.05 + offset, 9.65, (-d * 19.05) / 2 - 2], [0, 0, 1], 20),
+      solid,
+      kit + ' port ' + offset,
+    )
+  }
+}
+for (const p of Object.keys(profiles)) {
+  for (const r of [...(['dsa', 'xda'].includes(p) ? [2] : [0, 1, 2, 3, 4]), 'space']) {
+    const m = part('cap_' + p + '_' + r, 18.05, null, 18.05)
+    assert.equal(hits(m, [0, -1, 0], [0, 1, 0], 4), false, 'hollow skirt ' + p)
+    assert.equal(hits(m, [0, 19, 0], [0, -1, 0], 16), true, 'closed crown ' + p)
+  }
+}
+const cover = part('mx_cover', 15.6, 4.77, 15.6)
+assert.equal(hits(cover, [0, 7, 0], [0, -1, 0], 9), false)
+part('mx_lower', 15.54, 5.41, 15.54)
+part('mx_stem', 4.05, 3.6, 4.05)
+part('mx_slider', 6.63, 4.1, 5.81)
+part('box_guard', 6.05, 3.44, 5.72)
+const socket = part('socket', 5.61, 4.4, 5.61)
+assert.ok(!hits(socket, [0, -1, 0], [0, 1, 0], 8))
+part('usb_shell', 9.36, 3.55, 2.2)
+assert.equal(count, scene.children.length)
+console.log(
+  'Khronos GLB validation passed. %d parts, %d triangles, %d bytes. Geometry checks passed.',
+  count,
+  report.info.totalTriangleCount,
+  bytes.length,
+)

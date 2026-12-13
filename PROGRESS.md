@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-13 · M17 complete · M18 underway
+Updated 2026-12-13 · M18 complete · M19 underway
 
 ## Context
 
@@ -30,7 +30,7 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M16 · Regression, screenshots and publication.
 
 - [x] M17 · Product audit protocol and toolchain check.
-- [ ] M18 · Blender source, GLB export and validation.
+- [x] M18 · Blender source, GLB export and validation.
 - [ ] M19 · Studio integration and previews.
 - [ ] M20 · Visual acceptance and regression.
 - [ ] M21 · Per-variant physical matching and evidence.
@@ -95,6 +95,8 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M16 pushed as 7733e84. Verified Blender 5.2.3 LTS and glTF 2.0 exporter. Recorded the reference protocol, first anchors and separate evidence requirements in DESIGN-AUDIT.md.
 
+- M17 pushed as 29d9771. Generated 61 templates with Blender 5.2.3 LTS. An initial ray test found overlapping socket faces. Triangulating concave faces before conversion to meters cleared the obstruction. Rebuilt and verified all openings, dimensions and zero Khronos warnings or errors.
+
 ## Remaining work
 
-Generate and validate Blender assets, integrate with the stage and catalog, review captures and publish the variant inventory. Physical comparison and device checks remain open.
+Integrate GLB templates and visual inspection in Three.js. Publish the SKU matrix, refreshed previews and test results. Physical validation remains separate.
