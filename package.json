@@ -14,6 +14,7 @@
     "sounds": "node scripts/sounds.mjs",
     "test": "node scripts/browser.mjs",
     "test:workbench": "node scripts/workbench.mjs",
+    "test:expansion":"node scripts/expansion.mjs",
     "test:inspection": "node scripts/inspection.mjs",
     "test:fidelity": "node scripts/fidelity.mjs",
     "test:catalog": "node scripts/catalog.mjs",

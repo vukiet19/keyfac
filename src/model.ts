@@ -1,3 +1,4 @@
+import { finishNames, selectedFinish } from './finishes.ts'
 import {
   profiles,
   rims,
@@ -62,6 +63,7 @@ export const parts = {
   edition: { original: 'Original', ...profiles },
   capMode: { fixed: 'Collection', custom: 'Custom' },
   kit: kitNames,
+  finish: finishNames,
   rim: rims,
   pcbGauge: { thin: '1.2 mm', standard: '1.6 mm', thick: '2.0 mm' },
   pcbFinish: {
@@ -136,6 +138,7 @@ export type Build = typeof colors & { [K in keyof typeof enums]: keyof (typeof e
 export const defaults: Build = {
   ...colors,
   kit: 'custom',
+  finish: 'default',
   rim: 'classic',
   capMode: 'fixed',
   edition: 'original',
@@ -223,6 +226,9 @@ export const chassis: Record<
   nut: [314 / 19.05, 113 / 19.05, 0, 'fr4', 'gasket', 6],
   tofu: [15.48, 5.43, -7, 'alu', 'tray', 7],
   tofu40: [237.17 / 19.05, 99.1 / 19.05, 0, 'alu', 'gasket', 9],
+  neo60cu: [292.3 / 19.05, 108.8 / 19.05, 0, 'alu', 'gasket', 8],
+  neo65cu: [311.35 / 19.05, 108.8 / 19.05, 0, 'alu', 'gasket', 8],
+  neo80cu: [355.5 / 19.05, 134 / 19.05, 0, 'alu', 'gasket', 8],
   neo65: [310.35 / 19.05, 107.8 / 19.05, 0, 'alu', 'ring', 8],
   neo80: [359.5 / 19.05, 141.7 / 19.05, 0, 'pc', 'gasket', 6.5],
   lucky: [16.88, 7.2, 0, 'fr4', 'gasket', 6],
@@ -245,7 +251,7 @@ export function enforce(input: Build): Build {
       plate,
       mount,
       stabilizer: 'stock',
-      foam: b.kit === 'tofu' ? 'none' : 'plate',
+      foam: b.kit === 'tofu' || b.kit.endsWith('cu') ? 'none' : 'plate',
       lighting: 'off',
       light: defaults.light,
       pcbGauge: b.kit === 'nut' || b.kit === 'rainy' ? 'thin' : 'standard',
@@ -259,11 +265,13 @@ export function enforce(input: Build): Build {
     if (!compatible(b.switch)) b.switch = 'black'
     b.case = 'aluminum'
     b.rim = k.rim
-    b.shell = k.shell
-    b.weight = k.weight
+    const f = selectedFinish(b.kit, b.finish)
+    b.finish = f?.id ?? 'default'
+    b.shell = f?.shell ?? k.shell
+    b.weight = f?.weight ?? k.weight
     b.inlay = k.accent
-    b.stripe = k.shell
-  }
+    b.stripe = b.shell
+  } else b.finish = 'default'
   return b
 }
 export function dimensions(b: Build) {
@@ -449,7 +457,7 @@ export function makeBoard(id: Build['layout'], kit: Build['kit'] = 'custom') {
       (arrows
         ? wave
           ? 'AltRight:1.5 ControlRight:1.5'
-          : zoom || rainy || kit === 'm1w'
+          : zoom || rainy || kit === 'neo65cu' || kit === 'm1w'
             ? 'AltRight:1.25 ControlRight:1.25'
             : 'AltRight ControlRight'
         : 'AltRight:1.25 MetaRight:1.25 ContextMenu:1.25 ControlRight:1.25'),

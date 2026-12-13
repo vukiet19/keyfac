@@ -1,3 +1,4 @@
+import { finishes, selectedFinish } from './finishes.ts'
 import { study } from './expansion.ts'
 import {
   take,
@@ -254,7 +255,7 @@ export function studio(
   const prefs = preferences(tell)
   const customFields = {
     theme: ['capMode', 'theme', 'profile', 'material', 'alpha', 'accent', 'mod', 'legends', 'edition'],
-    case: ['kit', 'case', 'rim', 'shell', 'weight', 'inlay', 'stripe'],
+    case: ['kit', 'finish', 'case', 'rim', 'shell', 'weight', 'inlay', 'stripe'],
     hardware: inside,
     sound: tuning,
   } as const
@@ -407,7 +408,9 @@ export function studio(
         b.material.toUpperCase(),
         ...(b.capMode === 'fixed' && b.profile !== setInfo(b.theme).profile ? ['Adapted'] : []),
       ].join(' · '),
-      case: k ? layouts[b.layout] + ' · ' + k.detail : cases[b.case][0] + ' · ' + parts.rim[b.rim],
+      case: k
+        ? layouts[b.layout] + ' · ' + (selectedFinish(b.kit, b.finish)?.name ?? k.detail)
+        : cases[b.case][0] + ' · ' + parts.rim[b.rim],
       layout: dimensions(b).board.keys.length + ' keys · ' + (b.layout === 'mini' ? 'Compact' : 'ANSI'),
       hardware: parts.plate[b.plate] + ' · ' + parts.mount[b.mount] + ' · ' + pcb(b.switch),
       sound: 'Pitch ' + b.pitch + ' st · Depth ' + b.depth + ' dB · Gain ' + b.gain + ' dB',
@@ -497,7 +500,7 @@ export function studio(
           showCards()
           const card = results.querySelector<HTMLButtonElement>('[data-item="' + item.id + '"] .choose')
           card?.focus({ preventScroll: true })
-          if (item.id === 'custom') {
+          if (item.id === 'custom' || (g === 'case' && finishes[item.id])) {
             if (innerWidth > 900) aside.scrollTop = 0
             else editor.scrollIntoView({ block: 'start' })
           } else if (g === 'case' || g === 'theme') {
@@ -636,6 +639,42 @@ export function studio(
       selectPart('legends', 'Legends')
       editor.append(segment('material'))
       swatches({ alpha: 'Alphas', mod: 'Modifiers', accent: 'Accents' })
+    } else if (page === 'case' && finishes[b.kit]) {
+      const label = element('div', 'finish-label')
+      const note = element('small', 'finish-note')
+      const row = element('div', 'finish-row')
+      row.setAttribute('role', 'group')
+      row.setAttribute('aria-label', 'Case finish')
+      const refresh = () => {
+        const f = selectedFinish(b.kit, b.finish)!
+        label.textContent = f.name
+        note.textContent =
+          (f.glass === 'mirror'
+            ? 'Mirrored glass · '
+            : f.glass === 'gradient'
+              ? 'Gradient glass · '
+              : b.kit.endsWith('cu')
+                ? 'Copper base · '
+                : '') + 'Estimated color'
+        for (const btn of row.querySelectorAll('button'))
+          btn.setAttribute('aria-pressed', String(btn.dataset.finish === f.id))
+      }
+      for (const f of finishes[b.kit]) {
+        const pick = element('button', 'finish-pick')
+        pick.dataset.finish = f.id
+        pick.title = f.name
+        pick.setAttribute('aria-label', f.name)
+        const color = element('span')
+        color.style.backgroundColor = f.shell
+        pick.append(color)
+        pick.onclick = () => {
+          update({ finish: f.id })
+          refresh()
+        }
+        row.append(pick)
+      }
+      refresh()
+      editor.append(label, row, note)
     } else if (page === 'case' && b.kit === 'custom') {
       const base = element('label', 'part-control', 'Material')
       const list = element('select')

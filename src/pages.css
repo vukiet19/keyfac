@@ -583,3 +583,47 @@
 body:not(:has(#scene[data-geometry='glb'])) .cap-mode {
   display: none;
 }
+.finish-label {
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+.finish-note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.finish-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0;
+}
+.finish-pick {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid transparent;
+  padding: 3px;
+  cursor: pointer;
+}
+.finish-pick > span {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: inherit;
+  background-image: linear-gradient(145deg, #ffffff26, transparent 52%, #0001);
+  box-shadow: inset 0 0 0 1px #14162926;
+}
+.finish-pick:hover {
+  border-color: var(--line);
+}
+.finish-pick[aria-pressed='true'] {
+  border-color: var(--ink);
+}
+.finish-pick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

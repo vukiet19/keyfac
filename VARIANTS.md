@@ -111,3 +111,11 @@ See the [angle register](SOURCING.md) for the six views per product. Review tole
 | switch/mirror | [Akko Mirror](https://akkogear.eu/products/akko-mirror-switch-45pcs) | Check slider clearance and pin spacing at 3.5 mm travel. |
 | switch/stellarrose | [Akko Stellar Rose](https://akkogear.eu/products/akko-stellar-rose-switch-45pcs) | Check slider clearance and pin spacing at 3.8 mm travel. |
 | switch/lotus | [Kailh BOX Lotus](https://www.kailh.net/products/kailh-box-lotus-light-tactile-switch-set) | Check slider clearance and pin spacing at 3.6 mm travel. |
+
+## M23 WK case studies
+
+| ID | Reference | Next comparison |
+| --- | --- | --- |
+| kit/neo60cu | [Neo Studio Neo60 Cu WK](https://www.qwertykeys.com/products/neo60-cu-custom-mechanical-keyboard-1) | Check the copper lower seam, USB center height, mirrored weight curve and compass against a physical sample. |
+| kit/neo65cu | [Neo Studio Neo65 Cu WK](https://www.qwertykeys.com/products/neo65-cu-custom-mechanical-keyboard) | Check the copper lower seam, USB center height, mirrored weight curve and compass against a physical sample. |
+| kit/neo80cu | [Neo Studio Neo80 Cu WK](https://www.qwertykeys.com/products/neo80-cu-custom-mechanical-keyboard) | Check the copper lower seam, USB center height, mirrored weight curve and compass against a physical sample. |

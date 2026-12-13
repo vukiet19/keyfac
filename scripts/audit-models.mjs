@@ -45,7 +45,13 @@ function hits(m, origin, dir, range) {
 for (const kit of Object.keys(kits)) {
   const { w, d, port } = dimensions(enforce({ ...defaults, kit }))
   const rim = part('rim_' + kit, w * 19.05, 7.8, d * 19.05)
-  part('base_' + kit, w * 19.05 - 1.8, null, d * 19.05 - 1.8)
+  const lower = part('base_' + kit, w * 19.05 - 1.8, null, d * 19.05 - 1.8)
+  const cu = kit.endsWith('cu')
+  if (cu) {
+    const target = { neo60cu: [292.3, 108.8], neo65cu: [311.35, 108.8], neo80cu: [355.5, 134] }[kit]
+    assert.ok(Math.abs(w * 19.05 - target[0]) < 0.05 && Math.abs(d * 19.05 - target[1]) < 0.05)
+    assert.ok(hits(rim, [0, 9.65, (-d * 19.05) / 2 - 2], [0, 0, 1], 20), 'Unexpected second opening')
+  }
   assert.ok(!hits(rim, [0, 20, 0], [0, -1, 0], 20), kit + ' keywell obstructed')
   for (const [offset, solid] of [
     [0, false],
@@ -54,7 +60,12 @@ for (const kit of Object.keys(kits)) {
     [8, true],
   ]) {
     assert.equal(
-      hits(rim, [port * 19.05 + offset, 9.65, (-d * 19.05) / 2 - 2], [0, 0, 1], 20),
+      hits(
+        cu ? lower : rim,
+        [port * 19.05 + offset, cu ? 0.2 : 9.65, (-d * 19.05) / 2 - 2],
+        [0, 0, 1],
+        20,
+      ),
       solid,
       kit + ' port ' + offset,
     )

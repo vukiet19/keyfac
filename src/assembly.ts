@@ -1,3 +1,5 @@
+import { study } from './expansion.ts'
+import { selectedFinish } from './finishes.ts'
 import { finishSurface } from './surface.ts'
 import { loaded, part, pitch } from './library.ts'
 import * as T from 'three'
@@ -9,18 +11,34 @@ export const stack = { pcb: 0.87, foam: 1.38, plate: 1.94, switches: 2.63, caps:
 export type Layer = keyof typeof stack
 
 // A section through the rim. UVs follow distance around the perimeter on vertical faces.
-function panel(w: number, d: number, t: number, r: number, holes: T.Path[] = [], bevel = 0.016) {
+function panel(
+  w: number,
+  d: number,
+  t: number,
+  r: number,
+  holes: T.Path[] = [],
+  bevel = 0.016,
+  inset = false,
+) {
   const outline = new T.Shape()
   const x = w / 2,
     z = d / 2
   outline.moveTo(-x + r, -z)
   outline.lineTo(x - r, -z)
   outline.quadraticCurveTo(x, -z, x, -z + r)
-  outline.lineTo(x, z - r)
+  if (inset)
+    outline
+      .bezierCurveTo(x, -z * 0.43, x - 0.42, -z * 0.33, x - 0.42, 0)
+      .bezierCurveTo(x - 0.42, z * 0.33, x, z * 0.43, x, z - r)
+  else outline.lineTo(x, z - r)
   outline.quadraticCurveTo(x, z, x - r, z)
   outline.lineTo(-x + r, z)
   outline.quadraticCurveTo(-x, z, -x, z - r)
-  outline.lineTo(-x, -z + r)
+  if (inset)
+    outline
+      .bezierCurveTo(-x, z * 0.43, -x + 0.42, z * 0.33, -x + 0.42, 0)
+      .bezierCurveTo(-x + 0.42, -z * 0.33, -x, -z * 0.43, -x, -z + r)
+  else outline.lineTo(-x, -z + r)
   outline.quadraticCurveTo(-x, -z, -x + r, -z)
   outline.holes = holes
   const geo = new T.ExtrudeGeometry(outline, {
@@ -107,9 +125,16 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
   // Stepped lower shell, narrow light pipe, machined upper lip and recessed seat.
   // Taper the lower casting. The back face and feet remain parallel to the desktop.
   const slope = Math.tan(angle)
+  const cu = b.kit.endsWith('cu')
+  const choice = selectedFinish(b.kit, b.finish)
   const modeled = loaded() && b.kit !== 'custom'
   if (modeled) {
-    place(body, part('base_' + b.kit), b.kit === 'tofu40' ? finish(b.weight, 0.64, 0.28) : casing, 0)
+    place(
+      body,
+      part('base_' + b.kit),
+      cu ? finish(b.inlay, 0.78, 0.26) : b.kit === 'tofu40' ? finish(b.weight, 0.64, 0.28) : casing,
+      0,
+    )
     place(body, part('rim_' + b.kit), casing, 0)
   } else {
     const base = panel(w - 0.33, d - 0.32, 0.18, radius, [], 0.07)
@@ -119,7 +144,12 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
       pts.setY(i, y + T.MathUtils.clamp(1 - y / 0.18, 0, 1) * slope * (pts.getZ(i) - d / 2))
     }
     base.computeVertexNormals()
-    place(body, base, b.kit === 'tofu40' ? finish(b.weight, 0.6) : casing, 0.095)
+    place(
+      body,
+      base,
+      cu ? finish(b.inlay, 0.78, 0.26) : b.kit === 'tofu40' ? finish(b.weight, 0.6) : casing,
+      0.095,
+    )
   }
   const back = new T.Group()
   back.matrixAutoUpdate = false
@@ -212,24 +242,29 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
   const kit = b.kit
   if (kit === 'rainy') {
     const plate = weight(w - 1.62, d * 0.43, -d * 0.126)
-    plate.material.dispose()
-    const p = plate.geometry.attributes.position
-    const hues: number[] = []
-    for (let i = 0; i < p.count; i++) {
-      const shade = T.MathUtils.clamp(0.5 + p.getX(i) / w + p.getZ(i) * 0.074, 0, 1)
-      const c = new T.Color('#55b7d9').lerp(new T.Color('#889bea'), shade)
-      c.lerp(new T.Color('#dd91d9'), Math.pow(shade, 3))
-      hues.push(c.r, c.g, c.b)
+    if (choice?.glass === 'mirror') {
+      plate.material.dispose()
+      plate.material = finish(b.weight, 0.91, 0.12)
+    } else {
+      plate.material.dispose()
+      const p = plate.geometry.attributes.position
+      const hues: number[] = []
+      for (let i = 0; i < p.count; i++) {
+        const shade = T.MathUtils.clamp(0.5 + p.getX(i) / w + p.getZ(i) * 0.074, 0, 1)
+        const c = new T.Color('#55b7d9').lerp(new T.Color('#889bea'), shade)
+        c.lerp(new T.Color('#dd91d9'), Math.pow(shade, 3))
+        hues.push(c.r, c.g, c.b)
+      }
+      plate.geometry.setAttribute('color', new T.Float32BufferAttribute(hues, 3))
+      plate.material = new T.MeshPhysicalMaterial({
+        vertexColors: true,
+        metalness: 0.63,
+        roughness: 0.2,
+        iridescence: 1,
+        iridescenceIOR: 1.65,
+        iridescenceThicknessRange: [260, 600],
+      })
     }
-    plate.geometry.setAttribute('color', new T.Float32BufferAttribute(hues, 3))
-    plate.material = new T.MeshPhysicalMaterial({
-      vertexColors: true,
-      metalness: 0.63,
-      roughness: 0.2,
-      iridescence: 1,
-      iridescenceIOR: 1.65,
-      iridescenceThicknessRange: [260, 600],
-    })
     const cloud = new T.Shape()
     cloud.moveTo(-0.81, 0.25)
     cloud.bezierCurveTo(-1.42, 0.25, -1.4, -0.51, -0.83, -0.47)
@@ -256,6 +291,68 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
         0.048,
         -0.016,
       )
+  } else if (cu) {
+    const tkl = kit === 'neo80cu'
+    const z = tkl ? -0.43 : 0
+    const depth = d - (tkl ? 1.64 : 0.82)
+    const mirror = place(
+      back,
+      panel(w - 1.06, depth, 0.047, tkl ? 0.68 : 0.23, [], 0.01, !tkl),
+      finish(b.weight, 0.83, 0.16),
+      -0.018,
+      0,
+      z,
+    )
+    // Broader radii and the curved leading edge of the TKL weight.
+    const p = mirror.geometry.attributes.position
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i),
+        u = x / (w / 2),
+        v = p.getZ(i)
+      if (tkl && v > 0) p.setZ(i, v - 0.28 * u * u)
+    }
+    mirror.geometry.computeVertexNormals()
+    disc(0.93, 0, z, '#151924', -0.054)
+    for (const r of [0.9, 0.8, 0.57])
+      place(
+        back,
+        new T.TorusGeometry(r, 0.026, 8, 80),
+        finish('#94949c', 0.84, 0.23),
+        -0.083,
+        0,
+        z,
+      ).rotation.x = Math.PI / 2
+    box(back, 1.04, 0.063, 0.51, 0, -0.104, z, b.inlay, 0.13, 0.77).rotation.y = -0.71
+    disc(0.19, 0, z, shell, -0.142)
+    for (const sign of [-1, 1]) {
+      const pointer = place(
+        back,
+        new T.ConeGeometry(0.104, 0.62, 4),
+        finish(b.inlay, 0.83, 0.17),
+        -0.104,
+        sign * 0.73,
+        z + sign * 0.73,
+      )
+      pointer.quaternion.setFromUnitVectors(
+        new T.Vector3(0, 1, 0),
+        new T.Vector3(sign, 0, sign).normalize(),
+      )
+    }
+    for (const a of [0.38, 2.47, 4.56])
+      disc(0.064, 0.675 * Math.cos(a), z + 0.675 * Math.sin(a), shell, -0.089)
+    if (tkl) {
+      // Recessed compass above the right arrow.
+      const x = 17.85 - board.width / 2,
+        y = board.height / 2 - 1.5
+      for (const [r, h, color] of [
+        [0.354, 0.74, black],
+        [0.309, 0.76, '#a2a7b2'],
+        [0.266, 0.78, '#252633'],
+        [0.144, 0.81, b.inlay],
+      ] as const)
+        place(layers.plate, new T.CylinderGeometry(r, r, 0.043, 48), finish(color, 0.61, 0.24), h, x, y)
+      box(layers.plate, 0.56, 0.034, 0.07, x, 0.83, y, b.inlay, 0.016, 0.65).rotation.y = 0.74
+    }
   } else if (kit === 'neo65' || kit === 'neo80') {
     const z = kit === 'neo65' ? -d * 0.144 : 0
     weight(w - (kit === 'neo65' ? 0.92 : 1.5), d * (kit === 'neo65' ? 0.51 : 0.36), z)
@@ -319,12 +416,57 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
       -0.115,
     )
   } else if (kit === 'wave') {
-    weight(0.85 * w, d * 0.47)
-    for (let j = -1; j <= 1; j++)
-      line(
-        Array.from({ length: 41 }, (_, i) => [(i - 20) * 0.29, Math.sin(i * 0.41) * 0.43 + j * 0.18]),
-        b.inlay,
-      )
+    const z = -d * 0.185
+    weight(w - 0.96, d * 0.32, z)
+    box(back, 3.12, 0.052, 1.58, 0, -0.05, z, '#474957', 0.09, 0.75)
+    box(back, 2.99, 0.05, 1.45, 0, -0.084, z, shell, 0.076, 0.47)
+    // Engraved WAVE word in the center plaque.
+    const glyphs = [
+      [
+        [0, 0],
+        [0.12, 0.5],
+        [0.28, 0.21],
+        [0.44, 0.5],
+        [0.56, 0],
+      ],
+      [
+        [0, 0.5],
+        [0.28, 0],
+        [0.56, 0.5],
+      ],
+      [
+        [0, 0],
+        [0.28, 0.5],
+        [0.56, 0],
+      ],
+      [
+        [0.54, 0],
+        [0, 0],
+        [0, 0.5],
+        [0.54, 0.5],
+      ],
+    ]
+    function stroke(x: number, a: number[], c: number[]) {
+      const dx = c[0] - a[0],
+        dz = c[1] - a[1]
+      box(
+        back,
+        Math.hypot(dx, dz) + 0.04,
+        0.019,
+        0.068,
+        x - (a[0] + c[0]) / 2,
+        -0.12,
+        z + (a[1] + c[1]) / 2 - 0.25,
+        b.weight,
+        0.009,
+        0.76,
+      ).rotation.y = Math.atan2(dz, dx)
+    }
+    glyphs.forEach((points, i) =>
+      points.slice(1).forEach((p, j) => stroke(1.24 - i * 0.64, points[j], p)),
+    )
+    stroke(-0.68, [0, 0.24], [0.44, 0.24])
+    stroke(0.6, [0.14, 0.29], [0.42, 0.29])
   } else if (kit === 'custom') {
     weight(w * 0.68, d * 0.52)
     for (let i = -1; i <= 1; i++)
@@ -347,7 +489,15 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
         z = sz * (d / 2 - 0.42)
       box(
         back,
-        kit === 'tofu40' ? w * 0.36 : kit === 'neo65' ? 0.28 : 0.93,
+        cu
+          ? kit === 'neo80cu'
+            ? 0.31
+            : 0.56
+          : kit === 'tofu40'
+            ? w * 0.36
+            : kit === 'neo65'
+              ? 0.28
+              : 0.93,
         0.168,
         0.274,
         kit === 'tofu40' ? sx * w * 0.25 : x,
@@ -356,7 +506,7 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
         black,
         0.085,
       )
-      if (!['neo65', 'neo80', 'rainy', 'nut', 'tofu40'].includes(kit)) {
+      if (!cu && !['neo65', 'neo80', 'rainy', 'nut', 'tofu40'].includes(kit)) {
         place(
           back,
           new T.CylinderGeometry(0.092, 0.092, 0.04, 20),
@@ -376,19 +526,19 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
       }
     }
   // Port bezel, metal socket, recessed insulator, contact tongue.
-  const edge = -d / 2
+  const edge = -d / 2 + (cu ? 0.083 : 0)
   if (modeled) {
-    const y = 9.65 / pitch
+    const y = (cu ? 0.2 : 9.65) / pitch
     box(body, 0.645, 0.257, 0.025, port, y, edge + 0.125, '#171819', 0.012)
     place(body, part('usb_shell'), finish('#dad9d6', 0.85, 0.21), y, port, edge + 0.08)
     box(body, 0.36, 0.033, 0.095, port, y, edge + 0.074, '#383634', 0.015)
     for (let i = -5; i <= 5; i++)
       box(body, 0.012, 0.006, 0.084, port + i * 0.027, y + 0.017, edge + 0.078, '#dbac61', 0.002, 0.72)
   } else {
-    box(body, 0.72, 0.322, 0.054, port, 0.498, edge, black, 0.025)
-    box(body, 0.53, 0.21, 0.063, port, 0.498, edge, '#c1c1be', 0.031, 0.78)
-    box(body, 0.461, 0.159, 0.068, port, 0.498, edge, '#121216', 0.033)
-    box(body, 0.332, 0.037, 0.074, port, 0.498, edge, '#727176', 0.014)
+    box(body, 0.72, 0.322, 0.054, port, cu ? 0.01 : 0.498, edge, black, 0.025)
+    box(body, 0.53, 0.21, 0.063, port, cu ? 0.01 : 0.498, edge, '#c1c1be', 0.031, 0.78)
+    box(body, 0.461, 0.159, 0.068, port, cu ? 0.01 : 0.498, edge, '#121216', 0.033)
+    box(body, 0.332, 0.037, 0.074, port, cu ? 0.01 : 0.498, edge, '#727176', 0.014)
   }
   const holes: T.Path[] = []
   type Point = [number, number, number]
@@ -520,6 +670,7 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
   }
   const group = layers.switches
   const stem = switches[b.switch][2]
+  const housing = study(b.switch)?.housing
   const ec = b.switch === 'topre'
   instances(
     group,
@@ -527,14 +678,14 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
       ? new T.CylinderGeometry(0.22, 0.36, 0.28, 18)
       : new RoundedBoxGeometry(0.688, 0.284, 0.688, 1, 0.055),
     sockets,
-    b.switch === 'yellow' ? '#e9ded1' : '#34343c',
+    housing?.[0] ?? (b.switch === 'yellow' ? '#e9ded1' : '#34343c'),
     -0.022,
   )
   instances(
     group,
     new RoundedBoxGeometry(0.57, 0.12, 0.57, 1, 0.043),
     sockets,
-    ec ? '#67606d' : '#999a9c',
+    housing?.[1] ?? (ec ? '#67606d' : '#999a9c'),
     0.113,
   )
   instances(

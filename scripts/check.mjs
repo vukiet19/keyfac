@@ -25,6 +25,18 @@ const legacy = Object.fromEntries(
 assert.deepEqual(parseBuild(legacy), defaults)
 for (const [id, options] of Object.entries(parts))
   for (const opt of Object.keys(options)) {
+    if (id === 'finish') {
+      const owner = opt === 'default' ? 'custom' : opt.split('-')[0]
+      const item = parseBuild({ ...defaults, kit: owner, finish: opt, shell: '#aabbcc' })
+      assert.equal(item.finish, opt)
+      assert.deepEqual(parseBuild(JSON.parse(JSON.stringify(item))), item)
+      assert.equal(parseBuild({ ...item, kit: 'custom' }).finish, 'default')
+      if (owner !== 'custom') {
+        assert.notEqual(item.shell, '#aabbcc')
+        assert.notEqual(parseBuild({ ...item, kit: owner === 'rainy' ? 'tofu' : 'rainy' }).finish, opt)
+      }
+      continue
+    }
     assert.equal(
       parseBuild({ ...legacy, capMode: 'custom', [id]: opt })[id],
       id === 'background' ? 'desk' : opt,
@@ -59,6 +71,9 @@ for (const kit of Object.keys(kits)) {
       zoom: 80,
       tofu40: 42,
       tofu: 61,
+      neo60cu: 61,
+      neo65cu: 67,
+      neo80cu: 87,
       neo65: 67,
       neo80: 87,
       lucky: 83,

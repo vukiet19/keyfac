@@ -4,7 +4,7 @@ The repository ships the production GLB and its authoring code. Set BLENDER to t
 
 The generator uses a new background session with factory settings and script auto-execution off. Inputs come from the current Keyfac model. Source meshes use X right, Y toward the rear, Z up. They are converted from mm to m before saving. The exporter converts to glTF Y up. All origins lie at the template datums, so meshes overlap in the Blender workspace. Select an object and use Local View to examine it. Edit the Python source for repeatable changes. Regeneration overwrites .audit/Keyfac.blend and public/models/library.glb.
 
-- Each kit has an upper rim with keywell and USB clearance and a separate tapered base. A hollow USB surround is shared. Additional hardware and weights are assembled in Three.js.
+- Each kit has an upper rim with a keywell and a separate tapered base. The Neo Cu studies put the USB clearance in the lower casting. All other studies keep it in the rim. A hollow USB surround is shared. Additional hardware and weights are assembled in Three.js.
 - The 34 cap masters include five sculpted rows for five families, two uniform profiles and seven convex spacebar surfaces. Every master starts as a single 18.05 mm footprint. Wide keys expand at runtime. The MX socket is separate.
 - Common switch parts have independent material bindings. MX housing measurements are family references. The BOX collar and other guard styles are approximate. Topre retains the dome and slider model.
 - Material colors and printing belong to the build. Neutral geometry allows one immutable template per part. The studio adds lights and surface shading. These are visual assets with no manufacturing certification.

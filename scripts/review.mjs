@@ -1,3 +1,4 @@
+import { finishes } from '../src/finishes.ts'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { kits, retail, switchInfo } from '../src/products.ts'
@@ -25,8 +26,18 @@ for (const [kind, list] of Object.entries({ kit: kits, caps: retail, switch: swi
     } else {
       const item = (kind === 'kit' ? review.kits : review.caps)[id]
       check(item, id)
-      if (kind === 'kit') assert.ok(Object.keys(item.finishes).length > 1)
+      if (kind === 'kit') assert.ok(Object.keys(item.finishes).length > 1 && finishes[id]?.length > 1)
     }
+  }
+}
+for (const [kit, rows] of Object.entries(finishes)) {
+  const entry = review.kits[kit] ?? review.inventory[kit]
+  check(entry, kit)
+  assert.ok(Object.hasOwn(kits, kit))
+  assert.equal(new Set(rows.map((r) => r.id)).size, rows.length)
+  for (const f of rows) {
+    assert.match(f.shell, /^#[a-f0-9]{6}$/i)
+    url(entry.finishes[f.name])
   }
 }
 console.log('Catalog evidence checked against the M21 baseline')
