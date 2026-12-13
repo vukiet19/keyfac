@@ -141,3 +141,5 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - Stored six views for 12 additional case studies and Tofu40, including underside and port references, in the [case register](SOURCING.md#m25--case-review-13-december-2026). WD75 V2 has a single documented walnut enclosure across multiple keycap editions. The research minimum is met. Implementation and release checks follow.
 
 - Implemented the 12 kits and 19 retail sets. Added GK7, MAO, MDA and MOG, dual-script legends, row and column color maps, illustrated crowns and translucent GK7 walls. Added 51 finish records, including three Tofu40 choices. Rebuilt the library and 31 local previews. Corrected the D0110 port depth, the Zen65 badge position, truss junctions and foot placement after inspection. Build, GLB validation and offline catalog checks passed. Browser expansion checks are in progress.
+
+- Expansion passed for 20 finish groups. Inspected two more original revisions and recorded 13 Neo65 and four Zoom75 finishes ahead of integration. Keep unconfirmed combinations offline.

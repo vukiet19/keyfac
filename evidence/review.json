@@ -1356,7 +1356,33 @@
             "E-coated White"
           ]
         }
-      ]
+      ],
+      "independent": "https://helloexpress.net/neo65-review/",
+      "views": {
+        "top": "https://helloexpress.net/wp-content/uploads/2023/10/Neo65-Review-1-1024x683.jpg",
+        "front": "https://helloexpress.net/wp-content/uploads/2023/10/Neo65-Review-3-1024x683.jpg",
+        "rear": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/NE_0062_F1_WH_800x800px_1.jpg?v=1757581935",
+        "side": "https://helloexpress.net/wp-content/uploads/2023/10/Neo65-Review-2-400x400.jpg",
+        "bottom": "https://helloexpress.net/wp-content/uploads/2023/10/Neo65-Review-4-1024x683.jpg",
+        "oblique": "https://helloexpress.net/wp-content/uploads/2023/10/Neo65-Review-5-800x400.jpg"
+      },
+      "finishes": {
+        "Green": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_green_3662fa4b-753d-4d8d-895b-9e818dbee299.png?v=1757581935",
+        "Black": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_black_7b63f49c-f267-41a9-807f-a198e0b56aa6.png?v=1757581935",
+        "Navy": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_navy_689a03ac-6d6d-4671-ac09-bec13dd727be.png?v=1757581935",
+        "Purple": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_purple_794bba28-1e94-4a43-9017-698b5ed696ad.png?v=1757581935",
+        "Red": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_red_9cd3188f-9524-472f-b6de-e07727603b35.png?v=1757581935",
+        "Silver": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_silver_cf57807d-5f63-4024-a837-65ca2ea96316.png?v=1757581935",
+        "Babyblue": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_babyblue.png?v=1757581935",
+        "Champagne": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_champagne.png?v=1757581935",
+        "Chestnut": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_chestnut.png?v=1757581935",
+        "Grey": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_Grey.png?v=1757581935",
+        "Spray-coated Cream": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_cream_light.png?v=1757581935",
+        "Spray-coated Retro White": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_retro_white.png?v=1757581935",
+        "E-coated White": "https://cdn.shopify.com/s/files/1/0508/8716/4061/files/fp_top_white_light_09e90e7a-356e-40e5-86ac-6fe137d14fee.png?v=1757581935"
+      },
+      "weight": "https://helloexpress.net/wp-content/uploads/2023/10/Neo65-Review-4-1024x683.jpg",
+      "note": "Original Neo65 with the reviewed brass insert. Do not include Cu or Core Plus."
     },
     "neo80": {
       "source": "https://divinikey.com/products/qwertykeys-neo80-case",
@@ -1390,7 +1416,7 @@
       ]
     },
     "zoom": {
-      "source": "https://cannonkeys.com/products/zoom75",
+      "source": "https://meletrix.com/products/zoom75-essential-edition-blush-pink-1",
       "options": [
         {
           "name": "Case Color",
@@ -1438,7 +1464,28 @@
             "Non Flex Cut Tri-Mode PCB"
           ]
         }
-      ]
+      ],
+      "selectors": [
+        "https://meletrix.com/products/zoom75-essential-edition-blush-pink-1",
+        "https://meletrix.com/products/zoom75-essential-edition-gt-silver-1",
+        "https://meletrix.com/products/zoom75-essential-edition-black-1",
+        "https://meletrix.com/products/zoom75-essential-edition-orange"
+      ],
+      "views": {
+        "top": "https://meletrix.com/cdn/shop/products/POM_4f8eaa22-bc53-4a8e-8225-888496bcac43.jpg?v=1679539445&width=600",
+        "front": "https://cdn.shopify.com/s/files/1/0607/2474/0287/products/1_7e4dd5aa-5c3d-439d-bb10-630169da7493.jpg?v=1680459649",
+        "rear": "https://cdn.shopify.com/s/files/1/0607/2474/0287/products/3_dfa49235-e995-4222-bee1-9e3e777381fd.jpg?v=1680459649",
+        "side": "https://cdn.shopify.com/s/files/1/0607/2474/0287/products/6_7232c9bf-8fd9-4f21-aa6f-c4693963649c.jpg?v=1680461095",
+        "bottom": "https://cdn.shopify.com/s/files/1/0607/2474/0287/files/Zoom75_EEBlushPink_AnoGold.jpg?v=1701947262",
+        "oblique": "https://cdn.shopify.com/s/files/1/0607/2474/0287/products/2_e5ef19ab-66f6-4329-8d91-7190b61c3045.jpg?v=1680459649"
+      },
+      "finishes": {
+        "Blush Pink": "https://cdn.shopify.com/s/files/1/0607/2474/0287/files/Zoom75_EEBlushPink_AnoGold.jpg?v=1701947262",
+        "Black": "https://cdn.shopify.com/s/files/1/0607/2474/0287/files/Zoom75_EEBlack_AnoGold.jpg?v=1701947560",
+        "GT Silver": "https://cdn.shopify.com/s/files/1/0607/2474/0287/files/Zoom75_EEGTSilver_AnoGold.jpg?v=1701947869",
+        "Orange": "https://cdn.shopify.com/s/files/1/0607/2474/0287/files/6_420638e2-7e1e-44a4-9334-9564dc86e03f.jpg?v=1783326969"
+      },
+      "note": "Essential knob version with gold dial and weight. Do not use Special Edition or TIGA."
     },
     "lucky": {
       "source": "https://item.gmarket.co.kr/Item/ItemDetailV2?goodscode=4583694405",
