@@ -28,3 +28,9 @@ One record per variant. No row is physically signed off yet. Store original URLs
 ## Review queue
 
 First review the three anchors, followed by the nine other enclosures and nine remaining retail cap sets in [the variant register](REFERENCES.md). Prioritize the provisional Lucky75 for identity checks before any detailed tooling. Audit switches by exact name and brand, starting with PCB pin count and top shell. Use the [catalog-checked inventory](VARIANTS.md) to track all variants and unresolved fields.
+
+## First evidence records · 13 December 2026
+
+- [Rainy75](evidence/kit/rainy/2026-12-13.md) compares the rim and the slope measured on the exported lower shell.
+- [Yeeti Base](evidence/caps/yeeti/2026-12-13.md) records the source sheet, the corrections and a positional test for the full ANSI palette.
+- [CHERRY MX Black](evidence/switch/black/2026-12-13.md) separates the mechanical family envelope from version-specific tooling.

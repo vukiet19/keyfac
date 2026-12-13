@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-13 · M20 complete · M21 underway
+Updated 2026-12-13 · M21 in progress · first three evidence records published
 
 ## Context
 
@@ -101,6 +101,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M19 pushed as 51426cd. M20 · Catalog coverage is now checked against 50 dated review rows. Passed build and all six suites. Captured the top, rear, studio, underside, switch, assembly and cap views. Compared the Yeeti base photo in the product viewer and flagged its numpad and modifier art.
 
+- M20 pushed as 4f76541. M21 · Added [Rainy75, Yeeti and CHERRY family checks](DESIGN-AUDIT.md#first-evidence-records--13-december-2026). Verified rated width and depth against the rim and measured the base slope. Corrected Yeeti modifier art, colors and numpad mapping. Checked all 104 ANSI positions. Reduced the GLB to 2,008,784 bytes, refined the crown mesh and suppressed internal-layer artifacts in high views. Rebuilt the affected previews, passed final build, inspection and 18 dock checks.
+
 ## Remaining work
 
-M21 · Correct the Yeeti numpad and modifier artwork and add repeatable measurements. Continue physical comparisons by exact revision in VARIANTS.md.
+- M21 stays open. Continue [variant review](VARIANTS.md) with scaled rear and underside shots, exact tooling revisions, lettering outlines and calibrated material references. Obtain exact Lucky75 identification before detailed work. No physical sign-offs yet.
+- Check faint edge streaks on the full-size numpad in software WebGL against hardware rendering. Verify frame time on a physical mobile GPU. Recheck the transition between covered and perforated plate views on acrylic builds.
+- Keep [hardware and recording validation](VERIFICATION.md) separate from geometric acceptance.

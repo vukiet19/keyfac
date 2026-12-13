@@ -504,12 +504,20 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     pp: '#bcc9c3',
     copper: '#c57545',
   }[b.plate]
-  place(
+  const perforated = place(
     layers.plate,
     panel(cutW, cutD, 0.082, 0.095, holes, 0),
     finish(plate, ['brass', 'alu', 'steel', 'copper'].includes(b.plate) ? 0.53 : 0.06),
     0.545,
   )
+  // From above, the caps cover every aperture. Avoid rasterizing near-edge-on
+  // hole walls through the printed surface at subpixel widths.
+  const covered = place(layers.plate, panel(cutW, cutD, 0.082, 0.095, [], 0), perforated.material, 0.545)
+  function coveredPlate(active: boolean) {
+    covered.visible = active
+    perforated.visible = !active
+    layers.pcb.visible = layers.foam.visible = layers.switches.visible = !active
+  }
   const group = layers.switches
   const stem = switches[b.switch][2]
   const ec = b.switch === 'topre'
@@ -568,5 +576,5 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
         i === -1 ? accent : alpha,
       ).rotation.y = -0.36
   }
-  return layers
+  return Object.assign(layers, { coveredPlate })
 }

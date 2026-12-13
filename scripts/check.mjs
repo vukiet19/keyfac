@@ -162,3 +162,46 @@ for (const id of Object.keys(layouts)) {
   }
 }
 console.log(packs.size, 'recordings verified')
+
+// Independently transcribed from the Yeeti Base sheet, in physical reading order.
+// 0 = white, 1 = pale aqua, 2 = cyan, 3 = blue. Gaps are omitted.
+const full = makeBoard('full').keys
+const sheet = [
+  '0000122333333 333',
+  '00001223333333 333 3332',
+  '00012233333333 333 3321',
+  '0012233333333 322',
+  '012233333333 3 2210',
+  '01233333 333 10',
+]
+const colorsByBand = ['KeyQ', 'KeyE', 'KeyR', 'KeyY'].map((code) => key('yeeti', code).color)
+assert.equal(new Set(colorsByBand).size, 4)
+const yPositions = [...new Set(full.map((k) => k.y))].sort((a, b) => a - b)
+assert.equal(yPositions.length, sheet.length)
+for (const [i, y] of yPositions.entries()) {
+  const row = full.filter((k) => k.y === y).sort((a, b) => a.x - b.x)
+  const expected = sheet[i].replaceAll(' ', '')
+  assert.equal(row.length, expected.length, 'Yeeti row ' + i)
+  for (const [j, k] of row.entries()) {
+    const face = key('yeeti', k.code)
+    assert.equal(face.color, colorsByBand[Number(expected[j])], 'Yeeti ' + k.code)
+    assert.equal(
+      face.ink,
+      key('yeeti', Number(expected[j]) < 2 ? 'KeyQ' : 'KeyY').ink,
+      'Yeeti ink ' + k.code,
+    )
+  }
+}
+for (const [code, label] of Object.entries({
+  ControlLeft: 'Control',
+  ControlRight: 'Control',
+  ContextMenu: 'Fn',
+  MetaRight: 'Code',
+  PageUp: 'Pg Up',
+  PageDown: 'Pg Dn',
+  PrintScreen: 'Print',
+  ScrollLock: 'Lock',
+  NumpadMultiply: '*',
+}))
+  assert.equal(key('yeeti', code).label, label)
+console.log('Yeeti Base: all 104 physical color positions and modifier labels checked')

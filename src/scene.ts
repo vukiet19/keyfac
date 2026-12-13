@@ -126,6 +126,85 @@ function legend(key: Key, face: ReturnType<typeof printing>, mode: Build['legend
         'Arial, sans-serif'
       g.fillText(text, x, y, w - 66)
     }
+    if (face.yeeti) {
+      // Draw symbols at the scale of the cap instead of relying on platform arrow fonts.
+      const arrow = (x: number, y: number, direction: number, tab = false) => {
+        g.save()
+        g.translate(x, y)
+        g.scale(direction, 1)
+        g.beginPath()
+        g.moveTo(-19, 0)
+        g.lineTo(2, -10)
+        g.lineTo(2, -3)
+        g.lineTo(20, -3)
+        g.lineTo(20, 3)
+        g.lineTo(2, 3)
+        g.lineTo(2, 10)
+        g.closePath()
+        g.fill()
+        if (tab) g.fillRect(-23, -12, 4, 24)
+        g.restore()
+      }
+      switch (key.code) {
+        case 'ShiftLeft':
+        case 'ShiftRight':
+          if (key.w >= 1.75) {
+            g.strokeStyle = ink
+            g.lineWidth = 3.5
+            g.beginPath()
+            g.moveTo(68, 46)
+            for (const [x, y] of [
+              [39, 79],
+              [55, 79],
+              [55, 104],
+              [81, 104],
+              [81, 79],
+              [97, 79],
+            ])
+              g.lineTo(x, y)
+            g.closePath()
+            g.stroke()
+            print('Shift', 111, 76, 32)
+          } else print('Shift', 42, 76, 32)
+          return
+        case 'Tab':
+          arrow(69, 55, 1, true)
+          print('Tab', 44, 90, 31)
+          arrow(68, 125, -1, true)
+          return
+        case 'Enter':
+        case 'NumpadEnter': {
+          const vertical = key.h > 1
+          const x = vertical ? 77 : 79,
+            y = vertical ? 167 : 81
+          arrow(x, y, 1)
+          g.fillRect(x + 18, y - 3, 33, 6)
+          g.fillRect(x + 45, y - 28, 6, 31)
+          print('Enter', vertical ? 48 : 145, vertical ? 210 : 78, 32)
+          return
+        }
+        case 'Backspace':
+          arrow(66, 74, 1)
+          print('Backspace', 101, 74, 31)
+          return
+      }
+      if (key.code.startsWith('Arrow')) {
+        g.save()
+        g.translate(w / 2, h / 2)
+        g.rotate(
+          (({ ArrowUp: 1, ArrowDown: -1, ArrowRight: 2, ArrowLeft: 0 }[key.code] ?? 0) * Math.PI) / 2,
+        )
+        g.scale(1.4, 1.4)
+        arrow(0, 0, 1)
+        g.restore()
+        return
+      }
+      if (key.code === 'CapsLock') {
+        print('Caps', 46, 74, 32)
+        print('Lock', 142, 74, 32)
+        return
+      }
+    }
     if (leaf) {
       g.translate(w / 2, h / 2)
       g.strokeStyle = ink
@@ -369,7 +448,13 @@ export function createScene(
     if (!w || !h || !layers) return
     const density = Math.min(2, devicePixelRatio)
     if (renderer.getPixelRatio() !== density) renderer.setPixelRatio(density)
-    const shadowState = [yaw, exploded, underside, inspect, capView, focusCode].join('/')
+    camera.aspect = w / h
+    // A short widescreen needs a lower sightline when looking down the length.
+    const endOn = Math.abs(Math.sin(yaw)) ** 1.35 * T.MathUtils.smoothstep(camera.aspect, 1.3, 3.4)
+    const angle = inspect ? 1.08 : Math.max(0.145, elevation * (1 - 0.46 * endOn))
+    const covered = !exploded && !underside && angle > 0.72
+    layers.coveredPlate(covered)
+    const shadowState = [yaw, covered, exploded, underside, inspect, capView, focusCode].join('/')
     if (lastShadow !== shadowState) {
       renderer.shadowMap.needsUpdate = true
       lastShadow = shadowState
@@ -379,7 +464,6 @@ export function createScene(
       canvas.height !== Math.floor(h * renderer.getPixelRatio())
     )
       renderer.setSize(w, h, false)
-    camera.aspect = w / h
     body.visible = !inspect
     specimen.visible = inspect
     for (const key of Object.keys(stack) as Layer[]) layers[key].position.y = exploded ? stack[key] : 0
@@ -387,9 +471,6 @@ export function createScene(
     body.rotation.set(underside ? 0 : tilt, 0, underside ? Math.PI : 0)
     body.position.y = underside ? middle * 2 : 0
     shadow.visible = !underside
-    // A short widescreen needs a lower sightline when looking down the length.
-    const endOn = Math.abs(Math.sin(yaw)) ** 1.35 * T.MathUtils.smoothstep(camera.aspect, 1.3, 3.4)
-    const angle = inspect ? 1.08 : Math.max(0.145, elevation * (1 - 0.46 * endOn))
     desk?.place(width, angle, yaw)
     if (underside || inspect)
       defocus.setSize(Math.max(12, Math.round(w / 7)), Math.max(12, Math.round(h / 7)))

@@ -10,7 +10,7 @@ Two meshes per kit follow the current model inputs. Every port position and rear
 
 | ID | Target and starting reference | Next comparison |
 | --- | --- | --- |
-| kit/rainy | WOBKEY Rainy75 Standard ANSI · [Dimensions and plate](https://wiki.wobkey.com/en/Products/Rainy-75/Specs) | Register rear centerline and cloud outline to a perpendicular back photo. Check USB cutout height independently. |
+| kit/rainy | WOBKEY Rainy75 Standard ANSI · [Dimensions and plate](https://wiki.wobkey.com/en/Products/Rainy-75/Specs) | [Rim and angle checked](evidence/kit/rainy/2026-12-13.md). Register rear centerline and cloud outline to a perpendicular back photo. Check USB cutout height independently. |
 | kit/wave | PMO WAVE75 · [Manual](https://wiki.wobkey.com/en/products/pmokey-wave-75/user-manual) | Compare function-row breaks and two 1.5u modifiers to VIA. Locate seam, USB pocket and feet. |
 | kit/m1w | MonsGeek M1W original · [Gallery and assembly](https://www.monsgeek.com/product/m1w-fully-assembled/) | Identify original wireless revision. Verify the left input on this board independently of SP. Measure encoder protrusion. |
 | kit/nut | Weikav NUT65 · [Kit photos](https://weikav.com/product/weikav-nut65/) | Check receiver door hinge and acorn relief, then the four corners of the arrow cluster. |
@@ -27,7 +27,7 @@ The studio derives the surface and row from a profile family. Use the original e
 
 | ID | Target and starting reference | Next comparison |
 | --- | --- | --- |
-| caps/yeeti | [GMK Yeeti](https://matrixzj.github.io/docs/gmk-keycaps/Yeeti/) | Check every cyan band transition against the base sheet. Record 1u legend margins, homing bars and spacebar color. |
+| caps/yeeti | [GMK Yeeti](https://matrixzj.github.io/docs/gmk-keycaps/Yeeti/) | [Base grid checked](evidence/caps/yeeti/2026-12-13.md). Record 1u legend margins, homing bars and spacebar color. |
 | caps/olivia | [GMK Olivia Nº3](https://novelkeys.com/products/gmk-olivia-no3) | Lock light base with blush accents. Match modifier ink and contrast with standard space. |
 | caps/botanical | [GMK Botanical 2](https://omnitype.com/collections/gmk/products/gmk-botanical-2-keycap-set) | Identify base versus novelty Enter, overlay leaf silhouette and measure sage ink on both surfaces. |
 | caps/laser | [GMK Laser R2 Cyberdeck](https://matrixzj.github.io/docs/gmk-keycaps/Laser-R2/) | Confirm Latin Cyberdeck punctuation pairs and blue versus magenta ink by key. |
@@ -53,7 +53,7 @@ The housing envelope is shared across multiple manufacturers. Guards, stem color
 | switch/speed | [Cherry Speed Silver](https://www.cherry.de/fileadmin/media/Industrial/Switch/MX_SPEED_SILVER/Data_sheet_MX2A_Speed_Silver.pdf#page=2) | Check MX2A drawing for shorter stroke, post height and silver stem shoulder. Keep the dated drawing revision. |
 | switch/clear | [Cherry MX Clear](https://www.cherry.de/fileadmin/media/Industrial/Switch/MX_CLEAR/EN_CHERRY_MX_CLEAR.pdf#page=1) | MX1A Clear sheet. Confirm mounting posts, milky stem translucency and pocket depth for the selected code. |
 | switch/green | [Cherry MX Green](https://www.cherry.de/en-us/product/mx-green) | Verify jacket visibility and green stem shade on the black housing. Exclude RGB photos. |
-| switch/black | [Cherry MX Black](https://www.cherry.de/fileadmin/media/Industrial/Switch/MX_BLACK/Data_sheet_MX2A_Black.pdf#page=1) | MX2A sheet and legacy MX envelope. Resolve the exact part suffix, upper window and centering ribs. |
+| switch/black | [Cherry MX Black](https://www.cherry.de/fileadmin/media/Industrial/Switch/MX_BLACK/Data_sheet_MX2A_Black.pdf#page=1) | [Family envelope checked](evidence/switch/black/2026-12-13.md). Resolve the exact part suffix, upper window and centering ribs. |
 | switch/red | [Cherry MX Red](https://www.cherry.de/fileadmin/media/Industrial/Switch/MX_RED/Data_sheet_MX2A_Red.pdf#page=3) | Compare MX2A panel and PCB footprints. Check red slider crown and LED relief on an opaque sample. |
 | switch/brown | [Cherry MX Brown](https://www.cherry.de/en-us/product/mx2a-brown) | Inspect the tactile stem legs, top mold and flange lettering on a matching MX2A Black Housing sample. |
 | switch/blue | [Cherry MX Blue](https://www.cherry.de/fileadmin/media/Industrial/Switch/MX_BLUE/Data_sheet_MX2A_Blue.pdf#page=1) | Check MX2A click jacket, white lower slider and retaining tabs, not yet represented separately. |

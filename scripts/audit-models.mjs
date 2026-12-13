@@ -96,3 +96,27 @@ assert.deepEqual(
   'Each retail item needs one ID, reference and review note in VARIANTS.md',
 )
 console.log('%d product review records accounted for.', tracked.length)
+
+// Use independent published targets in addition to round-trip comparisons to the generator.
+const rainy = dimensions(enforce({ ...defaults, kit: 'rainy' }))
+const shell = scene.getObjectByName('rim_rainy')
+const shellMM = new Box3().setFromObject(shell, true).getSize(new Vector3()).multiplyScalar(1000)
+assert.ok(Math.abs(shellMM.x - 317.5) < 0.05 && Math.abs(shellMM.z - 139.7) < 0.05)
+assert.equal(rainy.board.keys.length, 81)
+assert.ok(Math.abs((rainy.angle * 180) / Math.PI - 7) < 0.01)
+const base = scene.getObjectByName('base_rainy')
+function bottom(z) {
+  base.material.side = DoubleSide
+  return (
+    new Raycaster(new Vector3(0, -0.06, z * 0.001), new Vector3(0, 1, 0)).intersectObject(base)[0].point
+      .y * 1000
+  )
+}
+const degrees = (Math.atan2(bottom(55) - bottom(-55), 110) * 180) / Math.PI
+assert.ok(Math.abs(degrees - 7) < 0.05, 'Rainy base slope ' + degrees)
+console.log(
+  'Rainy75 upper rim %s x %s mm, lower slope %s degrees',
+  shellMM.x.toFixed(3),
+  shellMM.z.toFixed(3),
+  degrees.toFixed(3),
+)

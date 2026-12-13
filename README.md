@@ -40,7 +40,7 @@ In [Keycaps](http://127.0.0.1:5173/#/keycaps), click a key on the board and sele
 
 ![Close-up of GMK Yeeti](keycap-detail.png)
 
-[Socket and ribs](socket.png) · [Rainy75 rear view](rear.png) · [Rainy75 with Yeeti from above](top-view.png)
+[Yeeti Base on full ANSI](yeeti-full.png) · [Socket and ribs](socket.png) · [Rainy75 rear view](rear.png) · [Rainy75 with Yeeti from above](top-view.png)
 
 ![Keycaps catalog with live preview](keycaps.png)
 

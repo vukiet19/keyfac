@@ -19,6 +19,29 @@ for (const row of bands)
       rainbow.set(code, level === 2 ? 2 + index : level)
     }),
   )
+// Yeeti Base, full-size sheet. The numeric cluster has its own reversed staircase.
+const yeetiPad: Record<string, number> = {
+  NumpadSubtract: 2,
+  Numpad9: 2,
+  Numpad5: 2,
+  Numpad6: 2,
+  Numpad1: 2,
+  Numpad2: 2,
+  NumpadAdd: 1,
+  Numpad3: 1,
+  Numpad0: 1,
+  NumpadDecimal: 0,
+  NumpadEnter: 0,
+}
+const yeetiLabel: Record<string, string> = {
+  ControlLeft: 'Control',
+  ContextMenu: 'Fn',
+  PrintScreen: 'Print',
+  ScrollLock: 'Lock',
+  PageUp: 'Pg Up',
+  PageDown: 'Pg Dn',
+  NumpadMultiply: '*',
+}
 const legends: Record<string, string> = {
   MetaLeft: 'Code',
   MetaRight: 'Code',
@@ -68,11 +91,11 @@ export function printing(b: Build, k: Key, p = palette(b)) {
       label = ''
     }
     if (b.theme === 'yeeti') {
-      const n =
-        gradient.get(code) ??
-        (code.startsWith('Numpad') ? Math.max(0, Math.min(3, Math.floor(21.5 - k.x))) : 3)
-      color = ['#f4f7f7', '#b8e7f0', '#62c3e1', '#2985bd'][n]
-      ink = n < 2 ? '#206a9c' : '#f6fbff'
+      const n = gradient.get(code) ?? yeetiPad[code] ?? 3
+      color = ['#f7f6f4', '#b6dfe0', '#74b3c8', '#638eb6'][n]
+      ink = n < 2 ? '#4a789e' : '#fbfcff'
+      label = yeetiLabel[code] ?? label
+      if (code === 'ControlRight' && k.w >= 1.25) label = 'Control'
     }
     if (b.theme === 'retro') {
       const n = rainbow.get(code) ?? 4
@@ -83,6 +106,7 @@ export function printing(b: Build, k: Key, p = palette(b)) {
     if (b.theme === 'retro' || b.theme === 'dolch') label = label.toUpperCase()
   }
   return {
+    yeeti: original && b.theme === 'yeeti',
     ink,
     color,
     label: b.legends === 'blank' ? '' : label,

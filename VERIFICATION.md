@@ -1,5 +1,11 @@
 # Workbench verification · 13 December 2026
 
+## First product checks · M21
+
+The current file has 61 parts, 111,136 triangles and 2,008,784 bytes. The two measurements on the [Rainy75 shell](evidence/kit/rainy/2026-12-13.md) and the [MX housing envelope](evidence/switch/black/2026-12-13.md) are covered by the loader audit. The [Yeeti Base record](evidence/caps/yeeti/2026-12-13.md) links the new 104-position regression to the base sheet. View the [full ANSI rendering](yeeti-full.png).
+
+An overhead capture showed thin lines on some key tops. The lines persisted with solid shading, no shadow map and a rebuilt crown. Isolating the internal layers removed them. High views of the assembled board now use a continuous plate surface behind the caps. Low, exploded and underside views retain the detailed stack. Compare top, oblique and rear captures after changes to the layer selection.
+
 ## Blender and Three.js · M17 to M20
 
 - Blender 5.2.3 LTS generated 61 reusable templates. The M19 GLB contained 115,148 triangles in 2,247,216 bytes. Khronos Validator reported zero errors and zero warnings. Loader checks cover size, names, normals, openings and cavities. A socket obstruction found during development was corrected before publication.

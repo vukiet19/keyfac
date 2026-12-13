@@ -151,13 +151,22 @@ def cap(profile, row, height, space=False):
              rr(shoulder*.67,radius*.86,0,.74),rr(shoulder-.46,radius,-.59,1),
              rr(shoulder-.24,radius,-.21,1),rr(shoulder,radius,-.045,1),
              rr(shoulder+.23,radius,0,1)]
-    for i in range(1,10):
+    # Close the crown with a regular fan to avoid a dense, near-zero-radius
+    # ring at the center of each cap.
+    for i in range(1,9):
         rings.append(rr(shoulder+.23+(8.94-shoulder-.23)*i/9,radius*(1-i/10),0,1))
     name = 'cap_'+profile+'_'+('space' if space else str(row))
     obj = loft(name,rings,True)
-    # Keep skirt shading independent from the inside of the cap.
-    for p in obj.data.polygons[-2:]:
-        p.use_smooth=False
+    bm=bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.faces.ensure_lookup_table()
+    bm.faces[-2].smooth=False
+    result=bmesh.ops.poke(bm, faces=[bm.faces[-1]], center_mode='MEAN')
+    result['verts'][0].co = (0,0,surf(0,0))
+    for f in result['faces']:
+        f.smooth=True
+    bm.to_mesh(obj.data)
+    bm.free()
 
 
 def cross(name,z,h,arm=4.05,bar=1.18):
