@@ -1,8 +1,22 @@
 # Source review · 13 December 2026
 
-The [review register](evidence/review.json) preserves links to individual images, the gallery page, inventory and the original 50 IDs. Count new products once per design. The first pass covers 15 additional kits, 20 cap sets and 52 switch candidates. Three kits and 30 switches have visual coverage for modeling. The other 12 kits, all 20 cap sets and 22 switches stay in research. See [progress](PROGRESS.md) for actual release counts. No physical approvals.
+The [review register](evidence/review.json) preserves links to individual images, the gallery page, inventory and the original 50 IDs. Count new products once per design. The first pass covers 15 additional kits, 20 cap sets and 52 switch candidates. After follow-up, three kits, one set and 30 switches have surface coverage for modeling. The other 12 kits, 19 cap sets and 22 switches stay in research. See [progress](PROGRESS.md) for actual release counts. No physical approvals.
 
 A surface can appear in a perspective view, a disassembly or a drawing. Look through the linked views together, including any detail links in the register. This establishes visible features only. Colors under different lighting, travel tolerances, scale, logos, mold revisions and sound need separate checks. No third-party images or audio from this search are bundled. A title or an uninspected video provides no angle credit.
+
+## Released finishes
+
+| Case | Options | Fixed assembly |
+| --- | ---: | --- |
+| Neo60 Cu WK | 12 | Copper lower, dark weight |
+| Neo65 Cu WK | 7 | Copper lower, dark weight |
+| Neo80 Cu WK | 6 | Copper lower, dark weight |
+| Rainy75 Standard | 5 | Gradient or mirrored glass per finish |
+| Wave75 Pro | 6 | Black, gold or silver metal per finish |
+| Tofu60 Redux | 10 | Original aluminum tray |
+| NUT65 | 6 | Dark or warm metal insert per finish |
+
+The 52 choices include each model's default. The [machine-readable inventory](evidence/review.json) includes pending colors such as Retro White on Neo80 Cu. Only [enabled finishes](src/finishes.ts) appear in the app. Check the names and gallery URLs together. For each new kit, add the manufacturer inventory, choose a matching lower assembly and record an image for each enabled finish. The build verifies presence and consistency of links locally. A human must check the content and licensing of the referenced media.
 
 ## Cross-checks
 
@@ -10,10 +24,10 @@ A surface can appear in a perspective view, a disassembly or a drawing. Look thr
 - The [Rainy75 review](https://green-keys.info/en/wobkey-rainy75-review%EF%BD%9Ca-unique-keystroke-feel-like-the-sound-of-rain/) supplements WOBKEY's selector. Preserve Gradient Glass for Standard black and blue, Mirrored Glass for silver, white and pink. Exclude Lite and Pro bundles. Wave75 uses Pro colors only. Do not mix in Ultra Navy. Tofu60 Redux uses the original aluminum tray. Check material changes, new revisions and optional bars separately.
 - [Cilantro](https://www.theremingoat.com/blog/akko-cilantro-switch-review) and [Petal](https://www.theremingoat.com/blog/cherry-mx-petal-switch-review) have independent tear-downs. Use operating force where specified. The BSUN spring or bottom-out rating is not an actuation value. The Oil King Heavy Tactile listing mixes Pink and Purple in the body text. Follow the pictured black housing with pale stem only and keep the order code unresolved.
 - [Flaming Ice alternate gallery](https://prototypist.net/products/in-stock-epbt-flaming-ice-keycaps) helps separate Latin and Tibetan legends. Double-check the back wall. The follow-up [Akko ACA drawing](https://akkogear.eu/cdn/shop/files/Akko-MonsGeek-Timeline-Keycap-Set-3200-1600.jpg?v=1763695225) gives six heights in mm. R1 through R6 measure 12.31, 10.20, 8.43, 7.50, 8.71 and 8.71. Inspect the reverse-facing burgundy 2016 cap and upturned ivory sockets in the [loose set](https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Timeline-Keycap-Set-151-Key_3.jpg?v=1763693641). The [Japanese listing](https://akkogear.jp/products/p-kc-004) uses the same photography. For all sets, obtain a short loose-cap rotation showing the same print, rear wall, cavity, supports and stem. Map the base kit before any optional novelty.
-- Discovery queue on YouTube includes [60/65 comparison](https://www.youtube.com/watch?v=qYuEJsULWHU), [65 Cu](https://www.youtube.com/watch?v=ryZDM3BvjJE), [80 Cu](https://www.youtube.com/watch?v=1j1s4vXOrI4), [Rainy75](https://www.youtube.com/watch?v=vpFL6Qq-Gj4), [Neo65](https://www.youtube.com/watch?v=KLqr_3LyEnY) and a [community build](https://www.reddit.com/r/MechanicalKeyboards/comments/1kbf6o9). No time-coded frames verified. Facebook, X and Instagram searches did not establish attributable angle coverage. Keep those leads outside the approval count.
+- Discovery queue on YouTube includes [60/65 comparison](https://www.youtube.com/watch?v=qYuEJsULWHU), [65 Cu](https://www.youtube.com/watch?v=ryZDM3BvjJE), [80 Cu](https://www.youtube.com/watch?v=1j1s4vXOrI4), [Rainy75](https://www.youtube.com/watch?v=vpFL6Qq-Gj4), [Neo65](https://www.youtube.com/watch?v=KLqr_3LyEnY) and a [community build](https://www.reddit.com/r/MechanicalKeyboards/comments/1kbf6o9). For a second pass, isolate the [Tofu40 showcase](https://www.youtube.com/watch?v=E-ZP6YKO3Zo), [Neo80 Cu stream](https://www.youtube.com/watch?v=q1I9nXomZHk) and [Neo80 Cu group buy](https://www.reddit.com/r/mechmarket/comments/1o2uga3/gb_neo80cu_the_ultimate_premium_tkl/) by revision. No time-coded frames verified. Facebook, X and Instagram searches did not establish attributable angle coverage. Keep those leads outside the approval count.
 - Prioritize identifying the original [M1W](https://gbatemp.net/review/monsgeek-m1w-wireless-mechanical-keyboard.2449/) independently of SP and compare the [barebone rear](https://www.monsgeek.com/wp-content/uploads/2023/07/M1W-Barebone-071116-3.jpg) to an assembled underside, Tofu40 matching bottom, original Neo65 and Neo80 connector and Zoom75 weight combinations. Keep Lucky75 provisional. Inventory entries preserve selector labels, including unavailable or incompatible options, for further review.
 
-## Gallery index
+## Gallery index · initial review and follow-ups
 
 Each angle opens the image used for that surface. Views may share a drawing or composite. The switch front is the LED face. Display color is estimated.
 

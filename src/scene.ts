@@ -457,7 +457,8 @@ export function createScene(
     // A short widescreen needs a lower sightline when looking down the length.
     const endOn = Math.abs(Math.sin(yaw)) ** 1.35 * T.MathUtils.smoothstep(camera.aspect, 1.3, 3.4)
     const angle = inspect ? 1.08 : Math.max(0.145, elevation * (1 - 0.46 * endOn))
-    const covered = !exploded && !underside && angle > 0.72
+    // Acrylic exposes the PCB and switches through the walls at every angle.
+    const covered = activeBuild.case !== 'acrylic' && !exploded && !underside && angle > 0.72
     layers.coveredPlate(covered)
     const shadowState = [yaw, covered, exploded, underside, inspect, capView, focusCode].join('/')
     if (lastShadow !== shadowState) {
@@ -601,6 +602,11 @@ export function createScene(
       const { color } = face
       const side = new T.MeshStandardMaterial({
         color: new T.Color(color).multiplyScalar(0.98),
+        // Avoid near-edge-on inner skirts winning individual MSAA samples over
+        // the crown. Slope-scaled depth bias leaves the printed face untouched.
+        polygonOffset: loaded(),
+        polygonOffsetFactor: 1,
+        polygonOffsetUnits: 1,
         roughness: b.material === 'pbt' ? 0.78 : 0.52,
         vertexColors: true,
       })

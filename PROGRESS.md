@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-13 · M23 · 52 choices across seven kits
+Updated 2026-12-13 · M22 surveyed · M23 partial · M24 desktop comparison complete
 
 ## Context
 
@@ -123,8 +123,11 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - Timeline shipped as 9ba9b70. NUT65 evidence pushed as 620582c. Added six pictured finishes, paired metal inserts, twin acorns, front diffuser and lower port. Used the review’s 7° angle as an estimate. Rebuilt GLB and previews. Production build, catalog and all seven finish groups passed, including mobile and Timeline close-up.
 
+- NUT65 shipped as e14022a. M24 · Reproduced software-only numpad streaks and isolated MSAA sensitivity. Added wall depth bias and retained the acrylic internals at all viewing angles. [Recorded the two actual renderers, captures and controls](VERIFICATION.md#m23-and-m24--13-december-2026). Production build, surface captures and the inspection and fallback suite passed after the fix.
+
 ## Remaining work
 
-- M23 · 3/15 new kits, 1/20 sets and 30/30 switches in the app. Hold the remaining 12 kits and 19 sets for [missing angles](SOURCING.md). Continue original M1W, Tofu40, Lucky75, Neo65, Neo80, Zoom75 finishes and incomplete associations on released cases.
-- M21 and M23 · Complete [source holds](SOURCING.md) and [physical comparisons](VARIANTS.md). Obtain Lucky75 identification. Test rear and underside scale, exact tooling revisions, lettering outlines and calibrated colors. No physical sign-offs yet.
-- M24 · Compare faint numpad edge streaks in software and hardware WebGL. Test acrylic occlusion and plate transitions. Measure frame times on a physical mobile GPU. Keep [recording validation](VERIFICATION.md) separate.
+- M23 · Added **3/15 kits, 1/20 keycap sets and 30/30 switches**. Live totals are 13 kits, 11 retail sets and 60 switches. There are 52 enabled finishes on seven models, including each default. The [source queue](SOURCING.md) identifies the missing surfaces for 12 kits and 19 sets. Prioritize rear ports and assembled bottom plates, then loose-cap rotations and kitting sheets. Never promote on the strength of a video title.
+- Finish coverage · Complete original M1W, Tofu40, Neo65, Neo80, Zoom75 and Lucky75. Resolve the three additional NUT65 options, Neo80 Cu Retro White and further Redux variants before activation. Require a model-specific image for every finish.
+- M21 · Follow [variant records](VARIANTS.md) for physical comparisons. Confirm Lucky75 identity, exact mold revisions, port heights, weight artwork, lettering and calibrated color. No physical sign-offs.
+- M24 · Some isolated dark pixels remain on software WebGL. Check other GPUs and scales. A physical phone is still needed for frame timing and thermal checks. Continue [recording and latency validation](VERIFICATION.md) separately.
