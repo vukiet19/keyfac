@@ -681,6 +681,16 @@ export function studio(
       )
     }
   }
+  stage.addEventListener('capfocus', (event) => {
+    const select = content.querySelector<HTMLSelectElement>('.cap-choices')
+    const inspect = content.querySelector<HTMLButtonElement>('.inspect-cap')
+    if (!select || !inspect) return
+    const code = (event as CustomEvent<string>).detail
+    inspect.setAttribute('aria-pressed', String(!!code))
+    inspect.querySelector('span')!.textContent = code ? 'View keyboard' : 'Inspect keycap'
+    select.hidden = !code
+    if (code) select.value = code
+  })
   function showPage() {
     closePanel()
     clear()
@@ -722,12 +732,39 @@ export function studio(
             : page === 'case'
               ? 'A kit loads its native size. Choose Custom case for free editing.'
               : page === 'theme'
-                ? 'Choose a fixed edition or Custom keycaps to edit the finish.'
+                ? 'Choose Custom keycaps to edit. In 3D, type or select a key to inspect its shape and print.'
                 : page === 'switch'
                   ? 'Select a switch to hear it. Modeled sounds use adjusted recordings.'
                   : 'Choose a layout for your custom case.',
     )
     content.replaceChildren(heading, caption)
+    if (page === 'theme') {
+      const inspect = button(
+        'Inspect keycap',
+        Layers,
+        () => document.querySelector<HTMLButtonElement>('#view [title="Inspect keycap"]')?.click(),
+        'secondary inspect-cap',
+      )
+      const tools = element('div', 'cap-mode')
+      const select = element('select', 'cap-choices')
+      select.hidden = true
+      select.setAttribute('aria-label', 'Key to inspect')
+      for (const k of dimensions(b).board.keys) {
+        const name =
+          k.code.startsWith('Key') || k.code.startsWith('Digit')
+            ? k.label
+            : k.code.replace(/([a-z])([A-Z])/g, '$1 $2')
+        select.append(new Option(name + ' · ' + k.w + 'u' + (k.h > 1 ? ' × ' + k.h + 'u' : ''), k.code))
+      }
+      select.onchange = () => {
+        document
+          .querySelector('#scene')
+          ?.dispatchEvent(new CustomEvent('inspectkey', { detail: select.value }))
+        select.blur()
+      }
+      tools.append(inspect, select)
+      content.append(tools)
+    }
     if (!editable && !locked(page)) content.append(bar, tabs)
     content.append(editor)
     if (editable && !locked(page)) content.append(element('h3', 'subhead', 'Presets'), bar)

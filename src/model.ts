@@ -18,7 +18,7 @@ export const switches = {
   oreo: ['EG Oreo', 'Creamy tactile', '#cdcbc1'],
   yellow: ['Milky Yellow', 'Gateron · Linear', '#edbc30'],
   oil: ['Oil King', 'Gateron · Linear', '#19191e'],
-  panda: ['Holy Panda X', 'Drop · Tactile', '#ef825b'],
+  panda: ['Holy Panda X', 'Drop · Tactile', '#eeb842'],
   white: ['BOX White', 'Kailh · Clicky', '#faf8f1'],
   jade: ['BOX Jade', 'Kailh · Clicky', '#39b994'],
   navy: ['BOX Navy', 'Kailh · Clicky', '#345187'],

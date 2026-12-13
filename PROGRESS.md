@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-13 · M18 complete · M19 underway
+Updated 2026-12-13 · M19 complete · M20 underway
 
 ## Context
 
@@ -31,7 +31,7 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - [x] M17 · Product audit protocol and toolchain check.
 - [x] M18 · Blender source, GLB export and validation.
-- [ ] M19 · Studio integration and previews.
+- [x] M19 · Studio integration and previews.
 - [ ] M20 · Visual acceptance and regression.
 - [ ] M21 · Per-variant physical matching and evidence.
 
@@ -97,6 +97,8 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M17 pushed as 29d9771. Generated 61 templates with Blender 5.2.3 LTS. An initial ray test found overlapping socket faces. Triangulating concave faces before conversion to meters cleared the obstruction. Rebuilt and verified all openings, dimensions and zero Khronos warnings or errors.
 
+- M18 pushed as 1e98e30. M19 · Integrated the library, revised the cap lip, added a per-key inspection view and rebuilt 68 previews. Corrected Holy Panda X colors from the teardown and removed simulated metal contacts from Lekker. Verified one GLB load per page, fallback, cap selection and phone width in Chrome.
+
 ## Remaining work
 
-Integrate GLB templates and visual inspection in Three.js. Publish the SKU matrix, refreshed previews and test results. Physical validation remains separate.
+Publish the variant matrix, regression results and representative captures. Independent physical matching remains open.

@@ -7,7 +7,17 @@ import { readState } from './storage.ts'
 import { studio } from './studio.ts'
 import './studio.css'
 import { Player } from './audio.ts'
-import { createElement, Layers, PanelBottom, Box, Minus, Plus, RotateCcw, Scan } from 'lucide'
+import {
+  createElement,
+  ScanSearch,
+  Layers,
+  PanelBottom,
+  Box,
+  Minus,
+  Plus,
+  RotateCcw,
+  Scan,
+} from 'lucide'
 
 const sceneHost = document.querySelector<HTMLElement>('#scene')!
 const flat = document.querySelector<HTMLElement>('#flat')!
@@ -144,6 +154,7 @@ function fallback() {
   clearInput()
   scene?.stop()
   scene = undefined
+  delete sceneHost.dataset.geometry
   sceneHost.hidden = true
   flat.hidden = false
   view.hidden = true
@@ -157,8 +168,14 @@ async function start() {
   if (!context) return fallback()
   try {
     const { createScene } = await import('./scene.ts')
+    const { prepareLibrary } = await import('./library.ts')
+    const [modeled] = await Promise.all([prepareLibrary(), document.fonts.ready])
+    sceneHost.dataset.geometry = modeled ? 'glb' : 'procedural'
     scene = createScene(sceneHost, canvas, context)
     scene.build(build)
+    sceneHost.addEventListener('inspectkey', (event) =>
+      scene?.inspectKey((event as CustomEvent<string>).detail),
+    )
     for (const code of held.keys()) scene.press(code, true)
     sceneHost.querySelector('canvas')!.addEventListener('webglcontextlost', fallback)
     flat.hidden = true
@@ -166,21 +183,23 @@ async function start() {
     const inspectButton = document.createElement('button')
     inspectButton.title = 'Inspect switch'
     inspectButton.setAttribute('aria-label', 'Inspect switch')
-    inspectButton.append(createElement(Box))
+    inspectButton.append(createElement(ScanSearch))
     view.prepend(inspectButton)
     inspectButton.onclick = () => {
       const next = inspectButton.getAttribute('aria-pressed') !== 'true'
       for (const child of view.querySelectorAll('[aria-pressed]'))
         child.setAttribute('aria-pressed', 'false')
       inspectButton.setAttribute('aria-pressed', String(next))
-      scene?.perspective(next ? 'switch' : 'reset')
+      scene?.perspective(next ? (location.hash === '#/keycaps' ? 'keycap' : 'switch') : 'reset')
     }
     const route = () => {
-      inspectButton.hidden = location.hash !== '#/switch'
-      if (!inspectButton.hidden) {
-        inspectButton.setAttribute('aria-pressed', 'false')
-        inspectButton.click()
-      } else if (inspectButton.getAttribute('aria-pressed') === 'true') inspectButton.click()
+      const caps = location.hash === '#/keycaps'
+      const sw = location.hash === '#/switch'
+      if (inspectButton.getAttribute('aria-pressed') === 'true') inspectButton.click()
+      inspectButton.hidden = !(caps && modeled) && !sw
+      inspectButton.title = caps ? 'Inspect keycap' : 'Inspect switch'
+      inspectButton.setAttribute('aria-label', inspectButton.title)
+      if (sw) inspectButton.click()
     }
     window.addEventListener('hashchange', route)
     route()

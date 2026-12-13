@@ -18,6 +18,8 @@ try {
     await import('/node_modules/@fontsource-variable/space-grotesk/index.css')
     await document.fonts.load('700 60px "Space Grotesk Variable"')
     const { createScene } = await import('/src/scene.ts')
+    const { prepareLibrary } = await import('/src/library.ts')
+    if (!(await prepareLibrary())) throw Error('Product renders require GLB geometry')
     const { catalog } = await import('/src/catalog.ts')
     const { defaults, enforce } = await import('/src/model.ts')
     const canvas = document.createElement('canvas')

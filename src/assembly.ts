@@ -1,3 +1,5 @@
+import { finishSurface } from './surface.ts'
+import { loaded, part, pitch } from './library.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { palette, switches, dimensions, type Build, type makeBoard } from './model.ts'
@@ -64,6 +66,7 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     return new T.MeshStandardMaterial({ color, metalness, roughness })
   }
   const casing = finish(shell, b.case === 'aluminum' ? 0.47 : 0.08, b.case === 'acrylic' ? 0.18 : 0.43)
+  if (b.case === 'aluminum') finishSurface(casing, pitch, 0.09)
   if (b.case === 'wood') {
     casing.map = grain()
     casing.map.wrapS = casing.map.wrapT = T.RepeatWrapping
@@ -104,14 +107,20 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
   // Stepped lower shell, narrow light pipe, machined upper lip and recessed seat.
   // Taper the lower casting. The back face and feet remain parallel to the desktop.
   const slope = Math.tan(angle)
-  const base = panel(w - 0.33, d - 0.32, 0.18, radius, [], 0.07)
-  const pts = base.attributes.position
-  for (let i = 0; i < pts.count; i++) {
-    const y = pts.getY(i)
-    pts.setY(i, y + T.MathUtils.clamp(1 - y / 0.18, 0, 1) * slope * (pts.getZ(i) - d / 2))
+  const modeled = loaded() && b.kit !== 'custom'
+  if (modeled) {
+    place(body, part('base_' + b.kit), b.kit === 'tofu40' ? finish(b.weight, 0.64, 0.28) : casing, 0)
+    place(body, part('rim_' + b.kit), casing, 0)
+  } else {
+    const base = panel(w - 0.33, d - 0.32, 0.18, radius, [], 0.07)
+    const pts = base.attributes.position
+    for (let i = 0; i < pts.count; i++) {
+      const y = pts.getY(i)
+      pts.setY(i, y + T.MathUtils.clamp(1 - y / 0.18, 0, 1) * slope * (pts.getZ(i) - d / 2))
+    }
+    base.computeVertexNormals()
+    place(body, base, b.kit === 'tofu40' ? finish(b.weight, 0.6) : casing, 0.095)
   }
-  base.computeVertexNormals()
-  place(body, base, b.kit === 'tofu40' ? finish(b.weight, 0.6) : casing, 0.095)
   const back = new T.Group()
   back.matrixAutoUpdate = false
   back.matrix.set(1, 0, 0, 0, 0, 1, slope, (-d / 2) * slope, 0, 0, 1, 0, 0, 0, 0, 1)
@@ -122,9 +131,11 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     pipe.emissiveIntensity = 1.25
   }
   place(body, panel(w - 0.17, d - 0.16, 0.05, radius), pipe, 0.294)
-  const opening = () => [cutout(0, 0, board.width + 0.104, board.height + 0.104)]
-  place(body, panel(w - 0.075, d - 0.075, 0.265, radius, opening(), 0.043), casing, 0.393)
-  place(body, panel(w - 0.04, d - 0.04, 0.042, radius, opening(), 0.016), casing, 0.684)
+  if (!modeled) {
+    const opening = () => [cutout(0, 0, board.width + 0.104, board.height + 0.104)]
+    place(body, panel(w - 0.075, d - 0.075, 0.265, radius, opening(), 0.043), casing, 0.393)
+    place(body, panel(w - 0.04, d - 0.04, 0.042, radius, opening(), 0.016), casing, 0.684)
+  }
   // Knob editions occupy the final key position on the function row.
   if (b.kit === 'm1w' || b.kit === 'zoom') {
     const native = b.layout === 'function'
@@ -366,10 +377,19 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     }
   // Port bezel, metal socket, recessed insulator, contact tongue.
   const edge = -d / 2
-  box(body, 0.72, 0.322, 0.054, port, 0.498, edge, black, 0.025)
-  box(body, 0.53, 0.21, 0.063, port, 0.498, edge, '#c1c1be', 0.031, 0.78)
-  box(body, 0.461, 0.159, 0.068, port, 0.498, edge, '#121216', 0.033)
-  box(body, 0.332, 0.037, 0.074, port, 0.498, edge, '#727176', 0.014)
+  if (modeled) {
+    const y = 9.65 / pitch
+    box(body, 0.645, 0.257, 0.025, port, y, edge + 0.125, '#171819', 0.012)
+    place(body, part('usb_shell'), finish('#dad9d6', 0.85, 0.21), y, port, edge + 0.08)
+    box(body, 0.36, 0.033, 0.095, port, y, edge + 0.074, '#383634', 0.015)
+    for (let i = -5; i <= 5; i++)
+      box(body, 0.012, 0.006, 0.084, port + i * 0.027, y + 0.017, edge + 0.078, '#dbac61', 0.002, 0.72)
+  } else {
+    box(body, 0.72, 0.322, 0.054, port, 0.498, edge, black, 0.025)
+    box(body, 0.53, 0.21, 0.063, port, 0.498, edge, '#c1c1be', 0.031, 0.78)
+    box(body, 0.461, 0.159, 0.068, port, 0.498, edge, '#121216', 0.033)
+    box(body, 0.332, 0.037, 0.074, port, 0.498, edge, '#727176', 0.014)
+  }
   const holes: T.Path[] = []
   type Point = [number, number, number]
   const wireColor = { steel: '#b4bac0', gold: '#e5b360', black: '#2e3036' }[b.wire]

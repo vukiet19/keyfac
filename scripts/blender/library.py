@@ -144,7 +144,9 @@ def cap(profile, row, height, space=False):
     def rr(inset, rad, z, t=0):
         span = 18.05-inset*2
         return [(x,y,z+t*surf(x,y)) for x,y in outline(span,span,rad,5,10)]
-    rings = [rr(1.44,1.1,-1.58,1),rr(1.44,1.1,.24),rr(1.26,1.14,.04),
+    rings = [rr(shoulder+1.11,radius*.68,-1.55,1),
+             rr(shoulder+.84,radius*.72,-1.84,1),
+             rr(1.44,1.1,.24),rr(1.26,1.14,.04),
              rr(.23,1.19,.01),rr(.02,1.19,.19),rr(0,1.2,.43),
              rr(shoulder*.67,radius*.86,0,.74),rr(shoulder-.46,radius,-.59,1),
              rr(shoulder-.24,radius,-.21,1),rr(shoulder,radius,-.045,1),
@@ -173,7 +175,7 @@ def switch():
                            ring(13.66,13.66,.64,1.27),ring(10.64,10.64,.7,5.15)])
     cut(cover,block('bottom_void',11.65,11.65,5,z=.31,r=.38))
     cut(cover,block('guide',7.22,6.36,12,z=4,r=.34))
-    cut(cover,block('led',5.74,3.42,5,y=-6.3,z=2.05,r=.32))
+    cut(cover,block('led',5.74,2.72,4.04,y=-6.56,z=1.61,r=.32))
     for x in [-5,5]:
         for y in [-4.5,4.5]:
             cut(cover,block('clip',2.18,1.6,4,x,y,1.41,.21))

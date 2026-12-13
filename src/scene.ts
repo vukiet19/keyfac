@@ -1,3 +1,5 @@
+import { finishSurface } from './surface.ts'
+import { loaded, moldedCap, part, pitch } from './library.ts'
 import { switchModel } from './switchModel.ts'
 import { workspace } from './workspace.ts'
 import { printing } from './print.ts'
@@ -103,11 +105,12 @@ const shiftMarks: Record<string, string> = {
   '/': '?',
   '`': '~',
 }
-function legend(key: Key, face: ReturnType<typeof printing>, mode: Build['legends']) {
+function legend(key: Key, face: ReturnType<typeof printing>, mode: Build['legends'], resolution = 1) {
   const { color: base, label, ink, leaf } = face
   const w = 192 * key.w,
     h = 192 * key.h
-  return texture(w, h, (g) => {
+  return texture(w * resolution, h * resolution, (g) => {
+    g.scale(resolution, resolution)
     g.fillStyle = base
     g.fillRect(0, 0, w, h)
     if (mode === 'blank') return
@@ -226,7 +229,12 @@ export function createScene(
   const body = new T.Group()
   const specimen = new T.Group()
   world.add(specimen)
-  let inspect = false
+  let inspect = false,
+    capView = false,
+    focusCode = 'KeyA'
+
+  const sample = new T.Group()
+  specimen.add(sample)
   world.add(body)
   const desk = product ? undefined : workspace()
   if (desk) world.add(desk.root)
@@ -262,7 +270,7 @@ export function createScene(
   renderer.shadowMap.enabled = true
   renderer.shadowMap.autoUpdate = false
   renderer.shadowMap.type = T.PCFShadowMap
-  const sun = new T.DirectionalLight(0xfff6ef, 1.77)
+  const sun = new T.DirectionalLight(0xfff6ef, 1.47)
   sun.position.set(-6, 14, 4)
   sun.castShadow = true
   sun.shadow.mapSize.set(2048, 2048)
@@ -270,20 +278,28 @@ export function createScene(
   sun.shadow.normalBias = 0.024
   sun.shadow.bias = -0.00028
   sun.shadow.radius = 3.5
-  const rim = new T.DirectionalLight(0xe1ebff, 1.03)
+  const rim = new T.DirectionalLight(0xe1ebff, 0.85)
   rim.position.set(4, 4, -9)
-  world.add(new T.HemisphereLight(0xfffcfa, 0xded9d7, 1.12), sun, rim)
+  world.add(new T.HemisphereLight(0xfffcfa, 0xded9d7, 0.94), sun, rim)
   const env = texture(256, 128, (g) => {
-    g.fillStyle = '#4a5057'
+    const wash = g.createLinearGradient(0, 0, 0, 128)
+    wash.addColorStop(0, '#e6edf4')
+    wash.addColorStop(0.42, '#6e7583')
+    wash.addColorStop(0.55, '#292b32')
+    wash.addColorStop(1, '#c5ab91')
+    g.fillStyle = wash
     g.fillRect(0, 0, 256, 128)
     g.fillStyle = '#fefbfa'
     g.fillRect(0, 0, 256, 26)
     g.fillRect(25, 34, 50, 22)
     g.fillRect(150, 42, 62, 9)
+    g.fillRect(91, 28, 7, 52)
+    g.fillRect(219, 34, 12, 42)
+    g.fillRect(125, 63, 9, 31)
   })
   env.mapping = T.EquirectangularReflectionMapping
   world.environment = env
-  world.environmentIntensity = 0.37
+  world.environmentIntensity = 0.53
   const keyMap = new Map<string, T.Mesh<T.BufferGeometry, T.MeshStandardMaterial[]>>()
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const pressed = new Set<string>()
@@ -323,6 +339,7 @@ export function createScene(
       // Resolve the live workspace at low spatial frequency before drawing the sharp underside.
       body.visible = specimen.visible = false
       renderer.setRenderTarget(defocus)
+      const updateShadow = renderer.shadowMap.needsUpdate
       renderer.render(world, inspect ? deskView : camera)
       blurBuffer.setSize(defocus.width, defocus.height)
       const u = blur.material.uniforms
@@ -338,6 +355,7 @@ export function createScene(
       body.visible = !inspect
       specimen.visible = inspect
       desk.root.visible = false
+      renderer.shadowMap.needsUpdate = updateShadow
       world.background = defocus.texture
       world.backgroundIntensity = 0.72
       renderer.render(world, camera)
@@ -351,7 +369,7 @@ export function createScene(
     if (!w || !h || !layers) return
     const density = Math.min(2, devicePixelRatio)
     if (renderer.getPixelRatio() !== density) renderer.setPixelRatio(density)
-    const shadowState = [yaw, exploded, underside, inspect].join('/')
+    const shadowState = [yaw, exploded, underside, inspect, capView, focusCode].join('/')
     if (lastShadow !== shadowState) {
       renderer.shadowMap.needsUpdate = true
       lastShadow = shadowState
@@ -413,7 +431,8 @@ export function createScene(
       deskView.copy(camera)
       deskView.zoom = 1
       deskView.updateProjectionMatrix()
-      const dist = (product ? 63 : h < 440 ? 94 : 83) / Math.min(camera.aspect, 1)
+      const dist =
+        ((product ? 63 : h < 440 ? 94 : 83) / Math.min(camera.aspect, 1)) * (capView ? 1.12 : 1)
       camera.position.set(
         -Math.sin(yaw) * dist * Math.cos(elevation),
         dist * Math.sin(elevation),
@@ -447,11 +466,13 @@ export function createScene(
     if (group === body) keyMap.clear()
   }
   function build(b: Build) {
+    sample.clear()
     dispose()
     dispose(specimen)
-    specimen.add(switchModel(b.switch))
+    specimen.add(switchModel(b.switch), sample)
     lastShadow = ''
     const geometries = new Map<string, T.BufferGeometry>()
+    activeBuild = b
     const { board, w, d, angle } = dimensions(b)
     tilt = angle
     floor = -0.118 - (d / 2) * Math.tan(tilt)
@@ -481,13 +502,15 @@ export function createScene(
       if (!geometries.has(id))
         geometries.set(
           id,
-          capGeometry(key.w - 0.057, key.h - 0.057, key.code.startsWith('Space'), b.profile, row),
+          loaded()
+            ? moldedCap(key, b.profile, row)
+            : capGeometry(key.w - 0.057, key.h - 0.057, key.code.startsWith('Space'), b.profile, row),
         )
       const face = printing(b, key, paint)
       const { color } = face
       const side = new T.MeshStandardMaterial({
-        color: new T.Color(color).multiplyScalar(0.83),
-        roughness: 0.65,
+        color: new T.Color(color).multiplyScalar(0.98),
+        roughness: b.material === 'pbt' ? 0.78 : 0.52,
         vertexColors: true,
       })
       const top = new T.MeshStandardMaterial({
@@ -497,6 +520,8 @@ export function createScene(
         emissiveIntensity: 0,
         vertexColors: true,
       })
+      finishSurface(side, pitch, b.material === 'pbt' ? 0.14 : 0.085)
+      finishSurface(top, pitch, b.material === 'pbt' ? 0.14 : 0.085)
       const cap = new T.Mesh(geometries.get(id)!, [side, top])
       const rest = 0.802
       cap.position.set(key.x + key.w / 2 - board.width / 2, rest, key.y + key.h / 2 - board.height / 2)
@@ -506,15 +531,101 @@ export function createScene(
           new RoundedBoxGeometry(0.19, 0.024, 0.033, 2, 0.01),
           new T.MeshStandardMaterial({ color }),
         )
-        bar.position.set(0, profileHeights[b.profile] - 0.031, 0.216)
+        bar.position.set(0, profileHeights[b.profile] - (loaded() ? 0.038 : 0.031), 0.216)
         cap.add(bar)
       }
-      cap.userData = { code: key.code, rest }
+      cap.userData = { code: key.code, rest, key }
       layers.caps.add(cap)
       keyMap.set(key.code, cap)
     }
+    setSubject()
     fit()
   }
+  let activeBuild: Build
+  let closeup: T.MeshStandardMaterial | undefined
+  function setSubject() {
+    closeup?.map?.dispose()
+    closeup?.dispose()
+    closeup = undefined
+    const sw = specimen.children[0]
+    if (!sw) return
+    sw.visible = !capView
+    sample.visible = capView
+    sample.clear()
+    if (!capView) return
+    const original = keyMap.get(focusCode) ?? keyMap.get('KeyA')!
+    const key = original.userData.key as Key
+    const focusWidth = Math.max(key.w, key.h)
+    const scale = pitch / Math.max(1, focusWidth * 0.84)
+    const cap = original.clone()
+    const face = printing(activeBuild, key)
+    closeup = finishSurface(
+      new T.MeshStandardMaterial({
+        map: legend(key, face, activeBuild.legends, 3),
+        roughness: original.material[1].roughness,
+        vertexColors: true,
+      }),
+      pitch,
+      activeBuild.material === 'pbt' ? 0.14 : 0.085,
+    )
+    cap.material = [original.material[0], closeup]
+    sample.scale.setScalar(scale)
+    cap.position.set(0, -0.235, 0)
+    sample.add(cap)
+    // The socket is reused until the scene is torn down.
+    const posts = key.w >= 2 || key.h >= 2 ? [0, -1, 1] : [0]
+    const span = key.w >= 6 ? 50 / pitch : key.w > 3 ? key.w / 2 - 0.5 : 0.625
+    if (loaded())
+      for (const sign of posts) {
+        if (!socket) {
+          socket = part('socket')
+          socket.setAttribute(
+            'color',
+            new T.Float32BufferAttribute(
+              new Float32Array(socket.attributes.position.count * 3).fill(0.86),
+              3,
+            ),
+          )
+        }
+        const obj = new T.Mesh(socket, original.material[0])
+        obj.position.set(key.h >= 2 ? 0 : sign * span, 0, key.h >= 2 ? sign * span : 0)
+        obj.scale.y = Math.max(1.07, (profileHeights[activeBuild.profile] * pitch - 1.6) / 4.56)
+        cap.add(obj)
+      }
+    if (loaded()) {
+      const rib = original.material[0]
+      const spanX = key.w - 0.43
+      const spanZ = key.h - 0.43
+      if (!brace) {
+        brace = new T.BoxGeometry(1, 1, 1)
+        brace.setAttribute(
+          'color',
+          new T.Float32BufferAttribute(
+            new Float32Array(brace.attributes.position.count * 3).fill(0.72),
+            3,
+          ),
+        )
+      }
+      for (const alongX of [true, false]) {
+        for (const sign of [-1, 1]) {
+          const from = 0.14,
+            to = (alongX ? spanX : spanZ) / 2 + 0.025
+          const stiffener = new T.Mesh(brace, rib)
+          stiffener.scale.set(alongX ? to - from : 0.027, 0.124, alongX ? 0.027 : to - from)
+          const center = (sign * (from + to)) / 2
+          stiffener.position.set(
+            alongX ? center : 0,
+            profileHeights[activeBuild.profile] - 0.153,
+            alongX ? 0 : center,
+          )
+          cap.add(stiffener)
+        }
+      }
+    }
+    host.dataset.inspected = key.code
+    host.dispatchEvent(new CustomEvent('capfocus', { bubbles: true, detail: key.code }))
+  }
+  let socket: T.BufferGeometry | undefined, brace: T.BufferGeometry | undefined
   const ray = new T.Raycaster()
   const point = new T.Vector2()
   const observer = new ResizeObserver(fit)
@@ -522,6 +633,7 @@ export function createScene(
   return {
     build,
     productShot(mode: string) {
+      capView = false
       inspect = mode === 'switch'
       underside = mode === 'case'
       exploded = mode === 'hardware'
@@ -532,6 +644,12 @@ export function createScene(
       render(performance.now())
       return canvas.toDataURL('image/webp', 0.94)
     },
+    inspectKey(code: string) {
+      if (!capView || !keyMap.has(code)) return
+      focusCode = code
+      setSubject()
+      fit()
+    },
     pick(x: number, y: number) {
       const box = canvas.getBoundingClientRect()
       point.set(((x - box.left) * 2) / box.width - 1, 1 - ((y - box.top) * 2) / box.height)
@@ -541,6 +659,13 @@ export function createScene(
         string | undefined
     },
     press(code: string, down: boolean) {
+      if (down && keyMap.has(code) && code !== focusCode) {
+        focusCode = code
+        if (capView) {
+          setSubject()
+          fit()
+        }
+      }
       if (down) pressed.add(code)
       else pressed.delete(code)
       paint()
@@ -559,9 +684,13 @@ export function createScene(
       zoom = T.MathUtils.clamp(zoom + amount, 0.65, 3)
       fit()
     },
-    perspective(mode: 'reset' | 'top' | 'low' | 'bottom' | 'explode' | 'switch') {
+    perspective(mode: 'reset' | 'top' | 'low' | 'bottom' | 'explode' | 'switch' | 'keycap') {
       panX = panY = 0
-      inspect = mode === 'switch'
+      capView = mode === 'keycap'
+      inspect = mode === 'switch' || capView
+      delete host.dataset.inspected
+      if (!capView) host.dispatchEvent(new CustomEvent('capfocus', { bubbles: true, detail: '' }))
+      setSubject()
       exploded = mode === 'explode'
       underside = mode === 'bottom'
       yaw = mode === 'reset' ? 0.12 : mode === 'low' ? -0.385 : exploded ? 0.135 : 0
@@ -574,6 +703,11 @@ export function createScene(
       fit()
     },
     stop() {
+      sample.clear()
+      closeup?.map?.dispose()
+      closeup?.dispose()
+      socket?.dispose()
+      brace?.dispose()
       dispose()
       dispose(specimen)
       if (desk) dispose(desk.root)

@@ -554,3 +554,32 @@
   background: #eeedea;
   border-radius: 7px;
 }
+.cap-mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+}
+.cap-choices,
+.inspect-cap {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 38px;
+  padding: 0 10px;
+  font-size: 0.82rem;
+  background: var(--paper);
+}
+.cap-choices {
+  flex: 1;
+  min-width: 120px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.inspect-cap[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+body:not(:has(#scene[data-geometry='glb'])) .cap-mode {
+  display: none;
+}
