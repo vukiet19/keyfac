@@ -23,6 +23,14 @@ const copper = (names: string[]) => names.map((name) => ({ name, shell: colors[n
 const solid = (name: string, shell: string, weight?: string) => ({ name, shell, weight })
 const mirror = '#c3c7d1'
 const entries: Record<string, Omit<Finish, 'id'>[]> = {
+  nut: [
+    solid('Electrophoresis White', '#e6e4dd', '#b4a899'),
+    solid('Electrophoresis Creamy White', '#eee1cd', '#b4a899'),
+    solid('Electrophoresis Pink', '#ebb7ba', '#b4a899'),
+    solid('Anodized Red', '#bd3436', '#b4a899'),
+    solid('Anodized Silver', '#c1c5cc', '#585e65'),
+    solid('Anodized Black', '#292a30', '#585e65'),
+  ],
   neo60cu: copper([
     ...cu,
     ...warm,

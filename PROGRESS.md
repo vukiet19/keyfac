@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-13 · M23 · NUT65 evidence ready
+Updated 2026-12-13 · M23 · 52 choices across seven kits
 
 ## Context
 
@@ -121,8 +121,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - Found a matching [NUT65 rear and underside](https://www.hlplanet.com/weikav-nut65-in-depth-review/). The port is in the bottom casting. The Weikav page shows six colors and lists nine in the selector. Release only the six pictured pairings. M1W barebone rear now available. Original underside still needed.
 
+- Timeline shipped as 9ba9b70. NUT65 evidence pushed as 620582c. Added six pictured finishes, paired metal inserts, twin acorns, front diffuser and lower port. Used the review’s 7° angle as an estimate. Rebuilt GLB and previews. Production build, catalog and all seven finish groups passed, including mobile and Timeline close-up.
+
 ## Remaining work
 
-- M23 · Correct the NUT65 connector and add six finishes. Continue [outstanding sources](SOURCING.md).
+- M23 · 3/15 new kits, 1/20 sets and 30/30 switches in the app. Hold the remaining 12 kits and 19 sets for [missing angles](SOURCING.md). Continue original M1W, Tofu40, Lucky75, Neo65, Neo80, Zoom75 finishes and incomplete associations on released cases.
 - M21 and M23 · Complete [source holds](SOURCING.md) and [physical comparisons](VARIANTS.md). Obtain Lucky75 identification. Test rear and underside scale, exact tooling revisions, lettering outlines and calibrated colors. No physical sign-offs yet.
 - M24 · Compare faint numpad edge streaks in software and hardware WebGL. Test acrylic occlusion and plate transitions. Measure frame times on a physical mobile GPU. Keep [recording validation](VERIFICATION.md) separate.

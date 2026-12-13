@@ -118,8 +118,8 @@ def enclosure(kit, cfg):
     a,b = cfg['inside']
     top = block('rim_'+kit,w,d,7.8,z=10.13,r=r)
     cut(top,block('pocket',a,b,14,z=10,r=min(1.8,r*.68)))
-    copper = kit.endswith('cu')
-    if not copper:
+    low_port = kit.endswith('cu') or kit == 'nut'
+    if not low_port:
         cut(top,port('slot',12.5,5.15,34,2.42,cfg['port'],d/2,9.65))
     finish(top,.42 if kit not in ('tofu','neo65') else .21)
     # A shallow chamfer above the lower case seam. The rear is thicker.
@@ -128,8 +128,8 @@ def enclosure(kit, cfg):
         ring(w-1.8,d-1.8,r,4.92),
         ring(w-1.8,d-1.8,r,5.68)
     ])
-    if copper:
-        # Rear connector sits in the copper wedge below the case seam.
+    if low_port:
+        # Rear connector sits in the lower wedge below the case seam.
         cut(lower,port('slot',11.4,5,48,2.35,cfg['port'],d/2,.2))
     finish(lower,.28)
 

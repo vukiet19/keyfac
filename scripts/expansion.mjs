@@ -25,6 +25,7 @@ try {
   await page.goto(url + '#/case')
   await page.waitForSelector('#scene[data-geometry=glb] canvas')
   for (const [kit, count] of Object.entries({
+    nut: 6,
     rainy: 5,
     tofu: 10,
     wave: 6,
@@ -54,6 +55,11 @@ try {
     assert.equal(await page.locator('[data-finish][aria-pressed=true]').count(), 1)
     await row.first().click()
     assert.equal((await state()).shell, first)
+    if (kit === 'nut') {
+      await view('Underside')
+      await shot('nut-back')
+      await view('Reset view')
+    }
     if (kit === 'neo80cu') await shot('cu80')
   }
   const set = page.locator('[data-finish=neo65cu-anodized-burgundy]')
@@ -100,7 +106,7 @@ try {
   await page.waitForSelector('#scene[data-inspected=ShiftRight]')
   await shot('timeline-shift')
   assert.deepEqual(errors, [])
-  console.log('Passed six finish groups, reload, mobile, switch travel and GLB views')
+  console.log('Passed seven finish groups, reload, mobile, switch travel and GLB views')
 } finally {
   await browser.close()
   await server.close()

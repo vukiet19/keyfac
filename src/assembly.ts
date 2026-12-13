@@ -360,27 +360,66 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
     disc(0.48, 0, z, b.weight, -0.06)
     box(back, 0.104, 0.03, 1.28, 0, -0.084, z, shell).rotation.y = -0.68
   } else if (kit === 'nut') {
-    const z = -d * 0.16
-    weight(w - 1.4, d * 0.37, z)
-    disc(0.4, 0, z, b.inlay)
-    box(back, 0.97, 0.052, 0.21, 0, -0.061, z - 0.29, b.inlay, 0.09, 0.52)
-    box(back, 0.08, 0.05, 0.2, 0, -0.063, z - 0.46, b.inlay).rotation.y = 0.36
-    box(back, 1.09, 0.044, 0.72, w * 0.34, -0.04, z, black)
-    box(back, 0.91, 0.05, 0.56, w * 0.34, -0.055, z, '#adaeb4')
-    box(back, 1.08, 0.053, 0.26, w * 0.34, -0.045, z + 0.59, '#932f28')
-    for (let i = 0; i < 40; i++) {
-      const col = new T.Color().setHSL(i / 40, 0.64, 0.61)
+    const z = -d * 0.178
+    place(
+      back,
+      panel(w - 2.27, d * 0.41, 0.035, 0.13, [], 0.01),
+      finish(b.weight, 0.74, 0.27),
+      -0.017,
+      -0.78,
+      z,
+    )
+    // A pair of acorns sit between the metal insert and the receiver door.
+    for (const sign of [-1, 1]) {
+      const x = sign * 0.32
+      const nut = disc(0.355, x, z + sign * 0.105, b.inlay, -0.052)
+      nut.scale.z = 1.15
+      const cap = box(
+        back,
+        0.85,
+        0.043,
+        0.174,
+        x + 0.1 * sign,
+        -0.082,
+        z - 0.22 + sign * 0.105,
+        b.inlay,
+        0.08,
+        0.55,
+      )
+      cap.rotation.y = -sign * 0.38
       box(
         back,
-        w * 0.024,
-        0.072,
-        0.11,
-        (i - 19.5) * w * 0.024,
-        -0.012,
-        d * 0.419,
-        '#' + col.getHexString(),
-        0.01,
+        0.078,
+        0.045,
+        0.19,
+        x + 0.18 * sign,
+        -0.078,
+        z - 0.37 + sign * 0.105,
+        b.inlay,
+        0.036,
+      ).rotation.y = -sign * 0.4
+    }
+    const door = w / 2 - 1.13
+    box(back, 1.44, 0.063, d * 0.41, door, -0.038, z, black, 0.086)
+    box(back, 1.35, 0.062, 1.63, door, -0.063, z - 0.34, b.weight, 0.078, 0.71)
+    box(back, 1.35, 0.062, 0.61, door, -0.063, z + 0.84, '#bf292e', 0.07)
+    // The segmented diffuser faces forward, along the lower front edge.
+    box(body, w - 0.88, 0.184, 0.044, 0, 0.165, d / 2 - 0.046, black, 0.022)
+    for (let i = 0; i < 32; i++) {
+      const tint = new T.Color().setHSL((i / 16 + 0.1) % 1, 0.78, 0.6)
+      const piece = box(
+        body,
+        (w - 0.98) / 32,
+        0.082,
+        0.036,
+        ((i - 15.5) * (w - 0.98)) / 32,
+        0.166,
+        d / 2 - 0.02,
+        '#' + tint.getHexString(),
+        0.012,
       )
+      if (piece.material instanceof T.MeshStandardMaterial)
+        piece.material.emissive.copy(tint).multiplyScalar(0.48)
     }
   } else if (kit === 'tofu40') {
     weight(w - 1.2, d - 0.98, 0, '#c98562')
@@ -526,19 +565,20 @@ export function assembly(body: T.Group, b: Build, board: Board, grain: () => T.T
       }
     }
   // Port bezel, metal socket, recessed insulator, contact tongue.
-  const edge = -d / 2 + (cu ? 0.083 : 0)
+  const lowPort = cu || kit === 'nut'
+  const edge = -d / 2 + (lowPort ? 0.083 : 0)
   if (modeled) {
-    const y = (cu ? 0.2 : 9.65) / pitch
+    const y = (lowPort ? 0.2 : 9.65) / pitch
     box(body, 0.645, 0.257, 0.025, port, y, edge + 0.125, '#171819', 0.012)
     place(body, part('usb_shell'), finish('#dad9d6', 0.85, 0.21), y, port, edge + 0.08)
     box(body, 0.36, 0.033, 0.095, port, y, edge + 0.074, '#383634', 0.015)
     for (let i = -5; i <= 5; i++)
       box(body, 0.012, 0.006, 0.084, port + i * 0.027, y + 0.017, edge + 0.078, '#dbac61', 0.002, 0.72)
   } else {
-    box(body, 0.72, 0.322, 0.054, port, cu ? 0.01 : 0.498, edge, black, 0.025)
-    box(body, 0.53, 0.21, 0.063, port, cu ? 0.01 : 0.498, edge, '#c1c1be', 0.031, 0.78)
-    box(body, 0.461, 0.159, 0.068, port, cu ? 0.01 : 0.498, edge, '#121216', 0.033)
-    box(body, 0.332, 0.037, 0.074, port, cu ? 0.01 : 0.498, edge, '#727176', 0.014)
+    box(body, 0.72, 0.322, 0.054, port, lowPort ? 0.01 : 0.498, edge, black, 0.025)
+    box(body, 0.53, 0.21, 0.063, port, lowPort ? 0.01 : 0.498, edge, '#c1c1be', 0.031, 0.78)
+    box(body, 0.461, 0.159, 0.068, port, lowPort ? 0.01 : 0.498, edge, '#121216', 0.033)
+    box(body, 0.332, 0.037, 0.074, port, lowPort ? 0.01 : 0.498, edge, '#727176', 0.014)
   }
   const holes: T.Path[] = []
   type Point = [number, number, number]

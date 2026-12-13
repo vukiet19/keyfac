@@ -127,7 +127,7 @@ export const kits = {
     'Pro · Metal weight',
   ),
   m1w: kit('M1W', 'MonsGeek', 'function', 'block', '#38343e', '#bd9b59', '#d5a455', 'Side bars & dial'),
-  nut: kit('NUT65', 'Weikav', 'arrow', 'round', '#e6e4dd', '#aaaeb2', '#c89756', 'Acorn weight'),
+  nut: kit('NUT65', 'Weikav', 'arrow', 'round', '#e6e4dd', '#b4a899', '#e7e6e3', 'Acorn weight'),
   tofu: kit(
     'Tofu60 Redux',
     'KBDfans',
