@@ -31,7 +31,11 @@ export function prepareLibrary() {
       ]
       for (const name of Object.keys(kits)) required.push('rim_' + name, 'base_' + name)
       for (const key of Object.keys(profiles)) {
-        for (const row of ['dsa', 'xda'].includes(key) ? [2] : [0, 1, 2, 3, 4])
+        for (const row of ['dsa', 'xda'].includes(key)
+          ? [2]
+          : key === 'aca'
+            ? [0, 1, 2, 3, 4, 5]
+            : [0, 1, 2, 3, 4])
           required.push('cap_' + key + '_' + row)
         required.push('cap_' + key + '_space')
       }
@@ -53,7 +57,11 @@ export function part(name: string, unit = pitch) {
 // Stretch the interior only. Uniform scaling would widen the edge rounds on Shift and Space.
 export function moldedCap(key: Key, profile: Build['profile'], row: number) {
   const space = key.code.startsWith('Space')
-  const index = space ? 'space' : profile === 'dsa' || profile === 'xda' ? 2 : Math.min(4, row)
+  const index = space
+    ? 'space'
+    : profile === 'dsa' || profile === 'xda'
+      ? 2
+      : Math.min(profile === 'aca' ? 5 : 4, row)
   const g = part('cap_' + profile + '_' + index, 1)
   const pos = g.attributes.position,
     n = g.attributes.normal

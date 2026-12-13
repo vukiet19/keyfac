@@ -136,11 +136,12 @@ def enclosure(kit, cfg):
 
 def cap(profile, row, height, space=False):
     # A rounded skirt, rolled rim, continuous dish and hollow underside.
-    spherical = profile not in ('cherry','oem')
+    spherical = profile not in ('cherry','oem','aca')
     uniform = profile in ('dsa','xda')
     shoulder = {'cherry':2.35,'oem':2.48,'sa':2.24,'dsa':2.13,'xda':1.51,
-                'asa':2.28,'asalow':1.91}[profile]
-    slope = 0 if uniform or space else [7,3,-1,-6,-6][row] * pi/180
+                'aca':2.22,'asa':2.28,'asalow':1.91}[profile]
+    angles = [6,4,6,-3,-8,-8] if profile == 'aca' else [7,3,-1,-6,-6]
+    slope = 0 if uniform or space else angles[row] * pi/180
     radius = (2.55 if spherical else 1.36)
     def surf(x,y):
         if space:
@@ -172,6 +173,13 @@ def cap(profile, row, height, space=False):
         f.smooth=True
     bm.to_mesh(obj.data)
     bm.free()
+    if profile == 'aca':
+        # Use the overall skirt-to-highest-point dimension on the product chart.
+        low = min(v.co.z for v in obj.data.vertices)
+        high = max(v.co.z for v in obj.data.vertices)
+        for vertex in obj.data.vertices:
+            vertex.co.z = (vertex.co.z-low)*height/(high-low)
+        obj.data.update()
 
 
 def cross(name,z,h,arm=4.05,bar=1.18):
@@ -220,8 +228,10 @@ for key,cfg in DATA['cases'].items():
 for key,v in DATA['profileHeights'].items():
     collection('Profile '+key)
     for row in ([2] if key in ('dsa','xda') else range(5)):
-        cap(key,row,v*19.05+[1.08,.36,0,.29,.29][row])
-    cap(key,4,v*19.05+.36,True)
+        cap(key,row,DATA['acaHeights'][row] if key=='aca' else v*19.05+[1.08,.36,0,.29,.29][row])
+    if key == 'aca':
+        cap(key,5,DATA['acaHeights'][5])
+    cap(key,4,DATA['acaHeights'][5] if key=='aca' else v*19.05+.36,True)
 collection('Mechanical parts')
 switch()
 for obj in scene.objects:

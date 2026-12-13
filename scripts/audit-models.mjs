@@ -72,8 +72,12 @@ for (const kit of Object.keys(kits)) {
   }
 }
 for (const p of Object.keys(profiles)) {
-  for (const r of [...(['dsa', 'xda'].includes(p) ? [2] : [0, 1, 2, 3, 4]), 'space']) {
-    const m = part('cap_' + p + '_' + r, 18.05, null, 18.05)
+  for (const r of [
+    ...(['dsa', 'xda'].includes(p) ? [2] : p === 'aca' ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4]),
+    'space',
+  ]) {
+    const target = p === 'aca' ? [12.31, 10.2, 8.43, 7.5, 8.71, 8.71][r === 'space' ? 5 : r] : null
+    const m = part('cap_' + p + '_' + r, 18.05, target, 18.05)
     assert.equal(hits(m, [0, -1, 0], [0, 1, 0], 4), false, 'hollow skirt ' + p)
     assert.equal(hits(m, [0, 19, 0], [0, -1, 0], 16), true, 'closed crown ' + p)
   }

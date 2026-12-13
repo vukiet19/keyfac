@@ -1,6 +1,11 @@
 import { newSwitches } from './expansion.ts'
 // Retail photos load only after an explicit request. Source pages remain accessible if a host changes.
 export const photos: Record<string, { page: string; photo: string }> = {
+  timeline: {
+    page: 'https://akkogear.eu/products/timeline-keycap-set-151-key',
+    photo:
+      'https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-MonsGeek-Timeline-Keycap-Set-151-Keys.png?v=1763693563',
+  },
   yeeti: {
     page: 'https://matrixzj.github.io/docs/gmk-keycaps/Yeeti/',
     photo: 'https://matrixzj.github.io/assets/images/gmk-keycaps/Yeeti/kits_pics/base.jpg',
@@ -53,6 +58,7 @@ export const retail = {
   pink: ['Black & Pink', '#504c55', '#28262d', '#ebaac1', '#efb0c4', '#efb0c4'],
   nine: ['9009', '#dfdacc', '#ada999', '#dfa59e', '#48423c', '#383633'],
   dolch: ['Dolch', '#666667', '#35363a', '#b33237', '#ffffff', '#f9f8f3'],
+  timeline: ['Timeline', '#f4e9d5', '#b05473', '#f29572', '#4e4039', '#fffbef'],
   retro: ['1976', '#eedfbd', '#744631', '#ee8a38', '#392e23', '#fff3d4'],
 }
 export const profiles = {
@@ -60,6 +66,7 @@ export const profiles = {
   oem: 'OEM',
   sa: 'SA',
   dsa: 'DSA',
+  aca: 'ACA',
   asa: 'ASA',
   asalow: 'ASA Low',
   xda: 'XDA',
@@ -70,11 +77,14 @@ export const profileHeights: Record<Profile, number> = {
   oem: 0.525,
   sa: 0.637,
   dsa: 0.407,
+  aca: 7.5 / 19.05,
   asa: 0.554,
   asalow: 0.43,
   xda: 0.38,
 }
+export const acaHeights = [12.31, 10.2, 8.43, 7.5, 8.71, 8.71]
 export function setInfo(id: string): { brand: string; profile: Profile; material: 'pbt' | 'abs' } {
+  if (id === 'timeline') return { brand: 'Akko', profile: 'aca', material: 'pbt' }
   if (id === 'pink') return { brand: 'Akko', profile: 'asalow', material: 'pbt' }
   if (id === 'nine') return { brand: 'ePBT', profile: 'cherry', material: 'pbt' }
   if (id === 'dolch' || id === 'retro')

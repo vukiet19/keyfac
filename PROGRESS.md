@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-13 · M23 · ACA section confirmed
+Updated 2026-12-13 · M23 · Timeline integrated
 
 ## Context
 
@@ -117,8 +117,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - WK batch pushed as 67a96a1. Follow-up on Timeline revealed the manufacturer ACA drawing, per-row assignments, rear-facing loose key, MX sockets and base kit legends. Cleared the 151-key set for an ANSI visual study. No physical approval.
 
+- ACA evidence pushed as fa1be0d. Added Akko Timeline, eight profile choices including ACA, a 104-key color check, six independent Blender row heights and a convex spacebar. Build passed with 74 GLB parts and 102 previews. Inspected the full-size screenshot. Workbench timed out once on Full, then passed in isolation. Browser, inspection and compatibility runs passed on the WK batch.
+
 ## Remaining work
 
-- M23 · Implement Timeline. Continue outstanding photo reviews and workbench regression.
+- M23 · 3 of 15 new kits, 1 of 20 new sets and 30 of 30 new switches integrated. Continue unresolved sources and kit finishes.
 - M21 and M23 · Complete [source holds](SOURCING.md) and [physical comparisons](VARIANTS.md). Obtain Lucky75 identification. Test rear and underside scale, exact tooling revisions, lettering outlines and calibrated colors. No physical sign-offs yet.
 - M24 · Compare faint numpad edge streaks in software and hardware WebGL. Test acrylic occlusion and plate transitions. Measure frame times on a physical mobile GPU. Keep [recording validation](VERIFICATION.md) separate.

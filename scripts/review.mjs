@@ -1,7 +1,7 @@
 import { finishes } from '../src/finishes.ts'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { kits, retail, switchInfo } from '../src/products.ts'
+import { acaHeights, kits, retail, switchInfo } from '../src/products.ts'
 import { switches } from '../src/model.ts'
 import { study } from '../src/expansion.ts'
 const review = JSON.parse(readFileSync('evidence/review.json', 'utf8'))
@@ -26,6 +26,10 @@ for (const [kind, list] of Object.entries({ kit: kits, caps: retail, switch: swi
     } else {
       const item = (kind === 'kit' ? review.kits : review.caps)[id]
       check(item, id)
+      if (kind === 'caps') {
+        url(item.profile)
+        if (id === 'timeline') assert.deepEqual(acaHeights, item.rows)
+      }
       if (kind === 'kit') assert.ok(Object.keys(item.finishes).length > 1 && finishes[id]?.length > 1)
     }
   }

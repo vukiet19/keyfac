@@ -221,3 +221,19 @@ for (const [code, label] of Object.entries({
 }))
   assert.equal(key('yeeti', code).label, label)
 console.log('Yeeti Base: all 104 physical color positions and modifier labels checked')
+// Compare the mounted Latin base to the 151-key sheet. Optional novelties are excluded.
+const reference = {
+  '#abb179': 'Escape',
+  '#ee8166': 'F5 Backquote Delete',
+  '#eda162': 'F6 Backspace Tab End',
+  '#67b6b9': 'F7 Backslash CapsLock PageDown',
+  '#af5273': 'F8 NumLock Enter ShiftLeft AltRight MetaRight ContextMenu ControlRight',
+  '#627e9d': 'ControlLeft MetaLeft AltLeft',
+}
+for (const k of full) {
+  const match = Object.entries(reference).find(([, codes]) => codes.split(' ').includes(k.code))
+  assert.equal(key('timeline', k.code).color, match?.[0] ?? '#f5ebd7', k.code)
+}
+assert.equal(key('timeline', 'ShiftRight').label, '')
+assert.equal(parseBuild({ ...defaults, theme: 'timeline' }).profile, 'aca')
+console.log('Timeline base colors checked across 104 ANSI positions')

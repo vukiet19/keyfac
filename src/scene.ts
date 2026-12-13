@@ -4,7 +4,8 @@ import { loaded, moldedCap, part, pitch } from './library.ts'
 import { switchModel } from './switchModel.ts'
 import { workspace } from './workspace.ts'
 import { printing } from './print.ts'
-import { profileHeights } from './products.ts'
+import { drawTimeline } from './timeline.ts'
+import { acaHeights, profileHeights } from './products.ts'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { assembly, stack, type Layer } from './assembly.ts'
@@ -15,9 +16,10 @@ function capGeometry(w: number, h: number, space: boolean, profile: Build['profi
   const vertices: number[] = [],
     uv: number[] = [],
     faces: number[] = []
-  const spherical = !['cherry', 'oem'].includes(profile)
+  const spherical = !['cherry', 'oem', 'aca'].includes(profile)
   const sculpt = ['dsa', 'xda'].includes(profile) ? 0 : row - 2
-  const height = profileHeights[profile] + Math.abs(sculpt) * 0.028
+  const height =
+    profile === 'aca' ? acaHeights[row] / pitch : profileHeights[profile] + Math.abs(sculpt) * 0.028
   const steps = 8,
     count = 4 * steps
   const rings = [
@@ -127,6 +129,7 @@ function legend(key: Key, face: ReturnType<typeof printing>, mode: Build['legend
         'Arial, sans-serif'
       g.fillText(text, x, y, w - 66)
     }
+    if (face.timeline) return drawTimeline(g, key, label, w, h, shiftMarks[label])
     if (face.yeeti) {
       // Draw symbols at the scale of the cap instead of relying on platform arrow fonts.
       const arrow = (x: number, y: number, direction: number, tab = false) => {
@@ -580,9 +583,12 @@ export function createScene(
     layers = assembly(body, b, board, wood)
     for (const key of board.keys) {
       const row =
-        b.theme === 'retro' && b.capMode === 'fixed' && b.profile === 'sa'
-          ? 2
-          : Math.max(0, Math.round(key.y - board.height + 5))
+        b.profile === 'aca'
+          ? Math.max(0, Math.min(5, Math.round(key.y - board.height + 6)))
+          : b.theme === 'retro' && b.capMode === 'fixed' && b.profile === 'sa'
+            ? 2
+            : Math.max(0, Math.round(key.y - board.height + 5))
+      const capHeight = b.profile === 'aca' ? acaHeights[row] / pitch : profileHeights[b.profile]
       const id = [key.w, key.h, row, Number(key.code.startsWith('Space'))].join('x')
       if (!geometries.has(id))
         geometries.set(
@@ -616,10 +622,10 @@ export function createScene(
           new RoundedBoxGeometry(0.19, 0.024, 0.033, 2, 0.01),
           new T.MeshStandardMaterial({ color }),
         )
-        bar.position.set(0, profileHeights[b.profile] - (loaded() ? 0.038 : 0.031), 0.216)
+        bar.position.set(0, capHeight - (loaded() ? 0.038 : 0.031), 0.216)
         cap.add(bar)
       }
-      cap.userData = { code: key.code, rest, key }
+      cap.userData = { code: key.code, rest, key, capHeight }
       layers.caps.add(cap)
       keyMap.set(key.code, cap)
     }
@@ -674,7 +680,7 @@ export function createScene(
         }
         const obj = new T.Mesh(socket, original.material[0])
         obj.position.set(key.h >= 2 ? 0 : sign * span, 0, key.h >= 2 ? sign * span : 0)
-        obj.scale.y = Math.max(1.07, (profileHeights[activeBuild.profile] * pitch - 1.6) / 4.56)
+        obj.scale.y = Math.max(1.07, (original.userData.capHeight * pitch - 1.6) / 4.56)
         cap.add(obj)
       }
     if (loaded()) {
@@ -700,7 +706,7 @@ export function createScene(
           const center = (sign * (from + to)) / 2
           stiffener.position.set(
             alongX ? center : 0,
-            profileHeights[activeBuild.profile] - 0.153,
+            original.userData.capHeight - 0.153,
             alongX ? 0 : center,
           )
           cap.add(stiffener)

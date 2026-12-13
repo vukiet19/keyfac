@@ -1,3 +1,4 @@
+import { timeline } from './timeline.ts'
 import { palette, type Build, type Key } from './model.ts'
 import { retail } from './products.ts'
 
@@ -103,9 +104,11 @@ export function printing(b: Build, k: Key, p = palette(b)) {
       ink = n === 4 ? '#87ccca' : '#583a2d'
       if (code === 'CapsLock') label = 'Control'
     }
+    if (b.theme === 'timeline') ({ label, color, ink } = timeline(k))
     if (b.theme === 'retro' || b.theme === 'dolch') label = label.toUpperCase()
   }
   return {
+    timeline: original && b.theme === 'timeline',
     yeeti: original && b.theme === 'yeeti',
     ink,
     color,

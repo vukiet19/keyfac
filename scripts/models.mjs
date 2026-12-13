@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { homedir } from 'node:os'
 import { defaults, dimensions, enforce } from '../src/model.ts'
-import { kits, profileHeights } from '../src/products.ts'
+import { kits, acaHeights, profileHeights } from '../src/products.ts'
 
 mkdirSync('.audit', { recursive: true })
 mkdirSync('public/models', { recursive: true })
@@ -31,7 +31,7 @@ const cases = Object.fromEntries(
     ]
   }),
 )
-writeFileSync('.audit/inputs.json', JSON.stringify({ cases, profileHeights }))
+writeFileSync('.audit/inputs.json', JSON.stringify({ cases, profileHeights, acaHeights }))
 const run = spawnSync(
   executable,
   [

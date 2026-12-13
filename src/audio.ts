@@ -27,9 +27,16 @@ function tone(b: Build, code: string) {
     brass: 2.1,
   }[b.plate]
   const mount = { ring: 0, gasket: -0.8, tray: 1.2, top: 1.6, leaf: -0.62, sandwich: 1.1 }[b.mount]
-  const profile = { cherry: 0, sa: -0.9, dsa: 0.6, oem: -0.35, asa: -0.65, asalow: 0.18, xda: 0.77 }[
-    b.profile
-  ]
+  const profile = {
+    cherry: 0,
+    aca: 0,
+    sa: -0.9,
+    dsa: 0.6,
+    oem: -0.35,
+    asa: -0.65,
+    asalow: 0.18,
+    xda: 0.77,
+  }[b.profile]
   const damp =
     size < 1 ? { stock: 0, tuned: 1, durock: 0.82, tx: 0.95, cherry: 0.4, owl: 0.7 }[b.stabilizer] : 0
   const lining = { none: 0, felt: 0.45, silicone: 0.66, cork: 0.36, sorbo: 0.94 }[b.lining]
