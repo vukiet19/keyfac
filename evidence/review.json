@@ -469,7 +469,25 @@
         "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Timeline-Keycap-Set-151-Key_6.jpg?v=1763693641",
         "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Timeline-Keycap-Set-151-Key_3.jpg?v=1763693641"
       ],
-      "next": "rear wall and ACA row section"
+      "next": "Check wall thickness and line art against a physical sample. Leave alternate novelties out.",
+      "views": {
+        "top": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-MonsGeek-Timeline-Keycap-Set-151-Keys.png?v=1763693563",
+        "front": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Timeline-Keycap-Set-151-Key_4.jpg?v=1763693641",
+        "side": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Timeline-Keycap-Set-151-Key_5.jpg?v=1763693641",
+        "rear": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Timeline-Keycap-Set-151-Key_3.jpg?v=1763693641",
+        "bottom": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Timeline-Keycap-Set-151-Key_3.jpg?v=1763693641",
+        "oblique": "https://cdn.shopify.com/s/files/1/0609/5428/0135/files/Akko-Timeline-Keycap-Set-151-Key_1.jpg?v=1763693641"
+      },
+      "profile": "https://akkogear.eu/cdn/shop/files/Akko-MonsGeek-Timeline-Keycap-Set-3200-1600.jpg?v=1763695225",
+      "rows": [
+        12.31,
+        10.2,
+        8.43,
+        7.5,
+        8.71,
+        8.71
+      ],
+      "detail": "The loose burgundy 2016 key is reversed in the pile, exposing the rear wall. The flipped ivory keys show the socket. The section chart shows the taper on both sides. Use the Latin ANSI layout with plain space and four stripes on right Shift."
     },
     "horizon": {
       "name": "Akko Quantum Horizon",

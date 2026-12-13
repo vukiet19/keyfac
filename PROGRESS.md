@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-13 · M23 · 3 new WK kits and 46 finish options
+Updated 2026-12-13 · M23 · ACA section confirmed
 
 ## Context
 
@@ -115,8 +115,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - Switch studies pushed as d9098b7. Added Neo60 Cu, Neo65 Cu and Neo80 Cu with lower USB openings and dark compass weights. Added 46 finish options on six models. The first mobile capture exposed invisible swatches. Switched to explicit color elements and verified their computed colors and screenshots. Production checks passed with 67 GLB parts, 101 previews and 83 catalog records. Catalog, expansion and 18 dock tests passed.
 
+- WK batch pushed as 67a96a1. Follow-up on Timeline revealed the manufacturer ACA drawing, per-row assignments, rear-facing loose key, MX sockets and base kit legends. Cleared the 151-key set for an ANSI visual study. No physical approval.
+
 ## Remaining work
 
-- M23 · 3 of 15 kits, 0 of 20 sets and 30 of 30 switches integrated. Review ACA row chart and orientation. Continue seven original kit finish groups and unresolved color associations. See [research queue](SOURCING.md).
+- M23 · Implement Timeline. Continue outstanding photo reviews and workbench regression.
 - M21 and M23 · Complete [source holds](SOURCING.md) and [physical comparisons](VARIANTS.md). Obtain Lucky75 identification. Test rear and underside scale, exact tooling revisions, lettering outlines and calibrated colors. No physical sign-offs yet.
 - M24 · Compare faint numpad edge streaks in software and hardware WebGL. Test acrylic occlusion and plate transitions. Measure frame times on a physical mobile GPU. Keep [recording validation](VERIFICATION.md) separate.
