@@ -173,3 +173,25 @@ Rebuild and run browser tests. Record representative top, oblique, rear, undersi
 ### M21 · Physical matching backlog
 
 Run the review sheet per SKU in priority order. Resolve unknown revisions before publishing an exact match. Replace family approximations only when evidence supports them. Retain dated evidence, measurements, test fixtures and a revision diff for each promotion. Re-run the catalog renders and browser checks for every changed asset.
+
+## Evidence before modeling · 13 December 2026
+
+### M22 · Audit and sourcing
+
+- Preserve the M21 catalog as the migration baseline (10 enclosures, 10 retail keycap sets, 30 switches). Target at least 15 additional distinct kits, 20 sets and 30 switches across manufacturers. Count a revision or color once per model. Keep research candidates separate from installed products.
+- Search official drawings, build guides and the manufacturer's configuration list, then authorized stores, teardowns and independent build videos. Check public YouTube, Facebook, X, Instagram and community posts for occluded surfaces. Record the original link, revision, image index or timestamp, date, author if available and any disagreement. Reposts of the same photo count once. Explicitly mark inaccessible sources. Keep third-party media out of the distribution.
+- Before modeling or rendering any new product, visually confirm the exact variant from the top, bottom, front, rear, side and oblique views. A composite can establish several surfaces only if each is actually visible. Require kit layout, rear port and weight, a cap kit sheet, row profile and socket, or switch stem, latches and pins as applicable. Do not infer coverage from a gallery length or a video title. Hold records with missing views or disputed identity. Follow [DESIGN-AUDIT.md](DESIGN-AUDIT.md) for physical acceptance.
+- Inventory every existing kit finish by exact generation and market. Track finish names, coating, paired bottom, accents and weight separately. Preserve unsupported finishes as research leads only. Require a manufacturer finish inventory for each future kit and an image for each released finish. Do not infer a shell color from keycaps.
+
+### M23 · Controlled release
+
+- Attach reviewed evidence to the exact catalog ID. Check source completeness before authoring, generating GLB, baking thumbnails or releasing catalog changes. Keep a separate count of leads, visually reviewed products, in-app releases and measured physical matches.
+- Reuse existing geometry only for finishes of the same enclosure. Preserve fixed-kit constraints and custom drafts. Store a stable kit-scoped finish ID across menu selection, history, reload, save and import. Reject arbitrary color overrides. Identify estimated display colors and avoid promising calibrated matches.
+- For eligible new products, build to the verified geometry, then validate scale, silhouettes, layout and material with the dated references. Compare source and in-app captures at matching angles. Re-run inspection, catalog, locked build, mobile and browser tests. Publish each reviewed batch separately.
+
+### M24 · Outstanding physical and graphics checks
+
+1. Recheck Lucky75 by distributor, model number, rear plate and port. Keep it provisional until at least one verifiable manufacturer or matching owner teardown resolves its identity.
+2. Capture full-size numpad and an acrylic assembly immediately above and below the plate visibility threshold on SwiftShader and hardware WebGL. Use matching viewport, DPR, model and lighting. Compare crops and occlusion, then test without changing the angle. Record actual adapter and fallback. Avoid hiding the internals of transparent parts.
+3. On a physical phone collect frame times after warm-up while orbiting, typing, switching and exploding. Record device, refresh rate, browser, p50/p95 and thermal conditions. Desktop emulation covers responsive UI only.
+4. Review lettering with orthographic crops and a reference scale. Measure material samples under controlled light. Follow the separate audio loopback and listening protocol in [VERIFICATION.md](VERIFICATION.md). Keep any unavailable hardware checks open.

@@ -1,6 +1,6 @@
 # Keyfac progress
 
-Updated 2026-12-13 · M21 in progress · first three evidence records published
+Updated 2026-12-13 · M21 open · M22 sourcing underway
 
 ## Context
 
@@ -34,6 +34,10 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 - [x] M19 · Studio integration and previews.
 - [x] M20 · Visual acceptance and regression.
 - [ ] M21 · Per-variant physical matching and evidence.
+
+- [ ] M22 · Research 15 additional kits, 20 sets, 30 switches and current kit finishes.
+- [ ] M23 · Release only products with reviewed evidence and kit-specific finishes.
+- [ ] M24 · Numpad, acrylic, hardware and physical validation.
 
 ## Work log
 
@@ -103,7 +107,11 @@ English local web studio in [vukiet19/keyfac](https://github.com/vukiet19/keyfac
 
 - M20 pushed as 4f76541. M21 · Added [Rainy75, Yeeti and CHERRY family checks](DESIGN-AUDIT.md#first-evidence-records--13-december-2026). Verified rated width and depth against the rim and measured the base slope. Corrected Yeeti modifier art, colors and numpad mapping. Checked all 104 ANSI positions. Reduced the GLB to 2,008,784 bytes, refined the crown mesh and suppressed internal-layer artifacts in high views. Rebuilt the affected previews, passed final build, inspection and 18 dock checks.
 
+- M21 first pass pushed as 73d790a. Reopened the limits in verification and split source gathering from release. Catalog expansion is gated on actual multi-angle review.
+
 ## Remaining work
+
+- M22–M23 · Gather revision-specific galleries and finish inventories. No new candidate is approved solely because a page exists.
 
 - M21 stays open. Continue [variant review](VARIANTS.md) with scaled rear and underside shots, exact tooling revisions, lettering outlines and calibrated material references. Obtain exact Lucky75 identification before detailed work. No physical sign-offs yet.
 - Check faint edge streaks on the full-size numpad in software WebGL against hardware rendering. Verify frame time on a physical mobile GPU. Recheck the transition between covered and perforated plate views on acrylic builds.
